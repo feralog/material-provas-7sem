@@ -322,8 +322,9 @@ function rodadaRevisao() {
    - Passa por todas as questões da prova antes de repetir alguma (uma "volta");
      dentro da volta, as que já estão na fila de erros saem primeiro.
    - Errou uma questão do tema X -> as próximas REFORCO questões são do tema X
-     (as ainda não vistas antes; depois as que você errou). Errar de novo no
-     reforço recomeça a contagem — fica no tema até acertar a sequência.
+     (as ainda não vistas antes; depois as que você errou). Errar DENTRO do
+     reforço não puxa outras 3: o reforço termina nas 3 e o fluxo volta ao normal
+     (senão dois erros seguidos prendiam a pessoa no tema para sempre).
    - Acabou a volta, começa outra. Os simulados de prova ficam de fora, para
      não estragar o simulado do dia.                                         */
 var REFORCO = 3;
@@ -374,11 +375,12 @@ function iniciarContinuo() {
   S.round.meta = [];
   avancarContinuo();
 }
-/* resposta dada no contínuo: marca como vista na volta e arma o reforço no erro */
-function registrarContinuo(q, sel) {
+/* resposta dada no contínuo: marca como vista na volta e arma o reforço no erro.
+   Só questão do fluxo normal arma reforço; questão de reforço apenas o consome. */
+function registrarContinuo(q, sel, eraReforco) {
   C.v[q.id] = 1;
-  if (sel !== q.c) C.ref = { tema: q.tema, resta: REFORCO };
-  else if (C.ref && C.ref.resta <= 0) C.ref = null;
+  if (eraReforco) { if (C.ref && C.ref.resta <= 0) C.ref = null; }
+  else if (sel !== q.c) C.ref = { tema: q.tema, resta: REFORCO };
   salvarC();
 }
 
@@ -605,7 +607,7 @@ function telaRodada() {
     var tit = ok ? (a.conf === 'unsure' ? 'Acerto com dúvida — volta para a fila' : 'Correto. Agora explique o porquê.')
                  : (a.conf === 'unsure' ? 'Erro, e você já desconfiava' : 'Erro com certeza — revise o raciocínio');
     h += '<div class="exp ' + (ok ? 'good' : 'bad') + '"><b>' + esc(tit) + '</b>' + esc(q.exp) + '</div>';
-    if (cont && !ok) h += '<p class="hint"><b>As próximas ' + REFORCO + ' questões são de ' + esc(q.temaT) + '.</b></p>';
+    if (cont && !ok && !(r.meta[r.i] || {}).reforco) h += '<p class="hint"><b>As próximas ' + REFORCO + ' questões são de ' + esc(q.temaT) + '.</b></p>';
     h += botaoFonte(q);
   }
   h += '</div>';
@@ -813,7 +815,7 @@ app.addEventListener('click', function (ev) {
     if (r.ans[chave(q)] != null && r.mode !== 'simulado') return;
     r.ans[chave(q)] = { sel: i, conf: r.conf || 'sure' };
     if (r.mode !== 'simulado') registrar([{ q: q, sel: i, conf: r.conf || 'sure' }]);
-    if (r.mode === 'continuo') registrarContinuo(q, i);
+    if (r.mode === 'continuo') registrarContinuo(q, i, (r.meta[r.i] || {}).reforco > 0);
     r.conf = null;
     return render();
   }
@@ -868,7 +870,7 @@ document.addEventListener('keydown', function (ev) {
     if (r.ans[chave(q)] != null && r.mode !== 'simulado') return;
     r.ans[chave(q)] = { sel: i, conf: r.conf || 'sure' };
     if (r.mode !== 'simulado') registrar([{ q: q, sel: i, conf: r.conf || 'sure' }]);
-    if (r.mode === 'continuo') registrarContinuo(q, i);
+    if (r.mode === 'continuo') registrarContinuo(q, i, (r.meta[r.i] || {}).reforco > 0);
     r.conf = null; render();
   }
 });

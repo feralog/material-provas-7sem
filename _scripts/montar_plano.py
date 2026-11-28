@@ -656,7 +656,7 @@ def montar(bc):
     if botoes:
         como += ('\n<div class="atalhos cont"><div class="at-h">Quiz contínuo</div>'
                  '<p class="at-txt">Escolha a prova e responda uma questão atrás da outra, com a resposta na hora, '
-                 'até passar por todas. Errou uma? As próximas 3 são do mesmo tema, e errar de novo recomeça as 3. '
+                 'até passar por todas. Errou uma? As próximas 3 são do mesmo tema; depois delas, volta a misturar. '
                  'Os erros entram na fila da prova; os simulados ficam de fora.</p>'
                  '<div class="at-ls">%s</div></div>' % "".join(botoes))
 

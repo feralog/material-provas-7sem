@@ -399,6 +399,13 @@ a.at.ok{background:#faf9f6;border-color:#e4e0d8}
 a.at.ok b{color:#8a8578}
 a.at.ok b::after{content:' ✓';color:#1b7a4b}
 .at-nota{font-size:12px;color:#8a8578;margin-top:6px}
+.atalhos.cont{margin-bottom:14px}
+.at-txt{font-size:13px;color:#5b6478;line-height:1.55;margin:0 0 10px}
+a.cb{flex:1 1 140px;display:flex;flex-direction:column;text-decoration:none;color:#fff;background:#2b57cc;border:1px solid #2b57cc;border-radius:10px;padding:8px 12px}
+a.cb:hover{background:#121a2b;border-color:#121a2b}
+a.cb b{font-size:15px;font-weight:600}
+a.cb span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#d6e0fb}
+a.cb.past{opacity:.45}
 details.como summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#2b57cc;font-weight:600}
 details.como ul{margin:10px 0 2px;padding-left:18px}details.como li{margin:5px 0;color:#39404f;font-size:13.5px}
 .dia{margin:0 0 22px;scroll-margin-top:16px}
@@ -480,7 +487,7 @@ JS = r"""
     if (dt === hoje) { el.classList.add('hoje'); if (!alvo) alvo = el; }
     if (!alvo && dt > hoje) alvo = el;
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.pv'), function(el){
+  Array.prototype.forEach.call(document.querySelectorAll('.pv, a.cb'), function(el){
     if (el.getAttribute('data-dia') < hoje) el.classList.add('past');
   });
   atualizar();
@@ -637,6 +644,21 @@ def montar(bc):
 <li><b>Atrasou?</b> Não empurre o dia seguinte. Pule um “Treinar” e mantenha os “Ler + treinar”; o que ficou para trás aparece na fila e nos simulados.</li>
 <li>O progresso fica salvo neste navegador: o do celular e o do computador são separados.</li>
 </ul></details>"""
+
+    # quiz contínuo: um botão por prova, abre a página de revisão em #continuo
+    botoes = []
+    for pid, pv in PROVAS.items():
+        if not tem_rev(pid):
+            continue
+        nq = sum(b["q"] for b in bc.values() if b["pasta"] in pv["pastas"])
+        botoes.append('<a class="cb" href="%s#continuo" data-dia="%s"><b>%s</b><span>%s · %d questões</span></a>'
+                      % (e(rev(pid)), pv["data"], e(pv["sigla"]), e({"sai": "6 áreas", "ped": "Pediatria", "go": "GO", "mfc": "MFC"}.get(pid, "")), nq))
+    if botoes:
+        como += ('\n<div class="atalhos cont"><div class="at-h">Quiz contínuo</div>'
+                 '<p class="at-txt">Escolha a prova e responda uma questão atrás da outra, com a resposta na hora, '
+                 'até passar por todas. Errou uma? As próximas 3 são do mesmo tema, e errar de novo recomeça as 3. '
+                 'Os erros entram na fila da prova; os simulados ficam de fora.</p>'
+                 '<div class="at-ls">%s</div></div>' % "".join(botoes))
 
     # caixa de atalhos: todos os simulados de prova, agrupados por prova
     linhas = []

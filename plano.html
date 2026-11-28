@@ -40,6 +40,13 @@ a.at.ok{background:#faf9f6;border-color:#e4e0d8}
 a.at.ok b{color:#8a8578}
 a.at.ok b::after{content:' ✓';color:#1b7a4b}
 .at-nota{font-size:12px;color:#8a8578;margin-top:6px}
+.atalhos.cont{margin-bottom:14px}
+.at-txt{font-size:13px;color:#5b6478;line-height:1.55;margin:0 0 10px}
+a.cb{flex:1 1 140px;display:flex;flex-direction:column;text-decoration:none;color:#fff;background:#2b57cc;border:1px solid #2b57cc;border-radius:10px;padding:8px 12px}
+a.cb:hover{background:#121a2b;border-color:#121a2b}
+a.cb b{font-size:15px;font-weight:600}
+a.cb span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#d6e0fb}
+a.cb.past{opacity:.45}
 details.como summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#2b57cc;font-weight:600}
 details.como ul{margin:10px 0 2px;padding-left:18px}details.como li{margin:5px 0;color:#39404f;font-size:13.5px}
 .dia{margin:0 0 22px;scroll-margin-top:16px}
@@ -97,6 +104,7 @@ details.peg ul{padding-left:18px;margin:8px 0 2px}
 <li><b>Atrasou?</b> Não empurre o dia seguinte. Pule um “Treinar” e mantenha os “Ler + treinar”; o que ficou para trás aparece na fila e nos simulados.</li>
 <li>O progresso fica salvo neste navegador: o do celular e o do computador são separados.</li>
 </ul></details>
+<div class="atalhos cont"><div class="at-h">Quiz contínuo</div><p class="at-txt">Escolha a prova e responda uma questão atrás da outra, com a resposta na hora, até passar por todas. Errou uma? As próximas 3 são do mesmo tema, e errar de novo recomeça as 3. Os erros entram na fila da prova; os simulados ficam de fora.</p><div class="at-ls"><a class="cb" href="Revisao/revisao_sai.html#continuo" data-dia="2026-11-30"><b>SAI III</b><span>6 áreas · 2038 questões</span></a><a class="cb" href="Revisao/revisao_ped.html#continuo" data-dia="2026-12-03"><b>SCA III</b><span>Pediatria · 763 questões</span></a><a class="cb" href="Revisao/revisao_go.html#continuo" data-dia="2026-12-08"><b>SM III</b><span>GO · 549 questões</span></a><a class="cb" href="Revisao/revisao_mfc.html#continuo" data-dia="2026-12-10"><b>MC VII</b><span>MFC · 157 questões</span></a></div></div>
 <div class="atalhos"><div class="at-h">Atalhos · simulados de prova</div><div class="at-pv"><div class="at-s">SAI III · prova seg 30/11</div><div class="at-ls"><a class="at" href="Revisao/revisao_sai.html#simulado=simulado-sai-1&amp;n=60&amp;min=90" data-ref="2026-11-28-sai-simulado_sai_iii_1_60_questoes_novas"><b>Simulado SAI III · 1</b><span>sáb 28/11 · 60 questões · 90 min</span></a><a class="at" href="Revisao/revisao_sai.html#simulado=simulado-sai-2&amp;n=60&amp;min=90" data-ref="2026-11-29-sai-simulado_sai_iii_2_60_questoes_novas"><b>Simulado SAI III · 2</b><span>dom 29/11 · 60 questões · 90 min</span></a><a class="at" href="Revisao/revisao_sai.html#simulado=simulado-sai-3&amp;n=60&amp;min=90" data-ref="2026-11-30-sai-simulado_sai_iii_3_60_questoes_novas"><b>Simulado SAI III · 3</b><span>seg 30/11 · 60 questões · 90 min</span></a></div></div><div class="at-pv"><div class="at-s">SCA III · prova qui 03/12</div><div class="at-ls"><a class="at" href="Revisao/revisao_ped.html#simulado=simulado-ped&amp;n=40&amp;min=60" data-ref="2026-12-03-ped-simulado_sca_iii_40_questoes_novas"><b>Simulado SCA III</b><span>qui 03/12 · 40 questões · 60 min</span></a></div></div><div class="at-pv"><div class="at-s">SM III · prova ter 08/12</div><div class="at-ls"><a class="at" href="Revisao/revisao_go.html#simulado=simulado-go&amp;n=40&amp;min=60" data-ref="2026-12-08-go-simulado_sm_iii_40_questoes_novas"><b>Simulado SM III</b><span>ter 08/12 · 40 questões · 60 min</span></a></div></div><div class="at-pv"><div class="at-s">MC VII · prova qui 10/12</div><div class="at-ls"><a class="at" href="Revisao/revisao_mfc.html#simulado=simulado-mfc&amp;n=40&amp;min=60" data-ref="2026-12-10-mfc-simulado_mc_vii_40_questoes_novas"><b>Simulado MC VII</b><span>qui 10/12 · 40 questões · 60 min</span></a></div></div><div class="at-nota">Questões novas, sem consulta e com cronômetro. O ✓ aparece quando você marca o simulado como feito no dia dele.</div></div>
 <section class="dia" data-dia="2026-11-23">
 <h2><span class="dt">seg 23/11</span>Neurologia: o antigo e o que veio depois da AVC 2</h2>
@@ -297,7 +305,7 @@ details.peg ul{padding-left:18px;margin:8px 0 2px}
 </div></section>
 <div class="prova" id="prova-mfc">Prova · <b>Medicina e Comunidade VII</b> · qui 10/12 às 13:30</div>
 <details class="peg" id="peg-mfc"><summary>Pegadinhas de MC VII</summary><ul><li>Todo o material de MFC é de referência (políticas do SUS e diretrizes), sem slide da aula. Se a prova cobrar algo específico da aula, é lacuna conhecida.</li><li><b>Fumante</b> — abordagem breve (mínima, ~3 min) é o <b>PAAP</b>: perguntar, avaliar, aconselhar, preparar. Com o <b>acompanhar</b> vira PAAPA, a abordagem básica.</li><li><b>Internação involuntária</b> — comunicada ao Ministério Público em 72 h (Lei 10.216/2001); na dependência química (Lei 13.840/2019) dura no máximo 90 dias.</li><li><b>Tiamina</b> no etilista — antes ou junto da glicose, sem atrasar a correção da hipoglicemia.</li><li><b>Câncer de próstata</b> — o Ministério da Saúde e o INCA não recomendam rastreio populacional; é decisão compartilhada.</li></ul></details>
-  <div class="foot">Páginas de revisão: <a href="Revisao/revisao_sai.html">SAI III</a> · <a href="Revisao/revisao_ped.html">SCA III</a> · <a href="Revisao/revisao_go.html">SM III</a> · <a href="Revisao/revisao_mfc.html">MC VII</a><br>Gerado em 26/11/2026 por _scripts/montar_plano.py</div>
+  <div class="foot">Páginas de revisão: <a href="Revisao/revisao_sai.html">SAI III</a> · <a href="Revisao/revisao_ped.html">SCA III</a> · <a href="Revisao/revisao_go.html">SM III</a> · <a href="Revisao/revisao_mfc.html">MC VII</a><br>Gerado em 28/11/2026 por _scripts/montar_plano.py</div>
 </div>
 <script>
 // aberto por duplo clique, "Materiais" volta ao indice local
@@ -342,7 +350,7 @@ if (location.protocol === 'file:') document.getElementById('voltaIdx').href = 'i
     if (dt === hoje) { el.classList.add('hoje'); if (!alvo) alvo = el; }
     if (!alvo && dt > hoje) alvo = el;
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.pv'), function(el){
+  Array.prototype.forEach.call(document.querySelectorAll('.pv, a.cb'), function(el){
     if (el.getAttribute('data-dia') < hoje) el.classList.add('past');
   });
   atualizar();

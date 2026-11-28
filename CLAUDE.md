@@ -333,6 +333,9 @@ algum material das pastas de uma prova ficou sem lugar no plano.
 `montar_fechamento.py` de `7sem/Nova pagina pra provas` (fora do repo), com `--chave`
 por prova (cada uma tem a própria fila de erros no navegador). Os itens do plano abrem
 essas páginas já no modo certo: `#treino=<slug>`, `#simulado=<slugs>&n=&min=`, `#revisao`.
+No topo do plano há uma caixa **Quiz contínuo** (um botão por prova → `#continuo`: questões
+sem fim, resposta na hora, erro puxa 3 do mesmo tema, simulados de prova ficam de fora) e
+outra com **atalhos para todos os simulados de prova** (montadas sozinhas a partir de `DIAS`).
 Rode `--rever` sempre que um `aula_*.json` mudar — senão a revisão fica com o banco velho.
 
 Material marcado **Referência** no eyebrow não tem slide de aula: foi escrito de

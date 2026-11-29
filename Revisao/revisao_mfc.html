@@ -68,6 +68,12 @@ h3{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:up
 .opt.bad{border-color:var(--redb);background:var(--redl)}
 .opt.bad .k{color:var(--red)}
 .opt:disabled{cursor:default}
+.qfig{margin:0 0 16px;text-align:center}
+.qfig img{max-width:100%;max-height:440px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in;display:inline-block}
+.qfig figcaption{font-size:12.5px;color:var(--muted);font-style:italic;margin:7px 0 0;line-height:1.45}
+.rev .qfig{margin:4px 0 10px}.rev .qfig img{max-height:300px}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(14,17,24,.9);display:flex;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:6px;background:#fff}
 .exp{border-left:3px solid var(--line);padding:2px 0 2px 15px;margin:17px 0 0;font-size:14.5px;line-height:1.6;color:#2a3141}
 .exp b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
 .exp.good{border-color:var(--greenb)} .exp.bad{border-color:var(--redb)}
@@ -161,6 +167,7 @@ DADOS.temas.forEach(function (t) {
     // embaralhar, toda resposta seria A. Embaralha a cada carga da página, como o quiz.
     var certa = q.opts[q.c], opts = embaralhar(q.opts);
     var o = { id: q.id, q: q.q, opts: opts, c: opts.indexOf(certa), exp: q.exp, ref: q.ref || null,
+              img: q.img || null, cap: q.cap || '',
               tema: t.slug, temaT: t.titulo, disc: t.disciplina };
     ALL.push(o); BY[o.id] = o;
   });
@@ -261,6 +268,31 @@ function segBar(s, cls) {
 function temaPorSlug(slug) {
   return DADOS.temas.filter(function (t) { return t.slug === slug; })[0];
 }
+/* figura da questão (tabela, fluxograma, foto): arquivo em img/ ao lado da página,
+   baixado só quando a questão aparece. Clique amplia. */
+function figura(q) {
+  if (!q.img) return '';
+  return '<figure class="qfig"><img src="' + esc(q.img) + '" alt="' + esc(q.cap || 'Figura da questão') +
+         '" loading="lazy" data-act="zoom" data-src="' + esc(q.img) + '">' +
+         (q.cap ? '<figcaption>' + esc(q.cap) + '</figcaption>' : '') + '</figure>';
+}
+var zoomEl = null;
+function abrirZoom(src) {
+  if (!src || typeof document === 'undefined' || !document.body || !document.createElement) return;
+  fecharZoom();
+  zoomEl = document.createElement('div');
+  zoomEl.className = 'zoom';
+  zoomEl.innerHTML = '<img src="' + esc(src) + '" alt="">';
+  zoomEl.addEventListener('click', fecharZoom);
+  document.body.appendChild(zoomEl);
+}
+function fecharZoom() {
+  if (!zoomEl) return false;
+  if (zoomEl.parentNode) zoomEl.parentNode.removeChild(zoomEl);
+  zoomEl = null;
+  return true;
+}
+
 /* botão que leva à linha do resumo que sustenta a questão */
 function botaoFonte(q) {
   if (!q.ref) return '';
@@ -572,6 +604,7 @@ function telaRodada() {
 
   h += '<div class="card">';
   h += '<p class="q">' + esc(q.q) + '</p>';
+  h += figura(q);
 
   q.opts.forEach(function (o, i) {
     var cls = 'opt';
@@ -678,6 +711,7 @@ function telaResultado() {
     h += '<p class="revl">' + esc(q.temaT) + ' · ' +
          (ok ? 'acerto' : 'erro') + '</p>';
     h += '<p class="revq">' + esc(q.q) + '</p>';
+    h += figura(q);
     h += '<p class="resp" style="color:' + (ok ? 'var(--green)' : 'var(--red)') + '">Sua resposta: ' +
          (a.sel == null ? '<i>em branco</i>' : esc('ABCDE'[a.sel] + '. ' + q.opts[a.sel])) + '</p>';
     if (!ok) h += '<p class="resp" style="color:var(--green)">Correta: ' + esc('ABCDE'[q.c] + '. ' + q.opts[q.c]) + '</p>';
@@ -743,6 +777,8 @@ app.addEventListener('click', function (ev) {
   if (!el) return;
   var act = el.getAttribute('data-act'), r = S.round;
   ev.preventDefault();
+
+  if (act === 'zoom') { abrirZoom(el.getAttribute('data-src')); return; }
 
   if (act === 'resumo') {
     var sec = el.getAttribute('data-sec'), blk = el.getAttribute('data-blk');
@@ -833,6 +869,7 @@ function lerCampos() {
 
 // atalhos de teclado
 document.addEventListener('keydown', function (ev) {
+  if (zoomEl) { if (ev.key === 'Escape') fecharZoom(); return; }
   if (S.view !== 'rodada' || !S.round) return;
   var r = S.round, q = r.qs[r.i];
   if (r.mode === 'continuo' && (ev.key === 'ArrowRight' || ev.key === 'Enter') && r.i === r.qs.length - 1) {

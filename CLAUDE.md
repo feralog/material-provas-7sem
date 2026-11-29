@@ -51,6 +51,7 @@ Material para provas/
 ├── index_local.html              ← índice local    (gerado, NÃO versionado)
 ├── plano.html                    ← plano das provas finais (gerado, versionado)
 ├── Revisao/revisao_*.html        ← uma página de revisão por prova (gerado, versionado)
+├── Revisao/img/*.jpg             ← figuras das questões da revisão (gerado, versionado)
 ├── deepseek_key.js               ← chave do tutor  (NÃO versionado)
 ├── _template/
 │   ├── quiz.html                 ← template real, vanilla JS, standalone
@@ -337,6 +338,14 @@ No topo do plano há uma caixa **Quiz contínuo** (um botão por prova → `#con
 sem fim, resposta na hora, erro puxa 3 do mesmo tema, simulados de prova ficam de fora) e
 outra com **atalhos para todos os simulados de prova** (montadas sozinhas a partir de `DIAS`).
 Rode `--rever` sempre que um `aula_*.json` mudar — senão a revisão fica com o banco velho.
+As figuras das questões (`"image"`) saem do **quiz montado** e viram `Revisao/img/<hash>.jpg`
+(arquivo separado, carregado só quando a questão aparece — embutir deixaria a revisão de SAI
+com ~38 MB). Então a ordem é: `montar_quiz.py` do banco primeiro, `--rever` depois. Figura
+que nenhuma página cita mais é apagada sozinha.
+
+Questão que fala de "o quadro apresentado", "a tabela", "o esquema" **sem** ter `image` é
+erro de escrita (o agente descreveu o slide em vez de trazer o dado para o enunciado):
+reescreva o enunciado. Em 29/11/2026 havia 4, todas em PED.
 
 Material marcado **Referência** no eyebrow não tem slide de aula: foi escrito de
 referência padrão (DSM-5-TR, AHA, PCDT, políticas do SUS) a pedido do usuário, para aulas

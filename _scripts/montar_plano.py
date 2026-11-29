@@ -345,7 +345,22 @@ def rever():
         if r.returncode:
             sys.exit("falhou a revisao de %s:\n%s%s" % (pid, r.stdout, r.stderr))
         resumo = [l for l in r.stdout.splitlines() if "questões ·" in l]
-        print("  revisao_%s.html  %s" % (pid, resumo[0].strip() if resumo else ""))
+        figs = [l for l in r.stdout.splitlines() if "com figura" in l or "sem imagem no quiz" in l]
+        print("  revisao_%s.html  %s%s" % (pid, resumo[0].strip() if resumo else "",
+                                          (" · " + figs[0].strip().split(" (em ")[0]) if figs else ""))
+
+    # figuras das questoes: Revisao/img/<hash>.jpg, compartilhadas entre as provas.
+    # Some do disco a que nenhuma pagina de revisao cita mais (figura trocada no banco).
+    pasta = REVISAO / "img"
+    if pasta.is_dir():
+        citadas = set()
+        for h in REVISAO.glob("revisao_*.html"):
+            citadas |= set(re.findall(r"img/([0-9a-f]{12}\.jpg)", h.read_text(encoding="utf-8")))
+        orfas = [f for f in pasta.glob("*.jpg") if f.name not in citadas]
+        for f in orfas:
+            f.unlink()
+        print("  Revisao/img: %d figuras%s" % (len(citadas),
+              (" (%d sem uso apagadas)" % len(orfas)) if orfas else ""))
 
 
 DSEM = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]

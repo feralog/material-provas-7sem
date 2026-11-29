@@ -214,6 +214,12 @@ Regras — **25 a 30 questões** por aula (35 a 45 se for material de revisão a
   tipos"*, não *"A aula organiza a iatrogenia em quatro tipos"*. Vale para enunciado,
   alternativa e explicação — o build bloqueia (`validar_independencia`). Se a questão
   só existe como "o que a aula disse", sem valor clínico próprio, remova.
+- **Enunciado autossuficiente, fora do tema.** Na revisão e no quiz contínuo as questões de
+  todas as aulas se misturam. *"Segundo o protocolo, acima de qual PA se trata?"* parecia
+  questão de HAS — era de AVC. Nomeie a doença e o protocolo no enunciado ("No AVC agudo,
+  pelo protocolo de 13 passos…"). E se a aula traz conduta desatualizada, não ponha o valor
+  da diretriz atual como distrator: quem estudou o certo erraria. Explique os dois na
+  `explanation`.
 
 Imagens nas questões (`image` + `imageCaption`, opcionais):
 - **4 a 8 questões** com imagem, só onde a imagem **é o objeto da pergunta**: fluxograma,
@@ -345,7 +351,13 @@ que nenhuma página cita mais é apagada sozinha.
 
 Questão que fala de "o quadro apresentado", "a tabela", "o esquema" **sem** ter `image` é
 erro de escrita (o agente descreveu o slide em vez de trazer o dado para o enunciado):
-reescreva o enunciado. Em 29/11/2026 havia 4, todas em PED.
+reescreva o enunciado. Em 29/11/2026 havia 4, todas em PED, e mais 9 em formas que a
+primeira busca não pegou ("Observando o quadro…", "Pela tabela de…", "…apresentada").
+
+Nos modos que misturam temas (contínuo, fila, simulado) a revisão mostra o tema acima do
+enunciado (`NEUROLOGIA · AVC ISQUÊMICO E HEMORRÁGICO`; a disciplina só aparece quando a
+prova tem mais de uma). Isso cobre a ambiguidade das questões antigas sem reescrever o banco
+inteiro, mas não substitui o enunciado autossuficiente.
 
 Material marcado **Referência** no eyebrow não tem slide de aula: foi escrito de
 referência padrão (DSM-5-TR, AHA, PCDT, políticas do SUS) a pedido do usuário, para aulas

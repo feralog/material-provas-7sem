@@ -236,18 +236,18 @@
       "explanation": "A trombose retrógrada é um dos mecanismos de aumento da área de infarto e provoca sintomatologia crescente de maneira escalonada, muito sugestiva desse mecanismo. Já a trombose progressiva, a hemorragia intraparenquimatosa e o edema cerebral crescente costumam cursar com piora contínua."
     },
     {
-      "question": "Segundo o protocolo, acima de qual nível de pressão arterial se inicia o tratamento anti-hipertensivo?",
+      "question": "No AVC agudo, pelo protocolo clássico de 13 passos, a hipertensão arterial só deve ser medicada acima de qual nível?",
       "options": [
-        "200/120 mmHg, pois a correção precoce piora a perfusão cerebral",
-        "160/100 mmHg, pois a correção precoce evita o ressangramento",
-        "140/90 mmHg, pois a correção precoce reduz o risco de edema",
-        "220/120 mmHg, pois a correção precoce evita a herniação"
+        "200/120 mmHg, pois baixar cedo piora a perfusão cerebral",
+        "160/100 mmHg, pois baixar cedo evita o ressangramento",
+        "140/90 mmHg, pois baixar cedo reduz o risco de edema",
+        "180/105 mmHg, pois baixar cedo evita a herniação"
       ],
       "correctIndex": 0,
-      "explanation": "O protocolo preconiza não medicar a hipertensão arterial a menos que os níveis estejam acima de 200/120 mmHg. A redução agressiva da pressão na fase aguda pode comprometer a perfusão cerebral do tecido em risco."
+      "explanation": "O protocolo de 13 passos manda não medicar a hipertensão abaixo de 200/120 mmHg: na fase aguda, baixar a PA reduz a perfusão da penumbra isquêmica. Atenção à diretriz atual (AHA/ASA): no AVC isquêmico sem trombólise tolera-se PA até 220/120 mmHg, e para trombolisar a PA precisa estar abaixo de 185/110 mmHg. Se a questão citar a diretriz atual, a resposta é 220/120."
     },
     {
-      "question": "No icto completo hemorrágico, qual conduta o protocolo preconiza?",
+      "question": "No AVC hemorrágico com icto completo, qual conduta o protocolo clássico de 13 passos preconiza?",
       "options": [
         "Hidantalizar (1 g EV) e administrar dexametasona 4 mg de 4/4 horas",
         "Administrar AAS 200 mg VO ao dia e hidantalizar (1 g EV)",
@@ -255,7 +255,7 @@
         "Administrar AAS 200 mg VO ao dia e nimodipina 30 mg de 8/8 horas"
       ],
       "correctIndex": 0,
-      "explanation": "No icto completo hemorrágico, o protocolo preconiza hidantalizar (1 g EV) e administrar dexametasona 4 mg EV de 4/4 horas. No icto completo isquêmico, a conduta é AAS 200 mg VO ao dia. Nos ictos em evolução, heparinizar se isquêmico e considerar cirurgia de urgência se hemorrágico."
+      "explanation": "No icto completo hemorrágico, o protocolo de 13 passos preconiza hidantalizar (1 g EV) e administrar dexametasona 4 mg EV de 4/4 horas; no icto completo isquêmico, AAS 200 mg VO ao dia; nos ictos em evolução, heparinizar se isquêmico e considerar cirurgia de urgência se hemorrágico. Pela diretriz atual, na hemorragia intraparenquimatosa não se usa corticoide nem anticonvulsivante profilático, e a PAS é reduzida para cerca de 140 mmHg."
     },
     {
       "question": "Em relação à topografia da lesão, o que indicam uma hemiparesia completa e uma hemiparesia alterna?",

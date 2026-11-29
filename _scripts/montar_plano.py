@@ -37,7 +37,7 @@ MODOS = {
     "L": ("Ler + treinar", "Resumo: só tabelas e quadros azuis. Depois o treino do tema."),
     "T": ("Treinar", "Direto às questões. Errou: “Consultar no resumo” na própria questão."),
     "S": ("Simulado", "Bloco misto com tempo; a correção vem no fim."),
-    "F": ("Fila de erros", "O que você errou ou acertou na dúvida, até sair com 2 acertos confiantes."),
+    "F": ("Fila de erros", "O que você errou, até sair com 2 acertos seguidos."),
     "P": ("Pegadinhas", "Lista no fim desta prova: onde a aula diverge da referência."),
 }
 
@@ -567,8 +567,8 @@ def montar(bc):
             else:
                 acts.append('<span class="off">em preparo</span>')
         elif modo == "F":
-            titulo = "Fila de erros e dúvidas"
-            sub = sub or "o que você errou ou acertou na dúvida nesta prova"
+            titulo = "Fila de erros"
+            sub = sub or "o que você errou nesta prova"
             if tem_rev(pid):
                 acts.append('<a class="pri" href="%s#revisao">Abrir a fila</a>' % e(rev(pid)))
             else:
@@ -640,7 +640,6 @@ def montar(bc):
 <li><b>3 h por dia.</b> Primeiro o que é antigo e o que veio depois da AVC 2; o que caiu na AVC 2 fica para o fim, em simulado misto, porque você estudou há um mês.</li>
 <li><b>Ler + treinar:</b> abra o resumo e leia só as tabelas e os quadros azuis (é onde estão os critérios e as pegadinhas). Depois, “Treinar”.</li>
 <li><b>Treinar:</b> vai direto às questões, na página de revisão da prova. Errou? O botão “Consultar no resumo” abre o trecho exato.</li>
-<li><b>Marque “estou em dúvida” quando chutar.</b> Acerto no chute também entra na fila de erros, e é a fila que você revisa na manhã da prova.</li>
 <li><b>Atrasou?</b> Não empurre o dia seguinte. Pule um “Treinar” e mantenha os “Ler + treinar”; o que ficou para trás aparece na fila e nos simulados.</li>
 <li>O progresso fica salvo neste navegador: o do celular e o do computador são separados.</li>
 </ul></details>"""

@@ -141,12 +141,14 @@ DIAS = [
         S(["simulado_sai_iii_1"], 60, 90, 105, "sai", "Simulado SAI III · 1 — 60 questões novas",
           nota="como na prova: 90 min, sem consulta; depois leia a explicação de cada erro (+15 min)"),
     ]),
-    ("2026-11-29", "2º simulado de prova e AVC 2", None, [
+    ("2026-11-29", "2º simulado de prova, AVC 2 e o simulado final", None, [
         S(["simulado_sai_iii_2"], 60, 90, 105, "sai", "Simulado SAI III · 2 — 60 questões novas",
           nota="90 min sem consulta, depois os erros"),
         S(AVC2_GERPSI + AVC2_NEUOTO + AVC2_OFT, 40, 45, 50, "sai", "AVC 2 · todas as áreas",
           nota="você estudou há um mês; os simulados também cobram estes temas"),
         F(30, "sai"),
+        S(["simulado_sai_iii_final"], 60, 90, 105, "sai", "Simulado SAI III · Final — 60 questões novas, 10 por área",
+          nota="o último antes da prova: 90 min sem consulta, depois os erros"),
     ]),
     ("2026-11-30", "Manhã da prova: 3º simulado e pegadinhas", "Prova de SAI III às 13:30", [
         S(["simulado_sai_iii_3"], 60, 90, 105, "sai", "Simulado SAI III · 3 — 60 questões novas",

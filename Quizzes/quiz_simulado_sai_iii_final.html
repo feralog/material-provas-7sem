@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado SAI III · Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#f5f3ef;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  button{font:inherit;color:inherit;font-family:'IBM Plex Sans',system-ui,sans-serif}
+  a{color:#2b57cc;text-decoration:none}
+  a:hover{color:#1e3f9c;text-decoration:underline}
+  @keyframes qFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes qDrawer{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  /* hovers — no canvas eram style-hover, aqui viram CSS de verdade */
+  .h-dark:hover{background:#2b57cc!important;transform:translateY(-1px)}
+  .h-darkflat:hover{background:#2b57cc!important}
+  .h-line:hover{border-color:#121a2b!important}
+  .h-ink:hover{color:#121a2b!important}
+  .h-opt:not(.locked):hover{border-color:var(--hbd)!important;transform:translateY(-1px)}
+  .h-card:hover{border-color:#121a2b!important;transform:translateY(-2px)}
+
+  /* tipografia do resumo */
+  .rsm{font-size:16.5px;line-height:1.72;color:#2a3141;max-width:64ch}
+  .rsm h2{font-family:'Newsreader',Georgia,serif;font-size:27px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:42px 0 14px;padding-top:20px;border-top:1px solid #e4e0d8;text-wrap:pretty}
+  .rsm h2:first-child{margin-top:0;padding-top:0;border-top:0}
+  .rsm h3{font-family:'Newsreader',Georgia,serif;font-size:20px;font-weight:600;letter-spacing:-.01em;margin:28px 0 10px;text-wrap:pretty}
+  .rsm h4{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2b57cc;margin:24px 0 8px}
+  .rsm p{margin:0 0 15px;text-wrap:pretty}
+  .rsm ul,.rsm ol{margin:0 0 15px;padding-left:22px}
+  .rsm li{margin-bottom:7px;text-wrap:pretty}
+  .rsm li>ul,.rsm li>ol{margin:7px 0 0}
+  .rsm strong{font-weight:600;color:#121a2b}
+  .rsm em{font-style:italic}
+  .rsm code{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:#efece5;border:1px solid #e4e0d8;border-radius:5px;padding:1px 5px}
+  .rsm hr{border:0;border-top:1px solid #e4e0d8;margin:32px 0}
+  .rsm blockquote{margin:0 0 18px;padding:15px 18px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 12px 12px 0;font-size:15px;line-height:1.65;color:#39404f}
+  .rsm blockquote p:last-child{margin-bottom:0}
+  .rsm .tbl{overflow-x:auto;margin:0 0 20px;border:1px solid #e4e0d8;border-radius:12px;background:#fff}
+  .rsm table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+  .rsm th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a8578;font-weight:600;padding:11px 14px;background:#faf9f6;border-bottom:1px solid #e4e0d8;white-space:nowrap}
+  .rsm td{padding:11px 14px;border-bottom:1px solid #efece5;vertical-align:top;text-wrap:pretty}
+  .rsm tr:last-child td{border-bottom:0}
+  .rsm .key{background:#f2f6fb;border:1px solid #d6e2f4;border-radius:12px;padding:16px 18px;margin:0 0 18px}
+  .rsm .key>*:last-child{margin-bottom:0}
+
+  /* figuras — no resumo e na questao */
+  .fig{margin:0 0 20px;background:#fff;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden}
+  .fig img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .fig figcaption{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#8a8578;padding:9px 13px;border-top:1px solid #efece5;background:#faf9f6;text-wrap:pretty}
+  .qfig{margin:0 0 20px}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;z-index:90;background:rgba(18,26,43,.86);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  #lb.on{display:flex;animation:qFade .16s ease}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+
+  @media(max-width:560px){
+    .rsm{font-size:16px}
+    .rsm h2{font-size:24px}
+    .home-grid{grid-template-columns:1fr!important}
+  }
+</style>
+</head>
+<body>
+
+<div style="min-height:100vh;background:#f5f3ef;color:#121a2b;font-family:'IBM Plex Sans',system-ui,sans-serif">
+  <header style="position:sticky;top:0;z-index:30;background:rgba(245,243,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e4e0d8">
+    <div style="max-width:720px;margin:0 auto;padding:12px 16px 10px" id="hdr"></div>
+  </header>
+  <main style="max-width:720px;margin:0 auto;padding:0 16px 80px" id="stage"></main>
+</div>
+<div id="lb"><img alt=""></div>
+
+<script type="text/html" id="resumoSrc"><p>Faça o simulado antes de abrir esta página. Depois, use cada tabela para localizar os temas em que errou — a explicação de cada questão começa com a área e o tema — e volte ao material daquela aula. As tabelas dizem o que foi cobrado, não a resposta.</p>
+<div class="tbl"><table><thead><tr><th>Área</th><th>Questões</th><th>Casos clínicos</th></tr></thead><tbody><tr><td>Geriatria</td><td>10</td><td>10</td></tr><tr><td>Psiquiatria</td><td>10</td><td>10</td></tr><tr><td>Neurologia</td><td>10</td><td>10</td></tr><tr><td>Otorrinolaringologia</td><td>10</td><td>9</td></tr><tr><td>Oftalmologia</td><td>10</td><td>10</td></tr><tr><td>Práticas de emergência</td><td>10</td><td>6</td></tr><tr><td><strong>Total</strong></td><td><strong>60</strong></td><td><strong>55</strong></td></tr></tbody></table></div>
+<h2>Geriatria</h2>
+<div class="tbl"><table><thead><tr><th>Tema</th><th>O que foi cobrado</th></tr></thead><tbody><tr><td>Avaliação Geriátrica Ampla</td><td>Interpretação da triagem da MNA e conduta subsequente</td></tr><tr><td>Delirium</td><td>Manejo de delirium induzido por fármaco anticolinérgico</td></tr><tr><td>Demência</td><td>Conversão de rivastigmina oral para adesivo transdérmico</td></tr><tr><td>Depressão no Idoso</td><td>escolha de ISRS no idoso com perda de peso</td></tr><tr><td>Fragilidade e Sarcopenia</td><td>Técnica de aferição da circunferência da panturrilha no SARC-CalF</td></tr><tr><td>Iatrogenia</td><td>Conduta em TSH elevado durante levotiroxina</td></tr><tr><td>Osteoporose</td><td>Reação de fase aguda após ácido zoledrônico inicial</td></tr><tr><td>Polifarmácia</td><td>Interação entre antibiótico e varfarina no idoso</td></tr><tr><td>Quedas no Idoso</td><td>Prevenção de quedas associadas à noctúria no idoso</td></tr><tr><td>Tontura no Idoso</td><td>Classificação da hipotensão ortostática com taquicardia compensatória</td></tr></tbody></table></div>
+<blockquote><p>Errou alguma daqui? Abra a página de revisão de SAI, treine o tema e use "Consultar no resumo" na questão que errar.</p></blockquote>
+<h2>Psiquiatria</h2>
+<div class="tbl"><table><thead><tr><th>Tema</th><th>O que foi cobrado</th></tr></thead><tbody><tr><td>Emergências Psiquiátricas</td><td>Prazo legal na internação involuntária</td></tr><tr><td>Esquizofrenia e Outras Psicoses</td><td>Monitoramento laboratorial inicial da clozapina</td></tr><tr><td>Exame Psíquico</td><td>Reconhecer redução do pragmatismo em depressão</td></tr><tr><td>Psicofarmacoterapia</td><td>Interação IMAO-tiramina e risco de crise hipertensiva</td></tr><tr><td>TOC e TEPT</td><td>Manejo farmacológico da insônia persistente no TEPT</td></tr><tr><td>Transtorno Afetivo Bipolar</td><td>escolha farmacológica na depressão bipolar mista</td></tr><tr><td>Transtorno Depressivo</td><td>perfil farmacológico da mirtazapina na depressão</td></tr><tr><td>Transtornos Alimentares</td><td>Diagnóstico de ortorexia nervosa e principais diferenciais.</td></tr><tr><td>Transtornos de Ansiedade</td><td>Diagnóstico de ansiedade de separação no adulto pelo DSM-5-TR</td></tr><tr><td>Transtornos por Uso de Substâncias</td><td>Reconhecimento da alucinose alcoólica na abstinência.</td></tr></tbody></table></div>
+<blockquote><p>Errou alguma daqui? Abra a página de revisão de SAI, treine o tema e use "Consultar no resumo" na questão que errar.</p></blockquote>
+<h2>Neurologia</h2>
+<div class="tbl"><table><thead><tr><th>Tema</th><th>O que foi cobrado</th></tr></thead><tbody><tr><td>AVC Isquêmico e Hemorrágico</td><td>Prevenção secundária no icto transitório</td></tr><tr><td>Alzheimer e Demências</td><td>Diagnóstico sindrômico de comprometimento cognitivo leve</td></tr><tr><td>Cefaleias</td><td>Característica postural da cefaleia por hipotensão liquórica</td></tr><tr><td>Coma e Estados Alterados de Consciência</td><td>Diagnóstico localizatório de miose com semiptose no coma</td></tr><tr><td>Epilepsias</td><td>Indicação de tratamento após segunda crise não provocada</td></tr><tr><td>Esclerose Múltipla</td><td>Conduta no surto de esclerose múltipla refratário a corticoide.</td></tr><tr><td>Miastenia Gravis e Guillain-Barré</td><td>Líquor na síndrome de Guillain-Barré</td></tr><tr><td>Neuropatias Periféricas</td><td>causa de paralisia braquial inferior com síndrome de Horner</td></tr><tr><td>Parkinsonismo</td><td>Conduta diante de resposta pobre inicial à levodopa</td></tr><tr><td>Semiologia Neurológica</td><td>Padrão de marcha da doença de Parkinson.</td></tr></tbody></table></div>
+<blockquote><p>Errou alguma daqui? Abra a página de revisão de SAI, treine o tema e use "Consultar no resumo" na questão que errar.</p></blockquote>
+<h2>Otorrinolaringologia</h2>
+<div class="tbl"><table><thead><tr><th>Tema</th><th>O que foi cobrado</th></tr></thead><tbody><tr><td>Anátomo-Fisiologia do Sistema Auditivo</td><td>Função da janela redonda na fisiologia coclear</td></tr><tr><td>Disacusias</td><td>Conduta inicial na presbiacusia com perda moderada</td></tr><tr><td>Disfonias</td><td>tratamento antiviral adjuvante da papilomatose laríngea</td></tr><tr><td>Faringotonsilites e SAOS</td><td>Complicação cardiovascular da obstrução crônica das vias aéreas</td></tr><tr><td>Introdução à Audiologia</td><td>fenômeno da curva-sombra na audiometria sem mascaramento</td></tr><tr><td>Otites</td><td>Tratamento medicamentoso da síndrome de Ramsay Hunt</td></tr><tr><td>Otoscopia</td><td>Correlação otoscópica de nível líquido e bolhas</td></tr><tr><td>Rinites e Rinossinusites</td><td>Tratamento da rinite medicamentosa por descongestionante tópico</td></tr><tr><td>Urgências em Otorrinolaringologia</td><td>Identificação de fístula liquórica pós-traumática</td></tr><tr><td>Zumbido e Tontura</td><td>conduta no zumbido pulsátil</td></tr></tbody></table></div>
+<blockquote><p>Errou alguma daqui? Abra a página de revisão de SAI, treine o tema e use "Consultar no resumo" na questão que errar.</p></blockquote>
+<h2>Oftalmologia</h2>
+<div class="tbl"><table><thead><tr><th>Tema</th><th>O que foi cobrado</th></tr></thead><tbody><tr><td>Alterações Palpebrais</td><td>Diagnóstico de nódulo palpebral doloroso</td></tr><tr><td>Ambliopia</td><td>Conduta inicial na catarata congênita com ambliopia por privação.</td></tr><tr><td>Catarata</td><td>complicação da catarata hipermadura e glaucoma facolítico</td></tr><tr><td>Descolamento de Retina e Oclusões Vasculares</td><td>Distinção clínica do descolamento tracional</td></tr><tr><td>Diagnóstico Diferencial do Olho Vermelho</td><td>Indicação cirúrgica no pterígio com comprometimento visual.</td></tr><tr><td>Doenças da Córnea</td><td>Manejo do halo senil em paciente jovem</td></tr><tr><td>Estrabismo</td><td>indicação de transposição muscular na paralisia do VI nervo</td></tr><tr><td>Glaucoma</td><td>Significado da hemorragia na borda do disco</td></tr><tr><td>Retinopatia Diabética</td><td>Tratamento do edema macular diabético refratário</td></tr><tr><td>Urgências Oftalmológicas</td><td>Reconhecimento do glaucoma agudo de ângulo fechado</td></tr></tbody></table></div>
+<blockquote><p>Errou alguma daqui? Abra a página de revisão de SAI, treine o tema e use "Consultar no resumo" na questão que errar.</p></blockquote>
+<h2>Práticas de emergência</h2>
+<div class="tbl"><table><thead><tr><th>Tema</th><th>O que foi cobrado</th></tr></thead><tbody><tr><td>Análise Crítica de Artigos Científicos</td><td>Interpretação de desfecho exploratório em ensaio clínico</td></tr><tr><td>Arritmias</td><td>Droga de escolha na torsades de pointes</td></tr><tr><td>Arritmias</td><td>Papel diagnóstico da adenosina no flutter</td></tr><tr><td>Declaração de Óbito</td><td>Conduta médica em óbito domiciliar natural com assistência regular</td></tr><tr><td>Parada Cardiorrespiratória</td><td>conduta na AESP suspeita de TEP</td></tr><tr><td>Parada Cardiorrespiratória</td><td>tempo máximo de pausa na RCP</td></tr><tr><td>Prescrição Médica</td><td>Interação entre opioide e benzodiazepínico</td></tr><tr><td>Prescrição Médica</td><td>Limite de produtos por notificação de receita controlada</td></tr><tr><td>Protocolo ABCDE e Dispositivos</td><td>prazo do ECG na avaliação inicial da dor torácica</td></tr><tr><td>Protocolo ABCDE e Dispositivos</td><td>reconhecimento de EAP pelo padrão auscultatório</td></tr></tbody></table></div>
+<blockquote><p>Errou alguma daqui? Abra a página de revisão de SAI, treine o tema e use "Consultar no resumo" na questão que errar.</p></blockquote></script>
+<!-- Tutor local: define window.DEEPSEEK_KEY. O arquivo NAO vai para o repositorio,
+     entao online ele da 404 e o chat simplesmente nao aparece. -->
+<script src="../deepseek_key.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTRATO DE DADOS — para adaptar a outro tema, troque apenas QUIZ e o resumo.
+   Cada item: { question, options[2..6], correctIndex, explanation }
+   ──────────────────────────────────────────────────────────────────────────── */
+var TITLE      = "Simulado SAI III · Final";
+var EYEBROW    = "Simulado · Saúde do Adulto e do Idoso III";
+var DISCIPLINA = "Simulados";   // pasta de origem (PED, GO...) — usada pelo índice
+var SUBTITLE = "O último simulado antes da prova: sessenta questões inéditas";
+var INTRO    = "60 questões objetivas, 10 de cada área — Geriatria, Psiquiatria, Neurologia, Otorrino, Oftalmo e Práticas de emergência —, escritas a partir dos resumos de cada tema e revisadas. Tempo sugerido: 90 minutos, sem consulta. A explicação de cada questão começa pela área e pelo tema.";
+
+var QUIZ = [
+  {
+    "question": "Homem, 68 anos, com câncer de pulmão avançado em cuidados paliativos domiciliares, com acompanhamento regular da equipe de saúde da família, é encontrado morto em casa. A equipe é acionada. Qual é a conduta correta?",
+    "options": [
+      "Emitir a Declaração de Óbito",
+      "Encaminhar o corpo ao IML",
+      "Encaminhar o corpo ao SVO",
+      "Solicitar necropsia do corpo"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Declaração de Óbito) Trata-se de óbito natural com assistência médica regular, o que permite ao médico da equipe emitir a Declaração de Óbito. O IML é reservado a causas externas, o SVO a mortes suspeitas ou sem assistência, e a necropsia não é obrigatória quando a causa é conhecida."
+  },
+  {
+    "question": "Paciente em uso de rivastigmina oral 9 mg/dia será convertido para adesivo transdérmico. Qual adesivo é o adequado?",
+    "options": [
+      "Patch 10 (18 mg)",
+      "Patch 5 (9 mg)",
+      "Patch 15 (27 mg)",
+      "Patch 20 (36 mg)"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Demência) Doses orais de 6 a 12 mg/dia correspondem ao adesivo Patch 10 (9,5 mg/24h), faixa em que 9 mg/dia se enquadra. O Patch 5 é indicado para doses orais abaixo de 6 mg/dia, e o Patch 15 para doses mais altas, conforme a tabela de conversão."
+  },
+  {
+    "question": "Paciente de 68 anos com episódio depressivo maior refere insônia inicial e perda de apetite importantes, com emagrecimento. Qual fármaco apresenta perfil mais favorável para esses sintomas vegetativos?",
+    "options": [
+      "Mirtazapina",
+      "Bupropiona",
+      "Fluoxetina",
+      "Venlafaxina"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Transtorno Depressivo) A mirtazapina é antagonista alfa-2 e tem efeito sedativo e orexígeno, melhorando rapidamente sono e apetite. Bupropiona é ativadora e não aumenta apetite; fluoxetina e venlafaxina podem causar insônia e náusea, não sendo ideais para esses sintomas."
+  },
+  {
+    "question": "Uma mulher de 42 anos usa oximetazolina nasal diariamente há 6 meses por obstrução nasal, referindo necessidade de doses crescentes. Qual é a conduta mais adequada?",
+    "options": [
+      "Suspender o vasoconstritor e iniciar corticoide tópico nasal",
+      "Trocar por outro descongestionante tópico de curta ação",
+      "Manter o descongestionante e associar anti-histamínico oral",
+      "Iniciar corticoide oral sistêmico em dose imunossupressora"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Rinites e Rinossinusites) O uso crônico de descongestionante tópico causa rinite medicamentosa com congestão de rebote. A conduta é suspender o vasoconstritor e cobrir o rebote com corticoide tópico nasal. Trocar por outro descongestionante perpetua o ciclo de dependência."
+  },
+  {
+    "question": "Um paciente em coma após trauma cervical apresenta miose no olho direito e discreta queda da pálpebra direita, com reflexo fotomotor presente bilateralmente. Qual é a localização mais provável da lesão?",
+    "options": [
+      "Via simpática direita",
+      "Nervo oculomotor direito",
+      "Via simpática esquerda",
+      "Nervo óptico direito"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Coma e Estados Alterados de Consciência) Miose unilateral com semiptose e reflexo fotomotor presente caracteriza a síndrome de Claude Bernard-Horner, que indica lesão da via simpática ipsilateral à miose. Uma lesão do nervo oculomotor causaria midríase e ptose completa, não miose; o nervo óptico não altera o diâmetro pupilar em repouso, apenas o reflexo à luz no olho afetado."
+  },
+  {
+    "question": "Mulher de 78 anos, com insônia, iniciou há duas semanas difenidramina 50 mg à noite. Há 24 horas, apresenta sonolência, desatenção, desorientação e flutuação do quadro, compatível com delirium. Exames iniciais sem alterações infecciosas ou metabólicas. Qual é a conduta mais adequada em relação à medicação?",
+    "options": [
+      "Suspender a difenidramina e reavaliar o quadro.",
+      "Trocar a difenidramina por diazepam 5 mg à noite.",
+      "Associar haloperidol 1 mg por via oral à noite.",
+      "Manter a difenidramina e prescrever hidratação."
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Delirium) A difenidramina é anti-histamínico de primeira geração com ação anticolinérgica central, um precipitante clássico de delirium no idoso; a conduta inicial é suspender o fármaco causador. O distrator mais tentador, diazepam, é incorreto porque benzodiazepínicos podem precipitar ou prolongar o delirium, exceto na abstinência alcoólica ou de sedativos."
+  },
+  {
+    "question": "Em um ensaio clínico randomizado, o desfecho primário não mostra diferença estatística, mas um desfecho exploratório pré-especificado mostra benefício em um subgrupo. Qual é a interpretação correta segundo a análise crítica de artigos científicos?",
+    "options": [
+      "Gerar hipóteses para estudos futuros",
+      "Confirmar o benefício no subgrupo",
+      "Descartar o resultado exploratório",
+      "Recomendar a intervenção a todos"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Análise Crítica de Artigos Científicos) Desfechos exploratórios não têm o mesmo rigor estatístico do desfecho primário e servem para gerar hipóteses. O distrator 'Confirmar o benefício no subgrupo' é tentador, mas trata um achado exploratório como conclusão definitiva, o que a leitura crítica não permite."
+  },
+  {
+    "question": "Paciente com esclerose múltipla remitente-recorrente apresenta surto grave de mielite com paraparesia e não melhora após cinco dias de metilprednisolona intravenosa. Qual é a conduta mais apropriada?",
+    "options": [
+      "Plasmaférese",
+      "Imunoglobulina",
+      "Ciclofosfamida",
+      "Fisioterapia"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Esclerose Múltipla) Em surto grave de esclerose múltipla refratário ao corticoide, a plasmaférese é a próxima conduta, pois remove anticorpos e mediadores inflamatórios. A imunoglobulina não é indicada como resgate na EM, e a ciclofosfamida é imunossupressão de manutenção, não tratamento de surto agudo."
+  },
+  {
+    "question": "Idoso de 78 anos relata tontura ao levantar da cama. Aferida a PA deitado (150/90 mmHg) e em pé após 2 minutos (120/70 mmHg), com FC que sobe de 72 para 96 bpm. Como essa hipotensão ortostática é classificada?",
+    "options": [
+      "Hipotensão ortostática simpaticotônica",
+      "Hipotensão ortostática neurogênica",
+      "Hipotensão ortostática medicamentosa",
+      "Hipotensão ortostática idiopática"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Tontura no Idoso) A hipotensão ortostática acompanhada de aumento da frequência cardíaca é denominada simpaticotônica, indicando compensação simpática preservada. A forma neurogênica costuma cursar sem taquicardia reflexa; as demais opções não definem esse tipo de resposta cronotrópica."
+  },
+  {
+    "question": "Paciente com retinopatia diabética proliferativa apresenta descolamento de retina com superfície côncava, lisa e sem mobilidade à movimentação ocular. Qual o mecanismo fisiopatológico?",
+    "options": [
+      "Descolamento tracional",
+      "Descolamento regmatogênico",
+      "Descolamento exsudativo",
+      "Descolamento inflamatório"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Descolamento de Retina e Oclusões Vasculares) No descolamento tracional, membranas fibrovasculares contraem-se e puxam a retina, sem rotura, resultando em superfície côncava, lisa e imóvel. O regmatogênico tem rotura e superfície convexa, ondulada e móvel; o exsudativo é convexo, liso, com líquido que muda com a postura."
+  },
+  {
+    "question": "À otoscopia, a presença de nível líquido ou bolhas de ar atrás da membrana timpânica indica:",
+    "options": [
+      "Derrame na orelha média",
+      "Otite média supurada",
+      "Perfuração timpânica",
+      "Retração da membrana"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Otoscopia) O nível líquido ou bolhas de ar atrás da membrana timpânica caracterizam derrame na orelha média. A otite média supurada costuma cursar com abaulamento e pus por transparência, e a retração é deformidade da membrana sem conteúdo líquido."
+  },
+  {
+    "question": "Um homem de 30 anos, sem comorbidades, apresenta segunda crise tônico-clônica generalizada espontânea em 6 meses. Exames de imagem e EEG são normais. Qual é a conduta mais adequada?",
+    "options": [
+      "Iniciar antiepiléptico em monoterapia",
+      "Aguardar terceira crise para tratar",
+      "Solicitar RM e EEG antes de tratar",
+      "Tratar apenas se houver lesão estrutural"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Epilepsias) Após a segunda crise espontânea, a chance de recorrência ultrapassa 70%, justificando início de fármaco antiepiléptico mesmo com exames normais. Aguardar nova crise ou condicionar o tratamento a lesão estrutural aumenta o risco de novas crises; a monoterapia é a abordagem preferida."
+  },
+  {
+    "question": "Homem de 30 anos com esquizofrenia refratária inicia clozapina. Qual exame deve ser solicitado com maior frequência nas primeiras 18 semanas de tratamento?",
+    "options": [
+      "Hemograma completo",
+      "Glicemia de jejum",
+      "Eletrocardiograma",
+      "Prolactina sérica"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Esquizofrenia e Outras Psicoses) A clozapina pode causar agranulocitose, por isso o hemograma deve ser feito semanalmente nas primeiras 18 semanas e mensalmente depois. Glicemia e eletrocardiograma são úteis no acompanhamento inicial, mas não exigem a mesma frequência; a clozapina praticamente não eleva a prolactina."
+  },
+  {
+    "question": "Paciente de 45 anos apresenta otalgia em queimação, vesículas no pavilhão auricular e paralisia facial periférica há 2 dias. Diagnosticado com síndrome de Ramsay Hunt. Além de proteger o olho, a conduta medicamentosa indicada é:",
+    "options": [
+      "Prednisolona oral e aciclovir oral",
+      "Ciprofloxacino tópico e aciclovir oral",
+      "Prednisolona oral e amoxicilina oral",
+      "Aciclovir oral isolado por 7 dias"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Otites) Na síndrome de Ramsay Hunt, além de proteger o olho, associa-se corticosteroide oral (prednisolona 60 mg/dia por 7 dias) a antiviral oral por 7 dias (aciclovir ou valaciclovir). O antiviral isolado não trata a neurite e o edema do nervo facial, e antibióticos não têm ação antiviral."
+  },
+  {
+    "question": "Mulher, 68 anos, hipertensa em uso de carvedilol e losartana, chega com dispneia progressiva há 2 horas. FR 30 irpm, SpO₂ 88% em ar ambiente. Ausculta pulmonar: estertores crepitantes bilaterais até ápices, sem sibilos. Qual é a principal hipótese diagnóstica?",
+    "options": [
+      "Insuficiência cardíaca descompensada",
+      "Pneumonia lobar bilateral extensa",
+      "Exacerbação de DPOC com hipoxemia",
+      "Tromboembolismo pulmonar agudo maciço"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Protocolo ABCDE e Dispositivos) Estertores crepitantes bilaterais até ápices em paciente hipertensa com dispneia e hipoxemia indicam congestão pulmonar por insuficiência cardíaca descompensada (EAP). DPOC teria sibilos e tempo expiratório prolongado, pneumonia costuma ter febre e estertores localizados, e TEP apresenta ausculta pulmonar normal."
+  },
+  {
+    "question": "Idoso de 80 anos, com catarata avançada, apresenta ao exame córtex liquefeito e núcleo afundado no interior do saco capsular, configurando catarata hipermadura (morganiana). Qual complicação essa evolução predispõe diretamente?",
+    "options": [
+      "Glaucoma facolítico",
+      "Glaucoma facomórfico",
+      "Endoftalmite aguda",
+      "Ceratopatia bolhosa"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Catarata) A catarata hipermadura permite extravasamento de proteínas do cristalino pela cápsula, que obstruem a malha trabecular e elevam a pressão intraocular, caracterizando glaucoma facolítico. O glaucoma facomórfico decorre do aumento do volume do cristalino com fechamento angular, e não do núcleo afundado. Endoftalmite e ceratopatia bolhosa são complicações cirúrgicas, não da evolução natural da catarata."
+  },
+  {
+    "question": "Homem de 30 anos com mania grave é internado sem consentimento, a pedido da família. De acordo com a Lei 10.216/2001, qual é a conduta obrigatória?",
+    "options": [
+      "Comunicar ao Ministério Público em 72h",
+      "Comunicar à polícia em até 24 horas",
+      "Aguardar ordem judicial para internação",
+      "Pedir avaliação de junta médica em 48h"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Emergências Psiquiátricas) A Lei 10.216/2001 prevê três modalidades de internação psiquiátrica. Na internação involuntária, o paciente é internado sem consentimento a pedido de terceiro, e o Ministério Público deve ser comunicado em até 72 horas. A ordem judicial é característica da internação compulsória, não da involuntária."
+  },
+  {
+    "question": "Homem de 70 anos tem parkinsonismo rígido-acinético simétrico, sem tremor, e não apresenta melhora com levodopa após 4 meses de uso. Qual é a conduta mais apropriada?",
+    "options": [
+      "Rever o diagnóstico diferencial",
+      "Aumentar a dose da levodopa",
+      "Associar um anticolinérgico",
+      "Indicar cirurgia estereotáxica"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Parkinsonismo) A resposta pobre à levodopa desde as fases iniciais sugere erro diagnóstico, sendo prioritário revisar o diagnóstico diferencial. Aumentar a dose de levodopa pode mascarar ou retardar o diagnóstico correto, e anticolinérgico não melhora acinesia. A cirurgia é contraindicada antes de cinco anos de evolução e em quadros atípicos."
+  },
+  {
+    "question": "Mulher, 68 anos, refere dificuldade progressiva para entender a fala, principalmente em ambientes ruidosos. A audiometria mostra perda neurossensorial bilateral simétrica em rampa descendente, com timpanometria tipo A. Qual é a conduta mais adequada?",
+    "options": [
+      "Adaptação de AASI bilateral",
+      "Implante coclear unilateral",
+      "Sistema FM em sala de aula",
+      "Estapedotomia com pistão"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Disacusias) Na presbiacusia com perda neurossensorial bilateral e moderada, a amplificação sonora com AASI bilateral é a conduta inicial, pois a cóclea ainda mantém função residual. O implante coclear é reservado para perdas profundas com falha da amplificação; a estapedotomia corrige a fixação do estribo na otosclerose condutiva."
+  },
+  {
+    "question": "Um homem de 34 anos apresenta fraqueza ascendente simétrica iniciada há 10 dias, arreflexia e parestesias. A punção lombar mais provavelmente mostrará:",
+    "options": [
+      "Proteína elevada com celularidade normal",
+      "Proteína normal com pleocitose linfocítica",
+      "Proteína elevada com pleocitose neutrofílica",
+      "Proteína e celularidade dentro da normalidade"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Miastenia Gravis e Guillain-Barré) Na síndrome de Guillain-Barré, a punção lombar demonstra a clássica dissociação proteico-citológica: proteína elevada com celularidade normal. A pleocitose linfocítica ou neutrofílica sugere outros diagnósticos, como infecção ou inflamação do sistema nervoso central, e proteínas e celularidade normais não apoiam a hipótese."
+  },
+  {
+    "question": "Paciente de 42 anos, vítima de traumatismo craniano, evolui com paralisia completa do VI nervo à esquerda. Após 8 meses sem recuperação, mantém esotropia acentuada e diplopia. Qual técnica cirúrgica é mais indicada para corrigir o desvio?",
+    "options": [
+      "Transposição muscular",
+      "Retrocesso do medial",
+      "Ressecção do lateral",
+      "Toxina no reto medial"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Estrabismo) Na paralisia completa do VI nervo sem recuperação após 6 meses, a cirurgia pode ser indicada; a transposição redireciona a ação de músculos funcionantes, pois o reto lateral paralisado não responde ao fortalecimento. Retrocesso e ressecção são usados em desvios não paralíticos, e a toxina é medida precoce para evitar contratura."
+  },
+  {
+    "question": "Mulher de 68 anos, hipotireoidismo em uso de levotiroxina 75 mcg/dia há 5 anos, traz TSH de 8,5 mUI/L (VR 0,4-4,0) em exame de rotina. Nega sintomas novos e diz tomar o comprimido diariamente. Qual a conduta inicial mais apropriada?",
+    "options": [
+      "Conferir horário e jejum da levotiroxina",
+      "Aumentar a dose imediatamente em 25 mcg/dia",
+      "Pedir ultrassom e anticorpos da tireoide",
+      "Trocar a levotiroxina por liotironina oral"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Iatrogenia) Em paciente em uso de levotiroxina com TSH elevado, o primeiro passo é verificar como o medicamento é tomado, pois uso com alimentos ou fora do jejum reduz a absorção e é causa comum de TSH alto. Aumentar a dose ou trocar a medicação sem essa checagem pode causar iatrogenia por sobretratamento. Ultrassom e anticorpos não resolvem a causa quando o problema é adesão ou horário inadequado."
+  },
+  {
+    "question": "Mulher de 28 anos recusa promoção que exige viagens semanais porque teme ficar longe do marido; quando ele viaja, ela não dorme, liga repetidamente e sente náuseas. Os sintomas começaram há 7 meses, após um assalto na rua, e causam prejuízo no trabalho. Qual o diagnóstico mais provável?",
+    "options": [
+      "Transtorno de ansiedade de separação",
+      "Transtorno de ansiedade generalizada",
+      "Agorafobia sem transtorno de pânico",
+      "Transtorno de estresse pós-traumático"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Transtornos de Ansiedade) O quadro preenche critérios para transtorno de ansiedade de separação no adulto: medo excessivo de afastar-se da figura de apego, sintomas por mais de 6 meses e prejuízo funcional. O assalto é a pegadinha: TEPT exigiria revivescências, evitação de pistas do trauma e hipervigilância, e não medo centrado na separação; TAG exigiria preocupação excessiva com vários temas."
+  },
+  {
+    "question": "Mulher de 65 anos, hipermetrope, chega ao pronto-socorro com dor ocular direita intensa, de início súbito, associada a náuseas, vômitos e visão turva. Ao exame: olho direito hiperemiado, córnea com edema, pupila média e pouco reativa, pressão intraocular de 52 mmHg. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Glaucoma agudo de ângulo fechado",
+      "Uveíte anterior com sinéquias",
+      "Endoftalmite bacteriana aguda",
+      "Celulite orbitária com proptose"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Urgências Oftalmológicas) Dor intensa com náuseas/vômitos, pupila média pouco reativa, córnea edemaciada e pressão intraocular muito elevada definem o glaucoma agudo de ângulo fechado, uma emergência. A uveíte anterior cursa com dor e vermelhidão, mas tipicamente apresenta pupila miótica e pressão intraocular normal ou baixa, não uma elevação aguda como a descrita."
+  },
+  {
+    "question": "Homem de 30 anos, vítima de trauma cranioencefálico há 3 dias, apresenta saída de secreção nasal clara e contínua pela narina direita, que se intensifica ao inclinar a cabeça. Qual é a principal hipótese diagnóstica?",
+    "options": [
+      "Fístula liquórica",
+      "Sinusite aguda",
+      "Rinite alérgica",
+      "Fratura de face"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Urgências em Otorrinolaringologia) Rinorreia clara e contínua após trauma cranioencefálico, que piora ao inclinar a cabeça, sugere fístula liquórica por fratura da base do crânio, com risco de meningite; a confirmação é feita com beta-2-transferrina no líquido. Sinusite e rinite alérgica não têm relação com o trauma nem dão rinorreia aquosa contínua."
+  },
+  {
+    "question": "Sobre o uso de adenosina no flutter atrial com condução 2:1, é correto afirmar:",
+    "options": [
+      "Pode expor as ondas F ao lentificar a condução AV",
+      "Reverte o flutter atrial na maioria dos casos",
+      "Contraindicada por risco de fibrilação ventricular",
+      "Não exerce qualquer efeito sobre a condução AV"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Arritmias) A adenosina bloqueia transitoriamente o nó AV, lentificando a condução e podendo expor as ondas F, o que auxilia no diagnóstico. Raramente reverte o flutter; não é contraindicada nem desprovida de efeito."
+  },
+  {
+    "question": "Paciente com edema macular diabético refratário a injeções intravítreas de anti-VEGF e já submetido a facectomia. Qual é a alternativa terapêutica mais indicada?",
+    "options": [
+      "Corticosteroide intravítreo",
+      "Fotocoagulação panretiniana",
+      "Vitrectomia via pars plana",
+      "Corticoide oral em dose alta"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Retinopatia Diabética) O corticosteroide intravítreo está indicado no edema macular diabético refratário ao anti-VEGF, sobretudo em olho pseudofácico (já operado de catarata), por sua ação anti-inflamatória e antipermeabilidade. A panfotocoagulação trata a retinopatia proliferativa, não o edema macular central; a vitrectomia fica para hemorragia vítrea ou tração macular; corticoide sistêmico não tem papel."
+  },
+  {
+    "question": "Durante a reanimação cardiopulmonar de um adulto em parada cardiorrespiratória, qual é o tempo máximo de interrupção das compressões torácicas para verificar o ritmo ou aplicar um choque?",
+    "options": [
+      "Menos de 10 segundos",
+      "Menos de 5 segundos",
+      "Menos de 15 segundos",
+      "Menos de 20 segundos"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Parada Cardiorrespiratória) A diretriz recomenda pausas de no máximo 10 segundos para verificar ritmo ou aplicar choque, priorizando a fração de compressão torácica. Pausas de 15 ou 20 segundos são excessivas, e 5 segundos, embora desejável, não é o limite formal."
+  },
+  {
+    "question": "Mulher de 32 anos, com transtorno bipolar tipo I, apresenta episódio depressivo atual com irritabilidade, inquietação psicomotora e pensamento acelerado, configurando depressão com características mistas. Qual é o fármaco de escolha para esta fase?",
+    "options": [
+      "Lurasidona",
+      "Sertralina",
+      "Venlafaxina",
+      "Bupropiona"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Transtorno Afetivo Bipolar) A lurasidona é a opção recomendada para depressão bipolar com características mistas. Sertralina e venlafaxina são contraindicadas nesse contexto pelo risco de piora dos sintomas mistos; bupropiona é segunda linha na depressão bipolar pura, mas não preferencial na forma mista."
+  },
+  {
+    "question": "Mulher de 60 anos com perda auditiva severa à direita. Na audiometria tonal sem mascaramento, os limiares da orelha direita aparecem falsamente melhores. Esse achado corresponde a:",
+    "options": [
+      "Curva-sombra",
+      "Recrutamento",
+      "Diploacusia",
+      "Presbiacusia"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Introdução à Audiologia) A curva-sombra ocorre quando o som apresentado à orelha testada atravessa o crânio e é percebido pela orelha não testada, mascarando o limiar real. O recrutamento é um fenômeno coclear de crescimento anormal da sensação de intensidade, não um artefato do exame."
+  },
+  {
+    "question": "Mulher de 68 anos com osteoporose recebe primeira infusão de ácido zoledrônico. No dia seguinte, apresenta febre, mialgia e mal-estar. Qual é a conduta?",
+    "options": [
+      "Orientar que é reação de fase aguda e tratar sintomas",
+      "Suspender o zoledronato e iniciar alendronato oral",
+      "Coletar hemoculturas e prescrever antibiótico venoso",
+      "Prescrever corticoide profilático na próxima infusão"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Osteoporose) Após a primeira infusão de ácido zoledrônico, febre e mialgia configuram reação de fase aguda, autolimitada e que não contraindica as próximas doses. O distrator mais tentador é suspender o tratamento, mas isso é desnecessário; a conduta é apenas alívio sintomático."
+  },
+  {
+    "question": "Paciente de 65 anos com glaucoma primário de ângulo aberto em uso de colírio hipotensor. À fundoscopia, observa-se hemorragia na borda inferior do disco óptico. Qual é o significado desse achado?",
+    "options": [
+      "Sinaliza progressão do glaucoma",
+      "Representa oclusão de veia central",
+      "É sinal de hipertensão arterial",
+      "Sugere neuropatia óptica isquêmica"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Glaucoma) A hemorragia na borda do disco óptico (de Drance) é bem específica de glaucoma e indica provável progressão do dano, mesmo com a PIO aparentemente controlada — costuma pedir meta pressórica mais baixa. A oclusão de veia central daria hemorragias retinianas difusas, e a hipertensão arterial não explica esse achado localizado no disco."
+  },
+  {
+    "question": "Mulher de 34 anos, vítima de violência sexual há 8 meses, com diagnóstico de TEPT, apresenta revivescências, evitação e hipervigilância. Está em uso de sertralina há 10 semanas, com resposta parcial e insônia grave persistente. Qual é a conduta farmacológica mais adequada para o manejo da insônia nesse caso?",
+    "options": [
+      "Associar mirtazapina em dose baixa",
+      "Adicionar clonazepam ao esquema",
+      "Substituir por quetiapina isolada",
+      "Prescrever zolpidem por curto prazo"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · TOC e TEPT) A mirtazapina é opção eficaz para insônia grave associada ao TEPT, sem os riscos dos benzodiazepínicos. O clonazepam, embora sedativo, deve ser evitado porque pode prejudicar o processamento da memória traumática e aumentar o risco de cronificação. A quetiapina isolada não substitui o ISRS já iniciado para os sintomas centrais do TEPT."
+  },
+  {
+    "question": "Paciente de 58 anos com câncer de pâncreas em uso de morfina 10 mg VO a cada 4 horas para dor intensa inicia clonazepam 0,5 mg à noite para insônia, prescrito por outro médico. Após 3 dias, a esposa o encontra sonolento e com respiração lenta. Qual é o mecanismo mais provável da deterioração clínica?",
+    "options": [
+      "Depressão respiratória por sinergismo opioide-benzodiazepínico",
+      "Hipoglicemia por potencialização do efeito insulínico do clonazepam",
+      "Hipotensão postural por vasodilatação induzida pelo clonazepam",
+      "Acúmulo de morfina por inibição do CYP3A4 pelo clonazepam"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Prescrição Médica) Opioides e benzodiazepínicos deprimem o centro respiratório de forma sinérgica, causando sonolência e bradipneia. O distrator 'acúmulo de morfina por inibição do CYP3A4' é tentador, mas o clonazepam não é inibidor relevante dessa via, predominando a interação farmacodinâmica."
+  },
+  {
+    "question": "Durante a Avaliação Geriátrica Ampla, uma idosa de 80 anos é submetida à Mini Avaliação Nutricional (MNA). A pontuação da triagem é 9. Qual deve ser a conduta imediata?",
+    "options": [
+      "Completar avaliação global",
+      "Repetir triagem em 6 meses",
+      "Encaminhar ao nutricionista",
+      "Encerrar acompanhamento"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Avaliação Geriátrica Ampla) Na MNA, pontuação de triagem entre 8 e 11 indica risco nutricional; por isso, deve-se prosseguir com a avaliação global (itens G a R) para obter o escore total e classificar adequadamente. Encaminhar ao nutricionista é uma ação posterior, após a confirmação do estado nutricional."
+  },
+  {
+    "question": "Homem de 52 anos, etilista pesado, é levado à emergência 24 horas após o último gole. Apresenta tremor, sudorese e taquicardia. Refere ouvir vozes que comentam suas ações. Está orientado em tempo e espaço, sem flutuação do nível de consciência. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Alucinose alcoólica",
+      "Delirium tremens",
+      "Abstinência inicial",
+      "Psicose alcoólica"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Transtornos por Uso de Substâncias) A alucinose alcoólica surge 12 a 48 horas após a última dose, com alucinações (predominantemente auditivas) e consciência clara. O delirium tremens, diferentemente, cursa com desorientação, flutuação do nível de consciência e instabilidade autonômica grave, o que o diferencia deste caso."
+  },
+  {
+    "question": "Menino de 6 anos, com ronco persistente, pausas respiratórias durante o sono e respiração bucal há 2 anos. A oroscopia mostra tonsilas grau IV e a radiografia de cavum mostra adenoide obstrutiva. Se a obstrução não for corrigida, qual complicação cardiovascular crônica pode se desenvolver?",
+    "options": [
+      "Cor pulmonale crônico",
+      "Endocardite bacteriana",
+      "Miocardite viral aguda",
+      "Pericardite constritiva"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Faringotonsilites e SAOS) A obstrução crônica da via aérea superior causa hipóxia e retenção de CO2, levando a hipertensão pulmonar e sobrecarga do ventrículo direito, caracterizando o cor pulmonale. Endocardite bacteriana é uma complicação infecciosa e não decorre diretamente da obstrução adenoamigdaliana."
+  },
+  {
+    "question": "Homem de 60 anos, tabagista, apresenta dor no ombro direito, fraqueza e atrofia dos músculos intrínsecos da mão, hipoestesia no quarto e quinto dedos e ptose palpebral ipsilateral com miose. Qual a causa mais provável?",
+    "options": [
+      "Tumor de Pancoast",
+      "Costela cervical",
+      "Neurinoma do plexo",
+      "Trauma penetrante"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Neuropatias Periféricas) A paralisia braquial inferior (C8-T1) com síndrome de Claude-Bernard-Horner, em paciente tabagista com dor no ombro, aponta para tumor do ápice pulmonar (Pancoast). Costela cervical e neurinoma também podem causar lesão do plexo inferior, mas não explicam o quadro sistêmico e a dor torácica; trauma penetrante teria história de ferimento agudo."
+  },
+  {
+    "question": "Um homem de 52 anos, trabalhador rural com exposição solar crônica, apresenta lesão fibrovascular triangular que avança sobre a córnea até atingir o eixo visual. Qual é a conduta mais adequada?",
+    "options": [
+      "Remoção cirúrgica da lesão",
+      "Prescrever lágrima artificial",
+      "Iniciar corticoide tópico",
+      "Aplicar colírio antibiótico"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Diagnóstico Diferencial do Olho Vermelho) O pterígio que avança sobre o eixo visual compromete a visão e tem indicação de excisão cirúrgica. Lágrima artificial alivia o desconforto, mas não impede a progressão nem recupera a transparência corneana. Corticoide e antibiótico não têm papel na doença degenerativa."
+  },
+  {
+    "question": "Idoso de 78 anos, em uso de varfarina por fibrilação atrial, inicia ciprofloxacino para infecção urinária. Qual é o principal risco dessa associação?",
+    "options": [
+      "Aumento do risco de sangramento",
+      "Redução do efeito anticoagulante",
+      "Hepatotoxicidade medicamentosa",
+      "Nefrotoxicidade medicamentosa"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Polifarmácia) Antibióticos como ciprofloxacino podem potencializar o efeito da varfarina, elevando o INR e o risco de sangramento, por alterarem a flora intestinal e/ou inibirem enzimas. O distrator 'redução do efeito anticoagulante' remete ao padrão do álcool crônico, que é indutor enzimático, não ao antibiótico."
+  },
+  {
+    "question": "Segundo a legislação sanitária brasileira, quantos produtos farmacêuticos podem constar em uma única notificação de receita amarela (A) ou azul (B)?",
+    "options": [
+      "Apenas um produto",
+      "Até dois produtos",
+      "Até três produtos",
+      "Sem limite definido"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Prescrição Médica) As notificações amarela e azul só podem conter um único produto farmacêutico, conforme legislação de controle especial. 'Até dois produtos' é o distrator mais tentador, mas pacientes com dois controlados de listas diferentes precisam de duas notificações separadas."
+  },
+  {
+    "question": "Lactente de 2 meses tem catarata congênita unilateral densa à esquerda, confirmada pelo oftalmologista, com reflexo vermelho ausente desse lado. Qual é a conduta inicial?",
+    "options": [
+      "Cirurgia urgente para desobstruir o eixo visual.",
+      "Oclusão do olho contralateral por 6 horas ao dia.",
+      "Prescrição de óculos com hipermetropia plena.",
+      "Observação clínica até completar 7 anos de idade."
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Ambliopia) A catarata congênita densa priva a retina de imagem nítida durante o período crítico e causa ambliopia grave; a conduta é cirurgia precoce para desobstruir o eixo visual. A oclusão do olho bom só tem papel depois de corrigida a causa, e observar até os 7 anos inviabiliza a recuperação. Leucocoria sem diagnóstico pede avaliação oftalmológica urgente, porque também pode ser retinoblastoma."
+  },
+  {
+    "question": "Mulher, 55 anos, em uso de eritromicina, chega com palpitações e pré-síncope. ECG: taquicardia de QRS largo, polimórfica, com QT longo e amplitude que cresce e diminui em torno da linha de base. PA 110/70 mmHg, consciente. Qual a droga de escolha?",
+    "options": [
+      "Sulfato de magnésio 1 a 2 g EV",
+      "Amiodarona 150 mg EV em 10 min",
+      "Lidocaína 1 mg/kg EV em bolus",
+      "Adenosina 6 mg em bolus rápido"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Arritmias) Sulfato de magnésio 1 a 2 g EV é o tratamento específico da torsades de pointes, associada a QT longo. Amiodarona prolonga o QT e não deve ser usada; lidocaína e adenosina não revertem torsades."
+  },
+  {
+    "question": "Paciente de 45 anos com depressão em uso de tranilcipromina (IMAO) vai a uma festa. Qual alimento deve ser evitado para não desencadear crise hipertensiva?",
+    "options": [
+      "Queijos curados, embutidos e vinho",
+      "Queijos frescos, leite e iogurte",
+      "Pães, massas e arroz integrais",
+      "Frutas cítricas, tomate e vegetais"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Psicofarmacoterapia) A tranilcipromina inibe a MAO, impedindo a degradação da tiramina; alimentos ricos em tiramina, como queijos curados, embutidos e vinho, liberam noradrenalina em massa e causam crise hipertensiva. Queijos frescos e laticínios têm baixo teor de tiramina e não oferecem esse risco."
+  },
+  {
+    "question": "Homem de 82 anos, com depressão maior, relata perda de 6 kg nos últimos dois meses e IMC de 18. Qual ISRS é menos adequado para iniciar o tratamento?",
+    "options": [
+      "Fluoxetina",
+      "Sertralina",
+      "Escitalopram",
+      "Citalopram"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Depressão no Idoso) A fluoxetina tem efeito anorexígeno e meia-vida muito longa, o que a torna má escolha para um idoso que já perdeu peso. Sertralina e escitalopram são opções mais seguras nesse perfil, e o citalopram, embora tenha limite de dose no idoso, não piora o apetite."
+  },
+  {
+    "question": "Mulher de 42 anos relata zumbido pulsátil em ouvido direito, sincronizado com os batimentos cardíacos, sem perda auditiva. Qual é a conduta mais apropriada?",
+    "options": [
+      "Investigar causas vasculares",
+      "Encaminhar para terapia sonora",
+      "Solicitar audiometria apenas",
+      "Prescrever aparelho auditivo"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Zumbido e Tontura) Zumbido pulsátil sincronizado com o batimento cardíaco sai do terreno da disfunção coclear e aponta para causas vasculares ou de alto débito, exigindo investigação dirigida. Terapia sonora, aparelho auditivo e audiometria isolada não contemplam a etiologia vascular subjacente."
+  },
+  {
+    "question": "Homem de 70 anos, com doença de Parkinson, apresenta passos curtos, arrastados, sem balanço dos braços e com inclinação do tronco para frente. Qual é o padrão de marcha descrito?",
+    "options": [
+      "Marcha parkinsoniana",
+      "Marcha atáxica sensitiva",
+      "Marcha atáxica motora",
+      "Marcha apráxica frontal"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Semiologia Neurológica) A marcha parkinsoniana caracteriza-se por passos curtos e arrastados, ausência de balanço dos braços e inclinação do tronco, como descrito no caso. Marcha apráxica frontal cursa com incapacidade de iniciar os passos sem déficit motor, mas sem os achados parkinsonianos clássicos."
+  },
+  {
+    "question": "Homem de 68 anos, submetido a artroplastia de quadril há 6 dias, apresenta parada cardiorrespiratória em atividade elétrica sem pulso. Durante a reanimação, observa-se turgência jugular, murmúrio vesicular presente bilateralmente e hipotensão refratária à reposição volêmica. Qual é a conduta mais apropriada?",
+    "options": [
+      "Trombólise empírica",
+      "Pericardiocentese",
+      "Drenagem torácica",
+      "Gluconato de cálcio"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Parada Cardiorrespiratória) O quadro clínico sugere tromboembolismo pulmonar por imobilização pós-operatória, uma causa reversível que autoriza considerar trombólise durante a PCR. Pericardiocentese é indicada no tamponamento, e drenagem torácica no pneumotórax hipertensivo, mas os achados de murmúrio bilateral e ausência de trauma não sustentam essas hipóteses."
+  },
+  {
+    "question": "Homem de 60 anos, hipertenso, apresenta episódio de hemiparesia direita com recuperação completa em 30 minutos. TC de crânio normal. Após orientar controle dos fatores de risco, qual medida medicamentosa reduz em cerca de 30% a incidência de icto completo nesse paciente?",
+    "options": [
+      "Ácido acetilsalicílico",
+      "Nimodipina 60 mg 4/4h",
+      "Varfarina (RNI 2-3)",
+      "Pentoxifilina 400 mg"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · AVC Isquêmico e Hemorrágico) Após o ataque isquêmico transitório, o ácido acetilsalicílico reduz em cerca de 30% a incidência de AVC completo. Varfarina só se houver fonte cardioembólica (como fibrilação atrial), nimodipina é da hemorragia subaracnóidea e pentoxifilina não traz benefício. Pela diretriz atual, no AIT de alto risco associa-se clopidogrel ao AAS por 21 dias."
+  },
+  {
+    "question": "Paciente de 45 anos, sexo masculino, com otite média crônica e perda auditiva condutiva, será submetido a timpanoplastia. Durante o procedimento, a integridade da janela redonda é verificada, pois essa estrutura é responsável por:",
+    "options": [
+      "Permitir o deslocamento da perilinfa dentro da cóclea",
+      "Equalizar a pressão entre a orelha média e a rinofaringe",
+      "Comunicar as rampas vestibular e timpânica no ápice",
+      "Produzir a endolinfa rica em potássio da cóclea"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Anátomo-Fisiologia do Sistema Auditivo) A janela redonda, fechada por membrana, atua como válvula de escape, permitindo que a perilinfa se desloque dentro da cápsula óssea rígida durante a vibração. O helicotrema comunica as rampas no ápice, a tuba auditiva equaliza pressão com a rinofaringe e a estria vascular produz endolinfa."
+  },
+  {
+    "question": "Homem de 82 anos, com noctúria e duas quedas noturnas ao ir ao banheiro. Qual medida é mais adequada para reduzir o risco de novas quedas?",
+    "options": [
+      "Deixar urinol ao lado da cama",
+      "Manter o quarto escuro à noite",
+      "Passar sonda vesical noturna",
+      "Usar fralda geriátrica noturna"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Quedas no Idoso) O urinol ao lado da cama elimina o trajeto noturno, que é onde as quedas acontecem. Manter o quarto escuro aumenta o risco — o recomendado é luz noturna no caminho do banheiro; sonda vesical é invasiva e a fralda não impede que o idoso se levante para urinar."
+  },
+  {
+    "question": "Homem de 35 anos, sem queixas visuais, apresenta anel esbranquiçado na periferia da córnea, separado do limbo por zona clara. Qual é a conduta mais adequada?",
+    "options": [
+      "Investigar dislipidemia",
+      "Tranquilizar e liberar",
+      "Prescrever lubrificante",
+      "Encaminhar para cirurgia"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Doenças da Córnea) No paciente com menos de 40 anos, o halo senil deixa de ser alteração benigna e passa a indicar possível dislipidemia, exigindo investigação laboratorial. Tranquilizar e liberar é o erro mais comum, pois ignora o valor de rastreamento cardiovascular do achado. Lubrificante e cirurgia não tratam a causa nem são indicados para esse depósito lipídico."
+  },
+  {
+    "question": "Uma paciente de 38 anos com transtorno depressivo maior, antes ativa e organizada, agora permanece acamada, não cozinha, não toma banho e não comparece ao trabalho. No exame psíquico, além do humor deprimido, qual alteração melhor descreve esse prejuízo funcional?",
+    "options": [
+      "Redução do pragmatismo",
+      "Lentificação psicomotora",
+      "Diminuição da volição",
+      "Pensamento empobrecido"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Exame Psíquico) O pragmatismo avalia a capacidade de manter as atividades básicas da vida prática e, na depressão, ocorre sua redução. A lentificação psicomotora diz respeito à execução motora, enquanto a diminuição da volição refere-se a atos intencionais e deliberação, não especificamente ao desempenho de tarefas cotidianas."
+  },
+  {
+    "question": "Homem de 72 anos refere esquecimento progressivo há dois anos, sem outras queixas cognitivas. A avaliação neuropsicológica evidencia prejuízo isolado da memória episódica, com preservação das atividades instrumentais e básicas de vida diária. Qual é o diagnóstico sindrômico mais provável?",
+    "options": [
+      "Comprometimento cognitivo leve",
+      "Demência de Alzheimer inicial",
+      "Síndrome confusional aguda",
+      "Pseudodemência depressiva"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Alzheimer e Demências) O diagnóstico de demência exige comprometimento de memória e de pelo menos outra função cognitiva, além de repercussão funcional; aqui há apenas prejuízo isolado de memória e vida diária preservada, configurando comprometimento cognitivo leve. Delirium se caracteriza por rebaixamento do nível de consciência, ausente no caso, e a pseudodemência depressiva costuma cursar com déficit de atenção e queixas desproporcionais, não com déficit mnésico isolado."
+  },
+  {
+    "question": "Mulher de 28 anos, com IMC 21 kg/m², procura atendimento por restrição alimentar progressiva há 1 ano. Evita todo alimento industrializado, glúten, lactose e açúcar, e deixou de frequentar eventos sociais por não conhecer a procedência dos alimentos. Nega medo de engordar ou distorção da imagem corporal. Qual o diagnóstico mais provável?",
+    "options": [
+      "Ortorexia nervosa",
+      "Anorexia nervosa",
+      "Bulimia nervosa",
+      "Vigorexia nervosa"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Psiquiatria · Transtornos Alimentares) A paciente apresenta obsessão por pureza alimentar e moralização da comida, com prejuízo social, sem medo de engordar ou distorção corporal, características da ortorexia nervosa. Na anorexia nervosa haveria medo mórbido de engordar e distorção grave da imagem; bulimia tem compulsão e compensação; vigorexia foca em musculatura."
+  },
+  {
+    "question": "Mulher de 28 anos, submetida a raquianestesia para cesariana há 48 horas, apresenta cefaleia frontal que surge ao ficar de pé e desaparece ao deitar. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Hipotensão liquórica",
+      "Enxaqueca sem aura",
+      "Cefaleia em salvas",
+      "Cefaleia tipo tensão"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Neurologia · Cefaleias) A cefaleia que piora em ortostase e melhora em decúbito após punção lombar é típica de hipotensão liquórica. Enxaqueca e cefaleia tipo tensão não têm relação postural característica; a em salvas é periorbitária e acompanhada de sintomas autonômicos."
+  },
+  {
+    "question": "Um menino de 6 anos tem papilomatose laríngea recidivante, com lesões exofíticas em cacho de uva já ressecadas duas vezes. Além da cirurgia, qual antiviral adjuvante está indicado?",
+    "options": [
+      "Cidofovir",
+      "Aciclovir",
+      "Ribavirina",
+      "Zanamivir"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Otorrino · Disfonias) O cidofovir é o antiviral adjuvante indicado na papilomatose laríngea recidivante, associado à ressecção cirúrgica. Aciclovir é eficaz contra herpes-vírus, mas não contra o HPV que causa a lesão. Ribavirina e zanamivir são usados, respectivamente, em hepatite C/VSR e influenza, sem papel na papilomatose."
+  },
+  {
+    "question": "Homem, 55 anos, chega à emergência com dor torácica opressiva há 40 minutos. PA 140/90 mmHg, SpO₂ 97% em ar ambiente. Após monitorização, oxigênio conforme necessidade e acesso venoso, qual é a conduta imediata seguinte?",
+    "options": [
+      "Realizar ECG de 12 derivações em 10 min",
+      "Solicitar radiografia de tórax no leito",
+      "Dosar troponina sérica a cada 3 h",
+      "Aguardar avaliação do cardiologista"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Práticas · Protocolo ABCDE e Dispositivos) No paciente com dor torácica, o MOVE inclui ECG de 12 derivações em até 10 minutos, pois permite identificar infarto com supra ou outras causas e orientar reperfusão imediata. Radiografia de tórax não exclui isquemia, troponina seriada demanda tempo e aguardar especialista atrasa o tratamento."
+  },
+  {
+    "question": "Uma paciente de 78 anos com suspeita de sarcopenia será avaliada com o SARC-CalF. Como deve ser aferida a circunferência da panturrilha para esse instrumento?",
+    "options": [
+      "Perna direita, em pé, pés afastados 20 cm",
+      "Perna esquerda, sentado, pés afastados",
+      "Perna dominante, deitado, pés elevados",
+      "Ambas as pernas, deitado, pés cruzados"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Geriatria · Fragilidade e Sarcopenia) O SARC-CalF define que a circunferência da panturrilha seja medida na perna direita, com o paciente em pé e os pés afastados 20 cm, para padronizar a aferição. Medir em outra perna ou com o paciente sentado ou deitado pode distorcer o valor e alterar a interpretação do rastreio."
+  },
+  {
+    "question": "Mulher de 30 anos apresenta nódulo doloroso e hiperemiado na pálpebra superior, com ponto de flutuação voltado para a pele. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Hordéolo externo agudo",
+      "Hordéolo interno agudo",
+      "Calázio infectado agudo",
+      "Carcinoma basocelular"
+    ],
+    "correctIndex": 0,
+    "explanation": "(Oftalmo · Alterações Palpebrais) O hordéolo externo é infecção aguda das glândulas de Zeiss ou Moll, que drenam para a pele, causando nódulo doloroso com ponto de flutuação cutâneo. O hordéolo interno acomete a glândula de Meibômio e drena pela conjuntiva, enquanto o calázio é inflamação crônica indolor e o carcinoma basocelular é lesão ulcerada de evolução lenta."
+  }
+];
+
+var LETTERS = ['A','B','C','D','E','F'];
+var SHUFFLE = true, LOCK = true;
+
+var S = { view:'home', started:false, finished:false, i:0, order:[], answers:[], open:{}, filter:'all', warn:false, chat:{} };
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function build(){
+  var qs = QUIZ.map(function(q,id){ return { question:q.question, options:q.options.slice(), correctIndex:q.correctIndex, explanation:q.explanation, image:q.image, imageCaption:q.imageCaption, id:id }; });
+  if (!SHUFFLE) return qs;
+  for (var i=qs.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=qs[i]; qs[i]=qs[j]; qs[j]=t; }
+  return qs.map(function(q){
+    var correct = q.options[q.correctIndex], o = q.options.slice();
+    for (var i=o.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=o[i]; o[i]=o[j]; o[j]=t; }
+    q.options = o; q.correctIndex = o.indexOf(correct); return q;
+  });
+}
+
+/* ── ações ─────────────────────────────────────────────────────────────────── */
+var A = {
+  home:      function(){ S.view='home'; S.started=false; S.finished=false; up(0); },
+  resumo:    function(){ S.view='resumo'; up(0); },
+  start:     function(){ var o=build(); S.view='quiz'; S.started=true; S.finished=false; S.i=0; S.order=o;
+                         S.answers=new Array(o.length).fill(null); S.open={}; S.filter='all'; S.warn=false; up(0); },
+  restart:   function(){ A.start(); },
+  sair:      function(){ S.view='home'; S.started=false; up(0); },   // guarda as respostas
+  retomar:   function(){ S.view='quiz'; S.started=true; S.finished=false; S.warn=false; up(0); },
+  go:        function(n){ if(n<0||n>S.order.length-1) return; S.i=n; S.warn=false; render(); },
+  jump:      function(n){ if(S.finished){ S.finished=false; S.i=n; S.warn=false; } else { if(n<0||n>S.order.length-1) return; S.i=n; S.warn=false; } up(0,'smooth'); },
+  pick:      function(n){ if(LOCK && S.answers[S.i]!==null) return; S.answers[S.i]=n; render(); },
+  prev:      function(){ A.go(S.i-1); },
+  next:      function(){ if(S.i<S.order.length-1) A.go(S.i+1); else A.finish(); },
+  finish:    function(){ var b=S.answers.filter(function(a){return a===null}).length;
+                         if(b>0 && !S.warn){ S.warn=true; render(); return; } S.finished=true; S.warn=false; up(0); },
+  force:     function(){ S.finished=true; S.warn=false; up(0); },
+  gotoBlank: function(){ var n=S.answers.findIndex(function(a){return a===null}); if(n>=0) A.go(n); },
+  back:      function(){ S.finished=false; S.warn=false; up(0); },
+  filter:    function(k){ S.filter=k; render(); },
+  toggle:    function(n){ S.open[n]=!S.open[n]; render(); },
+  toggleAll: function(){ var r=reviewList(), all=r.length>0 && r.every(function(x){return S.open[x.idx]});
+                         S.open={}; if(!all) r.forEach(function(x){ S.open[x.idx]=true; }); render(); }
+};
+function up(top, beh){ render(); window.scrollTo({ top: top||0, behavior: beh||'auto' }); }
+
+/* Aberto por duplo clique (file://) volta para o indice local; servido pela web,
+   volta para o publicado. Os dois listam os mesmos materiais. */
+function idxHref(){
+  var local = (typeof location !== 'undefined' && location.protocol === 'file:');
+  return local ? '../index_local.html' : '../index.html';
+}
+function emAndamento(){
+  return S.order.length > 0 && !S.finished &&
+         S.answers.some(function(a){ return a !== null; });
+}
+
+/* ── header ────────────────────────────────────────────────────────────────── */
+function renderHeader(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var left =
+    '<div style="min-width:0">' +
+      '<div style="display:flex;align-items:center;gap:8px;'+mono+';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8578">' +
+        '<a href="'+idxHref()+'" class="h-ink" style="color:#2b57cc;text-decoration:none;white-space:nowrap">\u2190 Materiais</a>' +
+        '<span style="color:#d3cec4">/</span>' +
+        '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(EYEBROW)+'</span>' +
+      '</div>' +
+      '<h1 style="margin:1px 0 0;font-family:\'Newsreader\',Georgia,serif;font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.15">'+esc(TITLE)+'</h1>' +
+    '</div>';
+
+  var right = '';
+  if (S.view === 'quiz' && S.started) {
+    var hit = counts().hit;
+    right = '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0">' +
+              '<button type="button" data-act="sair" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:9px;padding:6px 11px;'+mono+';font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;transition:border-color .15s ease">Sair</button>' +
+              '<div style="display:flex;align-items:center;gap:6px">' +
+                '<span style="'+mono+';font-size:15px;font-weight:600;letter-spacing:-.02em">'+hit+'</span>' +
+                '<span style="'+mono+';font-size:11px;color:#8a8578">/ '+S.order.length+'</span>' +
+              '</div></div>';
+  } else if (S.view !== 'home') {
+    right = '<button type="button" data-act="home" class="h-line" style="flex-shrink:0;background:none;border:1px solid #ddd8ce;border-radius:9px;padding:7px 13px;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;transition:border-color .15s ease">← Início</button>';
+  }
+
+  var html = '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:'+(S.view==='quiz'&&S.started?'10px':'2px')+'">'+left+right+'</div>';
+
+  if (S.view === 'quiz' && S.started) {
+    var c = counts();
+    var rail = S.order.map(function(q,n){
+      var a = S.answers[n], cur = n===S.i && !S.finished, bg = '#d3cec4';
+      if (a!==null) bg = (a===q.correctIndex) ? '#2e7d55' : '#c04437';
+      if (cur && a===null) bg = '#121a2b';
+      var st = a===null ? 'em branco' : (a===q.correctIndex ? 'correta' : 'incorreta');
+      return '<button type="button" data-act="jump" data-n="'+n+'" title="Questão '+(n+1)+' — '+st+'" aria-label="Questão '+(n+1)+' — '+st+'" style="flex:1 1 0;min-width:0;background:none;border:0;padding:13px 0;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center">' +
+             '<span style="display:block;width:100%;border-radius:99px;transition:height .18s ease,background .18s ease,box-shadow .18s ease;height:'+(cur?'17px':'9px')+';background:'+bg+';box-shadow:'+(cur?'0 0 0 3px rgba(18,26,43,.13)':'none')+'"></span></button>';
+    }).join('');
+    html += '<div><div style="display:flex;align-items:center;gap:3px">'+rail+'</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-2px">' +
+              '<div style="'+mono+';font-size:11px;letter-spacing:.04em;color:#5b6478">Questão '+pad(S.i+1)+' / '+S.order.length+'</div>' +
+              '<div style="display:flex;align-items:center;gap:12px;'+mono+';font-size:10.5px;color:#8a8578">' +
+                dot('#2e7d55',c.hit)+dot('#c04437',c.miss)+dot('#d3cec4',c.blank) +
+              '</div></div></div>';
+  }
+  document.getElementById('hdr').innerHTML = html;
+}
+function dot(color,n){ return '<span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:99px;background:'+color+';display:block"></span>'+n+'</span>'; }
+
+function counts(){
+  var hit=0, miss=0, blank=0;
+  S.answers.forEach(function(a,n){
+    if (a===null) blank++;
+    else if (S.order[n] && a===S.order[n].correctIndex) hit++;
+    else miss++;
+  });
+  return { hit:hit, miss:miss, blank:blank, total:S.order.length };
+}
+
+/* ── tela inicial ──────────────────────────────────────────────────────────── */
+function renderHome(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var secoes = (document.getElementById('resumoSrc').textContent.match(/<h2/g)||[]).length;
+  var cell = function(v,l){
+    return '<div style="background:#faf9f6;padding:16px 14px">' +
+      '<div style="'+mono+';font-size:22px;font-weight:500;letter-spacing:-.03em">'+v+'</div>' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a8578;margin-top:3px">'+l+'</div></div>';
+  };
+  var card = function(act,tag,titulo,desc,cta){
+    return '<button type="button" data-act="'+act+'" class="h-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;background:#fff;border:1px solid #e4e0d8;border-radius:18px;padding:24px 22px;cursor:pointer;transition:border-color .16s ease,transform .14s ease;box-shadow:0 1px 2px rgba(18,26,43,.04),0 12px 28px -20px rgba(18,26,43,.18)">' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:12px">'+tag+'</div>' +
+      '<div style="font-family:\'Newsreader\',Georgia,serif;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px">'+titulo+'</div>' +
+      '<div style="font-size:14px;line-height:1.6;color:#5b6478;margin-bottom:18px;text-wrap:pretty">'+desc+'</div>' +
+      '<div style="'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#121a2b">'+cta+'</div></button>';
+  };
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:56px 0 0;animation:qFade .3s ease">' +
+      '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:16px">Material de revisão</div>' +
+      '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:40px;line-height:1.08;font-weight:400;letter-spacing:-.025em;margin:0 0 18px;text-wrap:pretty">'+esc(SUBTITLE)+'</h2>' +
+      '<p style="font-size:15.5px;line-height:1.65;color:#5b6478;margin:0 0 30px;max-width:52ch;text-wrap:pretty">'+esc(INTRO)+'</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:1px;background:#e4e0d8;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden;margin-bottom:32px">' +
+        cell(QUIZ.length,'Questões') + cell(secoes,'Seções') + cell('~'+Math.round(QUIZ.length*0.75),'Minutos') +
+      '</div>' +
+      '<div class="home-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+        (emAndamento()
+          ? card('retomar','Em andamento','Quiz',
+                 'Você parou na questão '+pad(S.i+1)+' de '+S.order.length+', com '+
+                 (S.order.length-counts().blank)+' respondida'+((S.order.length-counts().blank)===1?'':'s')+
+                 '. Suas respostas continuam guardadas.','Retomar →')
+          : card('start','Praticar','Quiz', QUIZ.length+' questões de múltipla escolha, com explicação assim que você responde e gabarito comentado no fim.','Começar →')) +
+        card('resumo','Estudar','Resumo','O conteúdo da aula em texto corrido, organizado em '+secoes+' seções para leitura antes da prova.','Ler →') +
+      '</div>' +
+      '<div style="margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;'+mono+';font-size:11px;color:#8a8578">' +
+        '<span>← →&nbsp; navegar</span><span>1–'+maxOpts()+'&nbsp; responder</span><span>Enter&nbsp; avançar</span>' +
+        (emAndamento() ? '<button type="button" data-act="start" class="h-ink" style="background:none;border:0;padding:0;'+mono+';font-size:11px;color:#8a8578;cursor:pointer;text-decoration:underline;text-underline-offset:3px">recomeçar do zero</button>' : '') +
+        '</div>' +
+    '</section>';
+}
+function maxOpts(){ return QUIZ.reduce(function(m,q){ return Math.max(m,q.options.length); },0); }
+
+/* ── resumo ────────────────────────────────────────────────────────────────── */
+function renderResumo(){
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:34px 0 0;animation:qFade .3s ease">' +
+      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:14px">Resumo</div>' +
+      '<div class="rsm">' + document.getElementById('resumoSrc').textContent + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:38px;padding-top:24px;border-top:1px solid #e4e0d8">' +
+        '<button type="button" data-act="start" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">Fazer o quiz →</button>' +
+        '<button type="button" data-act="home" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Voltar ao início</button>' +
+      '</div></section>';
+}
+
+/* imagem da questao — data URI ja resolvida pelo montar_quiz.py */
+function figura(q, cls){
+  if (!q.image) return '';
+  return '<figure class="fig'+(cls?' '+cls:'')+'"><img src="'+q.image+'" alt="'+esc(q.imageCaption||'Imagem da questão')+'">' +
+         (q.imageCaption ? '<figcaption>'+esc(q.imageCaption)+'</figcaption>' : '') + '</figure>';
+}
+
+/* ── questão ───────────────────────────────────────────────────────────────── */
+function renderQuestion(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var q = S.order[S.i], ans = S.answers[S.i], reveal = ans !== null;
+
+  var status = 'Não respondida', sColor = '#8a8578';
+  if (reveal) { var ok = ans===q.correctIndex; status = ok?'Você acertou':'Você errou'; sColor = ok?'#2e7d55':'#c04437'; }
+
+  var opts = q.options.map(function(text,n){
+    var isC = n===q.correctIndex, isMine = n===ans;
+    var bd='#e4e0d8', bg='#fff', fg='#121a2b', bBg='#f2efe9', bFg='#8a8578', mark='', mColor='', op='1', hbd='#2b57cc';
+    if (reveal) {
+      op = (isC||isMine) ? '1' : '.62';
+      if (isC)               { bd='#8fc7a7'; bg='#eef7f1'; fg='#1f5c3e'; bBg='#2e7d55'; bFg='#fff'; mark='✓'; mColor='#2e7d55'; }
+      if (isMine && !isC)    { bd='#e0a49a'; bg='#fdf0ee'; fg='#8f2f25'; bBg='#c04437'; bFg='#fff'; mark='✕'; mColor='#c04437'; }
+    } else if (isMine)       { bd='#121a2b'; bg='#f7f6f2'; bBg='#121a2b'; bFg='#f5f3ef'; }
+    var locked = reveal && LOCK;
+    return '<button type="button" data-act="pick" data-n="'+n+'" class="h-opt'+(locked?' locked':'')+'" style="--hbd:'+hbd+';display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;padding:14px 15px;border-radius:13px;font-size:15px;line-height:1.5;transition:border-color .15s ease,background .15s ease,transform .12s ease;border:1.5px solid '+bd+';background:'+bg+';color:'+fg+';cursor:'+(locked?'default':'pointer')+';opacity:'+op+'">' +
+      '<span style="flex-shrink:0;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:11.5px;font-weight:600;margin-top:1px;background:'+bBg+';color:'+bFg+'">'+LETTERS[n]+'</span>' +
+      '<span style="flex:1;min-width:0;text-wrap:pretty">'+esc(text)+'</span>' +
+      (mark ? '<span style="flex-shrink:0;'+mono+';font-size:14px;font-weight:600;margin-top:1px;color:'+mColor+'">'+mark+'</span>' : '') +
+      '</button>';
+  }).join('');
+
+  var expl = reveal ? '<div style="margin-top:20px;padding:16px 18px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 12px 12px 0;animation:qFade .26s ease">' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:8px">Por quê</div>' +
+      '<p style="margin:0;font-size:14.5px;line-height:1.68;color:#39404f;text-wrap:pretty">'+esc(q.explanation)+'</p></div>' : '';
+
+  var blank = counts().blank;
+  var warn = S.warn ? '<div style="margin-top:14px;padding:15px 17px;background:#fdf7e9;border:1px solid #e8d5a3;border-radius:14px;animation:qFade .22s ease">' +
+      '<p style="margin:0 0 12px;font-size:14px;line-height:1.55;color:#6b5620">'+blank+(blank===1?' questão ainda está em branco.':' questões ainda estão em branco.')+' Você pode voltar nelas ou finalizar assim mesmo.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+        '<button type="button" data-act="gotoBlank" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer">Ir para a 1ª em branco</button>' +
+        '<button type="button" data-act="force" style="background:none;color:#6b5620;border:1px solid #e8d5a3;border-radius:9px;padding:9px 16px;font-size:13px;cursor:pointer">Finalizar assim mesmo</button>' +
+      '</div></div>' : '';
+
+  var last = S.i === S.order.length-1;
+  var early = !last && (S.order.length - blank) > 0;
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:26px 0 0">' +
+      '<article style="background:#fff;border:1px solid #e4e0d8;border-radius:18px;padding:26px 22px 24px;box-shadow:0 1px 2px rgba(18,26,43,.04),0 12px 28px -18px rgba(18,26,43,.18)">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">' +
+          '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc">Questão '+pad(S.i+1)+'</div>' +
+          '<div style="'+mono+';font-size:10.5px;letter-spacing:.06em;color:'+sColor+'">'+status+'</div>' +
+        '</div>' +
+        '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:22px;line-height:1.42;font-weight:400;letter-spacing:-.012em;margin:0 0 22px;text-wrap:pretty">'+esc(q.question)+'</h2>' +
+        figura(q, 'qfig') +
+        '<div style="display:flex;flex-direction:column;gap:9px">'+opts+'</div>' + expl +
+        (reveal ? chatBox(q, ans===q.correctIndex) : '') +
+      '</article>' + warn +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px">' +
+        '<button type="button" data-act="prev" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:12px 18px;font-size:14px;cursor:pointer;transition:border-color .15s ease,color .15s ease;color:'+(S.i===0?'#c4bfb4':'#121a2b')+';pointer-events:'+(S.i===0?'none':'auto')+'">← Anterior</button>' +
+        '<div style="display:flex;align-items:center;gap:8px">' +
+          (early ? '<button type="button" data-act="finish" class="h-ink" style="background:none;border:0;padding:12px 6px;'+mono+';font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8578;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Finalizar</button>' : '') +
+          '<button type="button" data-act="next" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:12px 22px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">'+(last?'Finalizar':'Próxima →')+'</button>' +
+        '</div></div></section>';
+}
+
+/* ── resultado + gabarito comentado ────────────────────────────────────────── */
+function reviewList(){
+  return S.order.map(function(q,n){
+    var a = S.answers[n], ok = a!==null && a===q.correctIndex;
+    return { idx:n, ok:ok, blank:a===null, q:q, a:a };
+  }).filter(function(r){
+    return S.filter==='all' || (S.filter==='wrong'&&!r.ok&&!r.blank) || (S.filter==='right'&&r.ok) || (S.filter==='blank'&&r.blank);
+  });
+}
+
+function renderResult(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var c = counts(), pct = c.total ? Math.round(c.hit/c.total*100) : 0;
+
+  var title='Precisa revisar', msg='Releia o material com atenção e refaça o quiz — as explicações abaixo cobrem cada erro.';
+  if (pct>=90)      { title='Domínio sólido';   msg='Desempenho excelente. Confira as explicações das que escaparam e siga em frente.'; }
+  else if (pct>=70) { title='Bom desempenho';   msg='Base consistente. Revise os pontos errados abaixo para fechar as lacunas.'; }
+  else if (pct>=50) { title='Meio do caminho';  msg='Você acertou o essencial, mas há lacunas. Comece pelo filtro de erradas.'; }
+
+  var stat = function(v,l,color){
+    return '<div style="background:#faf9f6;padding:14px 10px">' +
+      '<div style="'+mono+';font-size:19px;font-weight:500;color:'+color+'">'+v+'</div>' +
+      '<div style="'+mono+';font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a8578;margin-top:2px">'+l+'</div></div>';
+  };
+
+  var fdefs = [['all','Todas',c.total],['wrong','Erradas',c.miss],['right','Certas',c.hit],['blank','Em branco',c.blank]];
+  var filters = fdefs.map(function(f){
+    var on = S.filter===f[0];
+    return '<button type="button" data-act="filter" data-k="'+f[0]+'" class="h-line" style="border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer;transition:all .15s ease;border:1px solid '+(on?'#121a2b':'#ddd8ce')+';background:'+(on?'#121a2b':'transparent')+';color:'+(on?'#f5f3ef':'#5b6478')+'">'+f[1]+' '+f[2]+'</button>';
+  }).join('');
+
+  var list = reviewList();
+  var allOpen = list.length>0 && list.every(function(r){ return S.open[r.idx]; });
+
+  var cards = list.map(function(r){
+    var numBg='#f0ede7', numFg='#8a8578';
+    if (!r.blank) { if (r.ok) { numBg='#e3f0e8'; numFg='#1f5c3e'; } else { numBg='#fbe6e2'; numFg='#8f2f25'; } }
+    var open = !!S.open[r.idx];
+    var body = '';
+    if (open) {
+      var opts = r.q.options.map(function(text,n){
+        var isC = n===r.q.correctIndex, isMine = n===r.a;
+        var bd='#eeebe4', bg='#fbfaf8', fg='#5b6478', bBg='#f0ede7', bFg='#8a8578', tag='', tBg='', tFg='';
+        if (isC)            { bd='#bcdcc9'; bg='#eef7f1'; fg='#1f5c3e'; bBg='#2e7d55'; bFg='#fff'; tag='Correta'; tBg='#d9ede1'; tFg='#1f5c3e'; }
+        if (isMine && !isC) { bd='#eec4bd'; bg='#fdf0ee'; fg='#8f2f25'; bBg='#c04437'; bFg='#fff'; tag='Sua resposta'; tBg='#f7ddd8'; tFg='#8f2f25'; }
+        if (isMine && isC)  { tag='Sua resposta ✓'; }
+        return '<div style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:11px;font-size:14px;line-height:1.5;border:1px solid '+bd+';background:'+bg+';color:'+fg+'">' +
+          '<span style="flex-shrink:0;width:21px;height:21px;border-radius:6px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:10.5px;font-weight:600;background:'+bBg+';color:'+bFg+'">'+LETTERS[n]+'</span>' +
+          '<span style="flex:1;min-width:0;text-wrap:pretty">'+esc(text)+'</span>' +
+          (tag ? '<span style="flex-shrink:0;'+mono+';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;margin-top:1px;background:'+tBg+';color:'+tFg+'">'+tag+'</span>' : '') +
+          '</div>';
+      }).join('');
+      body = '<div style="padding:2px 15px 18px;animation:qDrawer .2s ease">' +
+        '<div style="height:1px;background:#eeebe4;margin:0 0 16px"></div>' +
+        '<p style="font-family:\'Newsreader\',Georgia,serif;font-size:18px;line-height:1.5;margin:0 0 16px;text-wrap:pretty">'+esc(r.q.question)+'</p>' +
+        figura(r.q) +
+        '<div style="display:flex;flex-direction:column;gap:7px">'+opts+'</div>' +
+        '<div style="margin-top:16px;padding:14px 16px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 11px 11px 0">' +
+          '<div style="'+mono+';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:7px">Por quê</div>' +
+          '<p style="margin:0;font-size:14px;line-height:1.65;color:#39404f;text-wrap:pretty">'+esc(r.q.explanation)+'</p></div>' +
+        '<button type="button" data-act="jump" data-n="'+r.idx+'" style="margin-top:14px;background:none;border:0;padding:0;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#2b57cc;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Abrir no quiz →</button></div>';
+    }
+    return '<div style="background:#fff;border:1px solid '+(open?'#c9c3b6':'#e4e0d8')+';border-radius:14px;overflow:hidden;transition:border-color .15s ease">' +
+      '<button type="button" data-act="toggle" data-n="'+r.idx+'" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:14px 15px;cursor:pointer">' +
+        '<span style="flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:12px;font-weight:600;background:'+numBg+';color:'+numFg+'">'+pad(r.idx+1)+'</span>' +
+        '<span style="flex:1;min-width:0;font-size:14px;line-height:1.45;color:#39404f;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">'+esc(r.q.question)+'</span>' +
+        '<span style="flex-shrink:0;'+mono+';font-size:16px;color:#8a8578;width:16px;text-align:center">'+(open?'−':'+')+'</span>' +
+      '</button>' + body + '</div>';
+  }).join('');
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:34px 0 0;animation:qFade .3s ease">' +
+      '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:14px">Resultado</div>' +
+      '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:36px;line-height:1.12;font-weight:400;letter-spacing:-.025em;margin:0 0 8px">'+title+'</h2>' +
+      '<p style="font-size:15px;line-height:1.6;color:#5b6478;margin:0 0 24px;max-width:48ch;text-wrap:pretty">'+msg+'</p>' +
+      '<div style="height:8px;border-radius:99px;background:#e4e0d8;overflow:hidden;margin-bottom:10px">' +
+        '<div style="height:100%;border-radius:99px;background:#121a2b;transition:width .7s cubic-bezier(.22,1,.36,1);width:'+pct+'%"></div></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e4e0d8;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden;margin-bottom:34px">' +
+        stat(c.hit,'Certas','#2e7d55')+stat(c.miss,'Erradas','#c04437')+stat(c.blank,'Branco','#8a8578')+stat(pct+'%','Aproveit.','#2b57cc') +
+      '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">' +
+        '<h3 style="font-family:\'Newsreader\',Georgia,serif;font-size:22px;font-weight:500;letter-spacing:-.015em;margin:0">Gabarito comentado</h3>' +
+        '<button type="button" data-act="toggleAll" class="h-ink" style="background:none;border:0;padding:6px 0;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;text-decoration:underline;text-underline-offset:3px">'+(allOpen?'Recolher tudo':'Expandir tudo')+'</button>' +
+      '</div>' +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px">'+filters+'</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">'+cards+'</div>' +
+      (list.length===0 ? '<div style="padding:38px 16px;text-align:center;color:#8a8578;font-size:14px;border:1px dashed #ddd8ce;border-radius:14px">Nenhuma questão neste filtro.</div>' : '') +
+      '<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:28px;padding-top:24px;border-top:1px solid #e4e0d8">' +
+        '<button type="button" data-act="restart" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">Refazer o quiz</button>' +
+        '<button type="button" data-act="back" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Voltar às questões</button>' +
+        '<button type="button" data-act="resumo" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Ler o resumo</button>' +
+      '</div></section>';
+}
+
+/* ── render + eventos ──────────────────────────────────────────────────────── */
+
+/* ─── Tutor DeepSeek — só local, só quando a questão foi errada ──────────────
+   A chave vem de ../deepseek_key.js, que não existe na versão publicada: online
+   o arquivo dá 404, dsOn() vira false e o chat simplesmente não é renderizado.
+   O histórico fica em S.chat[idDaQuestao] e sobrevive ao re-render do stage. */
+var DS_MODEL = 'deepseek-flash';
+var DS_URL   = 'https://api.deepseek.com/chat/completions';
+var NLJS     = String.fromCharCode(10);
+var DS_MONO  = "font-family:'IBM Plex Mono',monospace";
+var DS_SANS  = "font-family:'IBM Plex Sans',system-ui,sans-serif";
+
+function dsOn(){ return typeof window.DEEPSEEK_KEY === 'string' && window.DEEPSEEK_KEY.length > 10; }
+
+
+/* ─── markdown do chat ───────────────────────────────────────────────────────
+   O modelo responde em markdown (**negrito**, listas, `codigo`, tabelas). O texto
+   vem de fora, entao a ordem importa: ESCAPA TUDO primeiro com esc() e so depois
+   aplica formatacao — assim nenhuma tag vinda da resposta vira HTML de verdade.
+   Como esc() ja trocou > por &gt;, a citacao casa com &gt; e nao com >.
+   Trechos de codigo saem de cena por um marcador NUL, que nao pode existir
+   no texto escapado, e voltam no fim — assim ` ` protege o que esta dentro. */
+function mdIn(t){
+  var Z = String.fromCharCode(0), codes = [];
+  t = t.replace(/`([^`]+)`/g, function(_, c){
+    codes.push(c);
+    return Z + 'c' + (codes.length - 1) + Z;
+  });
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  t = t.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  t = t.replace(/(^|[\s(])_([^_\n]+)_/g, '$1<em>$2</em>');
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener" style="color:#2b57cc">$1</a>');
+  return t.replace(new RegExp(Z + 'c([0-9]+)' + Z, 'g'), function(_, i){
+    return '<code style="' + DS_MONO + ';font-size:12px;background:#f2efe9;' +
+           'border-radius:4px;padding:1px 5px">' + codes[i] + '</code>';
+  });
+}
+
+function mdChat(txt){
+  var Z = String.fromCharCode(0);
+  var t = esc(String(txt == null ? '' : txt));
+  var blocos = [];
+  t = t.replace(/```[a-zA-Z]*\n?([\s\S]*?)```/g, function(_, c){
+    blocos.push(c.replace(/\n+$/, ''));
+    return Z + 'b' + (blocos.length - 1) + Z;
+  });
+
+  var linhas = t.split('\n'), out = [], lista = null, par = [];
+  function fechaLista(){ if (lista) { out.push('</' + lista + '>'); lista = null; } }
+  function fechaPar(){
+    if (par.length) { out.push('<p style="margin:0 0 9px">' + mdIn(par.join(' ')) + '</p>'); par = []; }
+  }
+  function fecha(){ fechaPar(); fechaLista(); }
+
+  for (var i = 0; i < linhas.length; i++){
+    var l = linhas[i], t2 = l.trim();
+    if (!t2) { fecha(); continue; }
+
+    var bl = t2.match(new RegExp('^' + Z + 'b([0-9]+)' + Z + '$'));
+    if (bl) {
+      fecha();
+      out.push('<pre style="margin:0 0 9px;padding:9px 11px;background:#f7f6f2;border-radius:9px;' +
+               'overflow-x:auto;' + DS_MONO + ';font-size:12px;line-height:1.5">' + blocos[bl[1]] + '</pre>');
+      continue;
+    }
+
+    // tabela: linha com | ... | seguida da separadora | --- | --- |
+    if (t2.charAt(0) === '|' && i + 1 < linhas.length && /^\|[\s:|-]+\|$/.test(linhas[i+1].trim())) {
+      fecha();
+      var celulas = function(linha){
+        return linha.trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return mdIn(c.trim()); });
+      };
+      var cab = celulas(t2), corpo = [];
+      i += 2;
+      while (i < linhas.length && linhas[i].trim().charAt(0) === '|') { corpo.push(celulas(linhas[i].trim())); i++; }
+      i--;
+      var cel = 'padding:5px 9px;border-bottom:1px solid #eae6de;text-align:left;vertical-align:top';
+      out.push('<div style="overflow-x:auto;margin:0 0 9px">' +
+        '<table style="border-collapse:collapse;font-size:12.5px;width:100%">' +
+        '<thead><tr>' + cab.map(function(c){ return '<th style="' + cel + ';font-weight:600">' + c + '</th>'; }).join('') + '</tr></thead>' +
+        '<tbody>' + corpo.map(function(r){
+          return '<tr>' + r.map(function(c){ return '<td style="' + cel + '">' + c + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>');
+      continue;
+    }
+
+    var h = t2.match(/^#{1,6}\s+(.*)$/);
+    if (h) {
+      fecha();
+      out.push('<div style="font-weight:600;color:#121a2b;margin:11px 0 5px">' + mdIn(h[1]) + '</div>');
+      continue;
+    }
+
+    if (/^(---+|\*\*\*+)$/.test(t2)) {
+      fecha();
+      out.push('<hr style="border:0;border-top:1px solid #eae6de;margin:11px 0">');
+      continue;
+    }
+
+    var cit = t2.match(/^&gt;\s?(.*)$/);
+    if (cit) {
+      fecha();
+      out.push('<div style="margin:0 0 9px;padding:7px 11px;border-left:2.5px solid #c9d6f7;' +
+               'background:#f7f9fe;border-radius:0 7px 7px 0">' + mdIn(cit[1]) + '</div>');
+      continue;
+    }
+
+    var mUl = t2.match(/^[-*•]\s+(.*)$/);
+    var mOl = t2.match(/^\d+[.)]\s+(.*)$/);
+    if (mUl || mOl) {
+      var tipo = mUl ? 'ul' : 'ol';
+      fechaPar();
+      if (lista !== tipo) {
+        fechaLista();
+        out.push('<' + tipo + ' style="margin:0 0 9px;padding-left:19px">');
+        lista = tipo;
+      }
+      out.push('<li style="margin:3px 0">' + mdIn((mUl || mOl)[1]) + '</li>');
+      continue;
+    }
+
+    fechaLista();
+    par.push(t2);
+  }
+  fecha();
+  return out.join('');
+}
+
+function msgHTML(m){
+  if (m.role === 'user')
+    return '<div style="margin:0 0 10px;text-align:right">' +
+      '<span style="display:inline-block;max-width:88%;text-align:left;background:#f2efe9;' +
+      'border-radius:12px 12px 3px 12px;padding:9px 12px;font-size:13.5px;line-height:1.6;' +
+      'color:#39404f;text-wrap:pretty">' + esc(m.content) + '</span></div>';
+  return '<div style="margin:0 0 12px">' +
+    '<div style="' + DS_MONO + ';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;' +
+    'color:#2b57cc;margin-bottom:4px">DeepSeek</div>' +
+    '<div style="font-size:13.5px;line-height:1.65;color:#39404f;text-wrap:pretty">' +
+    mdChat(m.content) + '</div></div>';
+}
+
+function chatBox(q, acertou){
+  if (!dsOn()) return '';
+  var chamada = acertou ? 'Quer ir mais fundo?' : 'Ainda com dúvida?';
+  var dica = acertou ? 'Por que as outras estão erradas?' : 'Por que a que eu marquei está errada?';
+  var hist = (S.chat[q.id] || []).map(msgHTML).join('');
+  return '<div id="ds" data-qid="' + q.id + '" style="margin-top:14px;border:1px solid #e4e0d8;' +
+      'border-radius:14px;background:#fff;overflow:hidden;animation:qFade .26s ease">' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:11px 15px;' +
+        'border-bottom:1px solid #f0ede6;background:#faf9f6">' +
+        '<span style="' + DS_MONO + ';font-size:10px;letter-spacing:.16em;text-transform:uppercase;' +
+        'color:#2b57cc">' + chamada + '</span>' +
+        '<span style="font-size:12px;color:#8a8578">pergunte ao DeepSeek</span></div>' +
+      '<div id="dsLog" style="max-height:280px;overflow-y:auto;padding:' + (hist ? '12px 15px' : '0') + '">' +
+        hist + '</div>' +
+      '<div style="display:flex;gap:8px;padding:11px 12px;border-top:1px solid #f0ede6">' +
+        '<input id="dsIn" type="text" autocomplete="off" ' +
+          'placeholder="' + dica + '" ' +
+          'style="flex:1;min-width:0;border:1px solid #e4e0d8;border-radius:10px;padding:10px 12px;' +
+          'font-size:13.5px;' + DS_SANS + ';color:#121a2b;background:#fff;outline:none">' +
+        '<button type="button" data-act="dsSend" class="h-darkflat" style="flex-shrink:0;' +
+          'background:#121a2b;color:#f5f3ef;border:0;border-radius:10px;padding:10px 16px;' +
+          'font-size:13px;font-weight:500;cursor:pointer;transition:background .16s ease">Enviar</button>' +
+      '</div></div>';
+}
+
+function dsContexto(q, ans){
+  var alts = q.options.map(function(o, n){ return LETTERS[n] + ') ' + o; }).join(NLJS);
+  return 'Questao: ' + q.question + NLJS + alts + NLJS +
+    'Resposta correta: ' + LETTERS[q.correctIndex] + ') ' + q.options[q.correctIndex] + NLJS +
+    'O estudante marcou: ' + (ans === null ? 'nada' : LETTERS[ans] + ') ' + q.options[ans]) + NLJS +
+    'Explicacao que ele ja tem: ' + q.explanation;
+}
+
+A.dsSend = function(){
+  var box = document.getElementById('ds');
+  if (!box || !dsOn() || box.getAttribute('data-busy')) return;
+  var input = document.getElementById('dsIn'), log = document.getElementById('dsLog');
+  var texto = (input.value || '').trim();
+  if (!texto) return;
+
+  var qid = parseInt(box.getAttribute('data-qid'), 10), q = null, ans = null;
+  for (var i = 0; i < S.order.length; i++)
+    if (S.order[i].id === qid) { q = S.order[i]; ans = S.answers[i]; }
+  if (!q) return;
+
+  S.chat[qid] = S.chat[qid] || [];
+  S.chat[qid].push({ role:'user', content:texto });
+  input.value = '';
+  log.style.padding = '12px 15px';
+  log.insertAdjacentHTML('beforeend', msgHTML({ role:'user', content:texto }));
+  log.insertAdjacentHTML('beforeend',
+    '<div><div style="' + DS_MONO + ';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;' +
+    'color:#2b57cc;margin-bottom:4px">DeepSeek</div>' +
+    '<div id="dsTxt" style="font-size:13.5px;line-height:1.65;color:#8a8578;' +
+    'text-wrap:pretty">pensando…</div></div>');
+  log.scrollTop = log.scrollHeight;
+  box.setAttribute('data-busy', '1');
+
+  var acertou = (ans === q.correctIndex);
+  var situacao = acertou
+    ? 'Voce e um tutor de medicina. O estudante do 7o semestre ACERTOU esta questao, mas ficou com uma duvida. '
+    : 'Voce e um tutor de medicina. O estudante do 7o semestre ERROU esta questao. ';
+  var msgs = [
+    { role:'system', content: situacao +
+      'Responda em portugues do Brasil, direto ao ponto, no maximo 150 palavras. ' +
+      'Traga o dado concreto (valor, criterio, mecanismo) em vez de generalidade. ' +
+      'Nao repita a explicacao que ele ja tem; foque na duvida que ele trouxe.' },
+    { role:'user', content: dsContexto(q, ans) }
+  ];
+  var h = S.chat[qid];
+  for (var j = 0; j < h.length; j++) msgs.push({ role:h[j].role, content:h[j].content });
+
+  dsStream(msgs, function(txt, fim, erro){
+    var el = document.getElementById('dsTxt');
+    if (!el) { box.removeAttribute('data-busy'); return; }
+    if (erro) { el.style.color = '#c04437'; el.textContent = erro; box.removeAttribute('data-busy'); return; }
+    el.style.color = '#39404f';
+    el.innerHTML = mdChat(txt);
+    var lg = document.getElementById('dsLog'); if (lg) lg.scrollTop = lg.scrollHeight;
+    if (fim) { el.removeAttribute('id'); S.chat[qid].push({ role:'assistant', content:txt }); box.removeAttribute('data-busy'); }
+  });
+};
+
+function dsStream(messages, cb){
+  var acc = '';
+  fetch(DS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + window.DEEPSEEK_KEY },
+    body: JSON.stringify({ model:DS_MODEL, messages:messages, stream:true, max_tokens:1200, temperature:0.3 })
+  }).then(function(r){
+    if (!r.ok) return r.text().then(function(t){
+      throw new Error(
+        r.status === 401 ? 'Chave recusada (401). Confira o deepseek_key.js.' :
+        r.status === 402 ? 'Sem saldo na conta DeepSeek (402).' :
+        r.status === 429 ? 'Limite de uso atingido (429). Tente daqui a pouco.' :
+        'Erro ' + r.status + ': ' + String(t).slice(0, 120));
+    });
+    var reader = r.body.getReader(), dec = new TextDecoder(), buf = '';
+    (function pump(){
+      return reader.read().then(function(res){
+        if (res.done) { cb(acc || '(resposta vazia)', true); return; }
+        buf += dec.decode(res.value, { stream:true });
+        var linhas = buf.split(NLJS);
+        buf = linhas.pop();
+        for (var i = 0; i < linhas.length; i++){
+          var l = linhas[i].trim();
+          if (l.indexOf('data:') !== 0) continue;
+          var carga = l.slice(5).trim();
+          if (carga === '[DONE]') continue;
+          try {
+            var d = JSON.parse(carga).choices[0].delta;
+            if (d && d.content) { acc += d.content; cb(acc, false); }
+          } catch (_){}
+        }
+        return pump();
+      });
+    })();
+  }).catch(function(e){
+    cb('', true, 'Nao consegui falar com o DeepSeek: ' + (e && e.message ? e.message : e));
+  });
+}
+
+function render(){
+  renderHeader();
+  if (S.view === 'home')        renderHome();
+  else if (S.view === 'resumo') renderResumo();
+  else if (S.finished)          renderResult();
+  else                          renderQuestion();
+}
+
+/* lightbox: clique em qualquer figura amplia */
+document.addEventListener('click', function(e){
+  var lb = document.getElementById('lb');
+  if (e.target.closest('#lb')) { lb.className = ''; return; }
+  var img = e.target.closest('.fig img');
+  if (img) { lb.firstElementChild.src = img.src; lb.className = 'on'; }
+});
+window.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') document.getElementById('lb').className = '';
+});
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if (!b) return;
+  var act = b.getAttribute('data-act'), n = parseInt(b.getAttribute('data-n'),10), k = b.getAttribute('data-k');
+  if (act==='pick'||act==='jump'||act==='toggle') A[act](n);
+  else if (act==='filter') A.filter(k);
+  else if (A[act]) A[act]();
+});
+
+window.addEventListener('keydown', function(e){
+  if (S.view!=='quiz' || !S.started || S.finished) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag==='INPUT' || tag==='TEXTAREA' || (t && t.isContentEditable)) return;
+  if (e.metaKey||e.ctrlKey||e.altKey) return;
+  if (e.key==='ArrowRight')     { e.preventDefault(); A.go(S.i+1); }
+  else if (e.key==='ArrowLeft') { e.preventDefault(); A.go(S.i-1); }
+  else if (e.key==='Enter')     { e.preventDefault(); A.next(); }
+  else if (/^[1-6]$/.test(e.key)) {
+    var n = parseInt(e.key,10)-1;
+    if (n < S.order[S.i].options.length) A.pick(n);
+  }
+});
+
+render();
+</script>
+</body>
+</html>

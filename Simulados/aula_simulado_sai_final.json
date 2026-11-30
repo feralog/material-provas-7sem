@@ -1,0 +1,668 @@
+{
+  "titulo": "Simulado SAI III · Final",
+  "eyebrow": "Simulado · Saúde do Adulto e do Idoso III",
+  "subtitulo": "O último simulado antes da prova: sessenta questões inéditas",
+  "intro": "60 questões objetivas, 10 de cada área — Geriatria, Psiquiatria, Neurologia, Otorrino, Oftalmo e Práticas de emergência —, escritas a partir dos resumos de cada tema e revisadas. Tempo sugerido: 90 minutos, sem consulta. A explicação de cada questão começa pela área e pelo tema.",
+  "questoes": [
+    {
+      "question": "Homem, 68 anos, com câncer de pulmão avançado em cuidados paliativos domiciliares, com acompanhamento regular da equipe de saúde da família, é encontrado morto em casa. A equipe é acionada. Qual é a conduta correta?",
+      "options": [
+        "Emitir a Declaração de Óbito",
+        "Encaminhar o corpo ao IML",
+        "Encaminhar o corpo ao SVO",
+        "Solicitar necropsia do corpo"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Declaração de Óbito) Trata-se de óbito natural com assistência médica regular, o que permite ao médico da equipe emitir a Declaração de Óbito. O IML é reservado a causas externas, o SVO a mortes suspeitas ou sem assistência, e a necropsia não é obrigatória quando a causa é conhecida."
+    },
+    {
+      "question": "Paciente em uso de rivastigmina oral 9 mg/dia será convertido para adesivo transdérmico. Qual adesivo é o adequado?",
+      "options": [
+        "Patch 10 (18 mg)",
+        "Patch 5 (9 mg)",
+        "Patch 15 (27 mg)",
+        "Patch 20 (36 mg)"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Demência) Doses orais de 6 a 12 mg/dia correspondem ao adesivo Patch 10 (9,5 mg/24h), faixa em que 9 mg/dia se enquadra. O Patch 5 é indicado para doses orais abaixo de 6 mg/dia, e o Patch 15 para doses mais altas, conforme a tabela de conversão."
+    },
+    {
+      "question": "Paciente de 68 anos com episódio depressivo maior refere insônia inicial e perda de apetite importantes, com emagrecimento. Qual fármaco apresenta perfil mais favorável para esses sintomas vegetativos?",
+      "options": [
+        "Mirtazapina",
+        "Bupropiona",
+        "Fluoxetina",
+        "Venlafaxina"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Transtorno Depressivo) A mirtazapina é antagonista alfa-2 e tem efeito sedativo e orexígeno, melhorando rapidamente sono e apetite. Bupropiona é ativadora e não aumenta apetite; fluoxetina e venlafaxina podem causar insônia e náusea, não sendo ideais para esses sintomas."
+    },
+    {
+      "question": "Uma mulher de 42 anos usa oximetazolina nasal diariamente há 6 meses por obstrução nasal, referindo necessidade de doses crescentes. Qual é a conduta mais adequada?",
+      "options": [
+        "Suspender o vasoconstritor e iniciar corticoide tópico nasal",
+        "Trocar por outro descongestionante tópico de curta ação",
+        "Manter o descongestionante e associar anti-histamínico oral",
+        "Iniciar corticoide oral sistêmico em dose imunossupressora"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Rinites e Rinossinusites) O uso crônico de descongestionante tópico causa rinite medicamentosa com congestão de rebote. A conduta é suspender o vasoconstritor e cobrir o rebote com corticoide tópico nasal. Trocar por outro descongestionante perpetua o ciclo de dependência."
+    },
+    {
+      "question": "Um paciente em coma após trauma cervical apresenta miose no olho direito e discreta queda da pálpebra direita, com reflexo fotomotor presente bilateralmente. Qual é a localização mais provável da lesão?",
+      "options": [
+        "Via simpática direita",
+        "Nervo oculomotor direito",
+        "Via simpática esquerda",
+        "Nervo óptico direito"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Coma e Estados Alterados de Consciência) Miose unilateral com semiptose e reflexo fotomotor presente caracteriza a síndrome de Claude Bernard-Horner, que indica lesão da via simpática ipsilateral à miose. Uma lesão do nervo oculomotor causaria midríase e ptose completa, não miose; o nervo óptico não altera o diâmetro pupilar em repouso, apenas o reflexo à luz no olho afetado."
+    },
+    {
+      "question": "Mulher de 78 anos, com insônia, iniciou há duas semanas difenidramina 50 mg à noite. Há 24 horas, apresenta sonolência, desatenção, desorientação e flutuação do quadro, compatível com delirium. Exames iniciais sem alterações infecciosas ou metabólicas. Qual é a conduta mais adequada em relação à medicação?",
+      "options": [
+        "Suspender a difenidramina e reavaliar o quadro.",
+        "Trocar a difenidramina por diazepam 5 mg à noite.",
+        "Associar haloperidol 1 mg por via oral à noite.",
+        "Manter a difenidramina e prescrever hidratação."
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Delirium) A difenidramina é anti-histamínico de primeira geração com ação anticolinérgica central, um precipitante clássico de delirium no idoso; a conduta inicial é suspender o fármaco causador. O distrator mais tentador, diazepam, é incorreto porque benzodiazepínicos podem precipitar ou prolongar o delirium, exceto na abstinência alcoólica ou de sedativos."
+    },
+    {
+      "question": "Em um ensaio clínico randomizado, o desfecho primário não mostra diferença estatística, mas um desfecho exploratório pré-especificado mostra benefício em um subgrupo. Qual é a interpretação correta segundo a análise crítica de artigos científicos?",
+      "options": [
+        "Gerar hipóteses para estudos futuros",
+        "Confirmar o benefício no subgrupo",
+        "Descartar o resultado exploratório",
+        "Recomendar a intervenção a todos"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Análise Crítica de Artigos Científicos) Desfechos exploratórios não têm o mesmo rigor estatístico do desfecho primário e servem para gerar hipóteses. O distrator 'Confirmar o benefício no subgrupo' é tentador, mas trata um achado exploratório como conclusão definitiva, o que a leitura crítica não permite."
+    },
+    {
+      "question": "Paciente com esclerose múltipla remitente-recorrente apresenta surto grave de mielite com paraparesia e não melhora após cinco dias de metilprednisolona intravenosa. Qual é a conduta mais apropriada?",
+      "options": [
+        "Plasmaférese",
+        "Imunoglobulina",
+        "Ciclofosfamida",
+        "Fisioterapia"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Esclerose Múltipla) Em surto grave de esclerose múltipla refratário ao corticoide, a plasmaférese é a próxima conduta, pois remove anticorpos e mediadores inflamatórios. A imunoglobulina não é indicada como resgate na EM, e a ciclofosfamida é imunossupressão de manutenção, não tratamento de surto agudo."
+    },
+    {
+      "question": "Idoso de 78 anos relata tontura ao levantar da cama. Aferida a PA deitado (150/90 mmHg) e em pé após 2 minutos (120/70 mmHg), com FC que sobe de 72 para 96 bpm. Como essa hipotensão ortostática é classificada?",
+      "options": [
+        "Hipotensão ortostática simpaticotônica",
+        "Hipotensão ortostática neurogênica",
+        "Hipotensão ortostática medicamentosa",
+        "Hipotensão ortostática idiopática"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Tontura no Idoso) A hipotensão ortostática acompanhada de aumento da frequência cardíaca é denominada simpaticotônica, indicando compensação simpática preservada. A forma neurogênica costuma cursar sem taquicardia reflexa; as demais opções não definem esse tipo de resposta cronotrópica."
+    },
+    {
+      "question": "Paciente com retinopatia diabética proliferativa apresenta descolamento de retina com superfície côncava, lisa e sem mobilidade à movimentação ocular. Qual o mecanismo fisiopatológico?",
+      "options": [
+        "Descolamento tracional",
+        "Descolamento regmatogênico",
+        "Descolamento exsudativo",
+        "Descolamento inflamatório"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Descolamento de Retina e Oclusões Vasculares) No descolamento tracional, membranas fibrovasculares contraem-se e puxam a retina, sem rotura, resultando em superfície côncava, lisa e imóvel. O regmatogênico tem rotura e superfície convexa, ondulada e móvel; o exsudativo é convexo, liso, com líquido que muda com a postura."
+    },
+    {
+      "question": "À otoscopia, a presença de nível líquido ou bolhas de ar atrás da membrana timpânica indica:",
+      "options": [
+        "Derrame na orelha média",
+        "Otite média supurada",
+        "Perfuração timpânica",
+        "Retração da membrana"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Otoscopia) O nível líquido ou bolhas de ar atrás da membrana timpânica caracterizam derrame na orelha média. A otite média supurada costuma cursar com abaulamento e pus por transparência, e a retração é deformidade da membrana sem conteúdo líquido."
+    },
+    {
+      "question": "Um homem de 30 anos, sem comorbidades, apresenta segunda crise tônico-clônica generalizada espontânea em 6 meses. Exames de imagem e EEG são normais. Qual é a conduta mais adequada?",
+      "options": [
+        "Iniciar antiepiléptico em monoterapia",
+        "Aguardar terceira crise para tratar",
+        "Solicitar RM e EEG antes de tratar",
+        "Tratar apenas se houver lesão estrutural"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Epilepsias) Após a segunda crise espontânea, a chance de recorrência ultrapassa 70%, justificando início de fármaco antiepiléptico mesmo com exames normais. Aguardar nova crise ou condicionar o tratamento a lesão estrutural aumenta o risco de novas crises; a monoterapia é a abordagem preferida."
+    },
+    {
+      "question": "Homem de 30 anos com esquizofrenia refratária inicia clozapina. Qual exame deve ser solicitado com maior frequência nas primeiras 18 semanas de tratamento?",
+      "options": [
+        "Hemograma completo",
+        "Glicemia de jejum",
+        "Eletrocardiograma",
+        "Prolactina sérica"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Esquizofrenia e Outras Psicoses) A clozapina pode causar agranulocitose, por isso o hemograma deve ser feito semanalmente nas primeiras 18 semanas e mensalmente depois. Glicemia e eletrocardiograma são úteis no acompanhamento inicial, mas não exigem a mesma frequência; a clozapina praticamente não eleva a prolactina."
+    },
+    {
+      "question": "Paciente de 45 anos apresenta otalgia em queimação, vesículas no pavilhão auricular e paralisia facial periférica há 2 dias. Diagnosticado com síndrome de Ramsay Hunt. Além de proteger o olho, a conduta medicamentosa indicada é:",
+      "options": [
+        "Prednisolona oral e aciclovir oral",
+        "Ciprofloxacino tópico e aciclovir oral",
+        "Prednisolona oral e amoxicilina oral",
+        "Aciclovir oral isolado por 7 dias"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Otites) Na síndrome de Ramsay Hunt, além de proteger o olho, associa-se corticosteroide oral (prednisolona 60 mg/dia por 7 dias) a antiviral oral por 7 dias (aciclovir ou valaciclovir). O antiviral isolado não trata a neurite e o edema do nervo facial, e antibióticos não têm ação antiviral."
+    },
+    {
+      "question": "Mulher, 68 anos, hipertensa em uso de carvedilol e losartana, chega com dispneia progressiva há 2 horas. FR 30 irpm, SpO₂ 88% em ar ambiente. Ausculta pulmonar: estertores crepitantes bilaterais até ápices, sem sibilos. Qual é a principal hipótese diagnóstica?",
+      "options": [
+        "Insuficiência cardíaca descompensada",
+        "Pneumonia lobar bilateral extensa",
+        "Exacerbação de DPOC com hipoxemia",
+        "Tromboembolismo pulmonar agudo maciço"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Protocolo ABCDE e Dispositivos) Estertores crepitantes bilaterais até ápices em paciente hipertensa com dispneia e hipoxemia indicam congestão pulmonar por insuficiência cardíaca descompensada (EAP). DPOC teria sibilos e tempo expiratório prolongado, pneumonia costuma ter febre e estertores localizados, e TEP apresenta ausculta pulmonar normal."
+    },
+    {
+      "question": "Idoso de 80 anos, com catarata avançada, apresenta ao exame córtex liquefeito e núcleo afundado no interior do saco capsular, configurando catarata hipermadura (morganiana). Qual complicação essa evolução predispõe diretamente?",
+      "options": [
+        "Glaucoma facolítico",
+        "Glaucoma facomórfico",
+        "Endoftalmite aguda",
+        "Ceratopatia bolhosa"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Catarata) A catarata hipermadura permite extravasamento de proteínas do cristalino pela cápsula, que obstruem a malha trabecular e elevam a pressão intraocular, caracterizando glaucoma facolítico. O glaucoma facomórfico decorre do aumento do volume do cristalino com fechamento angular, e não do núcleo afundado. Endoftalmite e ceratopatia bolhosa são complicações cirúrgicas, não da evolução natural da catarata."
+    },
+    {
+      "question": "Homem de 30 anos com mania grave é internado sem consentimento, a pedido da família. De acordo com a Lei 10.216/2001, qual é a conduta obrigatória?",
+      "options": [
+        "Comunicar ao Ministério Público em 72h",
+        "Comunicar à polícia em até 24 horas",
+        "Aguardar ordem judicial para internação",
+        "Pedir avaliação de junta médica em 48h"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Emergências Psiquiátricas) A Lei 10.216/2001 prevê três modalidades de internação psiquiátrica. Na internação involuntária, o paciente é internado sem consentimento a pedido de terceiro, e o Ministério Público deve ser comunicado em até 72 horas. A ordem judicial é característica da internação compulsória, não da involuntária."
+    },
+    {
+      "question": "Homem de 70 anos tem parkinsonismo rígido-acinético simétrico, sem tremor, e não apresenta melhora com levodopa após 4 meses de uso. Qual é a conduta mais apropriada?",
+      "options": [
+        "Rever o diagnóstico diferencial",
+        "Aumentar a dose da levodopa",
+        "Associar um anticolinérgico",
+        "Indicar cirurgia estereotáxica"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Parkinsonismo) A resposta pobre à levodopa desde as fases iniciais sugere erro diagnóstico, sendo prioritário revisar o diagnóstico diferencial. Aumentar a dose de levodopa pode mascarar ou retardar o diagnóstico correto, e anticolinérgico não melhora acinesia. A cirurgia é contraindicada antes de cinco anos de evolução e em quadros atípicos."
+    },
+    {
+      "question": "Mulher, 68 anos, refere dificuldade progressiva para entender a fala, principalmente em ambientes ruidosos. A audiometria mostra perda neurossensorial bilateral simétrica em rampa descendente, com timpanometria tipo A. Qual é a conduta mais adequada?",
+      "options": [
+        "Adaptação de AASI bilateral",
+        "Implante coclear unilateral",
+        "Sistema FM em sala de aula",
+        "Estapedotomia com pistão"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Disacusias) Na presbiacusia com perda neurossensorial bilateral e moderada, a amplificação sonora com AASI bilateral é a conduta inicial, pois a cóclea ainda mantém função residual. O implante coclear é reservado para perdas profundas com falha da amplificação; a estapedotomia corrige a fixação do estribo na otosclerose condutiva."
+    },
+    {
+      "question": "Um homem de 34 anos apresenta fraqueza ascendente simétrica iniciada há 10 dias, arreflexia e parestesias. A punção lombar mais provavelmente mostrará:",
+      "options": [
+        "Proteína elevada com celularidade normal",
+        "Proteína normal com pleocitose linfocítica",
+        "Proteína elevada com pleocitose neutrofílica",
+        "Proteína e celularidade dentro da normalidade"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Miastenia Gravis e Guillain-Barré) Na síndrome de Guillain-Barré, a punção lombar demonstra a clássica dissociação proteico-citológica: proteína elevada com celularidade normal. A pleocitose linfocítica ou neutrofílica sugere outros diagnósticos, como infecção ou inflamação do sistema nervoso central, e proteínas e celularidade normais não apoiam a hipótese."
+    },
+    {
+      "question": "Paciente de 42 anos, vítima de traumatismo craniano, evolui com paralisia completa do VI nervo à esquerda. Após 8 meses sem recuperação, mantém esotropia acentuada e diplopia. Qual técnica cirúrgica é mais indicada para corrigir o desvio?",
+      "options": [
+        "Transposição muscular",
+        "Retrocesso do medial",
+        "Ressecção do lateral",
+        "Toxina no reto medial"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Estrabismo) Na paralisia completa do VI nervo sem recuperação após 6 meses, a cirurgia pode ser indicada; a transposição redireciona a ação de músculos funcionantes, pois o reto lateral paralisado não responde ao fortalecimento. Retrocesso e ressecção são usados em desvios não paralíticos, e a toxina é medida precoce para evitar contratura."
+    },
+    {
+      "question": "Mulher de 68 anos, hipotireoidismo em uso de levotiroxina 75 mcg/dia há 5 anos, traz TSH de 8,5 mUI/L (VR 0,4-4,0) em exame de rotina. Nega sintomas novos e diz tomar o comprimido diariamente. Qual a conduta inicial mais apropriada?",
+      "options": [
+        "Conferir horário e jejum da levotiroxina",
+        "Aumentar a dose imediatamente em 25 mcg/dia",
+        "Pedir ultrassom e anticorpos da tireoide",
+        "Trocar a levotiroxina por liotironina oral"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Iatrogenia) Em paciente em uso de levotiroxina com TSH elevado, o primeiro passo é verificar como o medicamento é tomado, pois uso com alimentos ou fora do jejum reduz a absorção e é causa comum de TSH alto. Aumentar a dose ou trocar a medicação sem essa checagem pode causar iatrogenia por sobretratamento. Ultrassom e anticorpos não resolvem a causa quando o problema é adesão ou horário inadequado."
+    },
+    {
+      "question": "Mulher de 28 anos recusa promoção que exige viagens semanais porque teme ficar longe do marido; quando ele viaja, ela não dorme, liga repetidamente e sente náuseas. Os sintomas começaram há 7 meses, após um assalto na rua, e causam prejuízo no trabalho. Qual o diagnóstico mais provável?",
+      "options": [
+        "Transtorno de ansiedade de separação",
+        "Transtorno de ansiedade generalizada",
+        "Agorafobia sem transtorno de pânico",
+        "Transtorno de estresse pós-traumático"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Transtornos de Ansiedade) O quadro preenche critérios para transtorno de ansiedade de separação no adulto: medo excessivo de afastar-se da figura de apego, sintomas por mais de 6 meses e prejuízo funcional. O assalto é a pegadinha: TEPT exigiria revivescências, evitação de pistas do trauma e hipervigilância, e não medo centrado na separação; TAG exigiria preocupação excessiva com vários temas."
+    },
+    {
+      "question": "Mulher de 65 anos, hipermetrope, chega ao pronto-socorro com dor ocular direita intensa, de início súbito, associada a náuseas, vômitos e visão turva. Ao exame: olho direito hiperemiado, córnea com edema, pupila média e pouco reativa, pressão intraocular de 52 mmHg. Qual é o diagnóstico mais provável?",
+      "options": [
+        "Glaucoma agudo de ângulo fechado",
+        "Uveíte anterior com sinéquias",
+        "Endoftalmite bacteriana aguda",
+        "Celulite orbitária com proptose"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Urgências Oftalmológicas) Dor intensa com náuseas/vômitos, pupila média pouco reativa, córnea edemaciada e pressão intraocular muito elevada definem o glaucoma agudo de ângulo fechado, uma emergência. A uveíte anterior cursa com dor e vermelhidão, mas tipicamente apresenta pupila miótica e pressão intraocular normal ou baixa, não uma elevação aguda como a descrita."
+    },
+    {
+      "question": "Homem de 30 anos, vítima de trauma cranioencefálico há 3 dias, apresenta saída de secreção nasal clara e contínua pela narina direita, que se intensifica ao inclinar a cabeça. Qual é a principal hipótese diagnóstica?",
+      "options": [
+        "Fístula liquórica",
+        "Sinusite aguda",
+        "Rinite alérgica",
+        "Fratura de face"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Urgências em Otorrinolaringologia) Rinorreia clara e contínua após trauma cranioencefálico, que piora ao inclinar a cabeça, sugere fístula liquórica por fratura da base do crânio, com risco de meningite; a confirmação é feita com beta-2-transferrina no líquido. Sinusite e rinite alérgica não têm relação com o trauma nem dão rinorreia aquosa contínua."
+    },
+    {
+      "question": "Sobre o uso de adenosina no flutter atrial com condução 2:1, é correto afirmar:",
+      "options": [
+        "Pode expor as ondas F ao lentificar a condução AV",
+        "Reverte o flutter atrial na maioria dos casos",
+        "Contraindicada por risco de fibrilação ventricular",
+        "Não exerce qualquer efeito sobre a condução AV"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Arritmias) A adenosina bloqueia transitoriamente o nó AV, lentificando a condução e podendo expor as ondas F, o que auxilia no diagnóstico. Raramente reverte o flutter; não é contraindicada nem desprovida de efeito."
+    },
+    {
+      "question": "Paciente com edema macular diabético refratário a injeções intravítreas de anti-VEGF e já submetido a facectomia. Qual é a alternativa terapêutica mais indicada?",
+      "options": [
+        "Corticosteroide intravítreo",
+        "Fotocoagulação panretiniana",
+        "Vitrectomia via pars plana",
+        "Corticoide oral em dose alta"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Retinopatia Diabética) O corticosteroide intravítreo está indicado no edema macular diabético refratário ao anti-VEGF, sobretudo em olho pseudofácico (já operado de catarata), por sua ação anti-inflamatória e antipermeabilidade. A panfotocoagulação trata a retinopatia proliferativa, não o edema macular central; a vitrectomia fica para hemorragia vítrea ou tração macular; corticoide sistêmico não tem papel."
+    },
+    {
+      "question": "Durante a reanimação cardiopulmonar de um adulto em parada cardiorrespiratória, qual é o tempo máximo de interrupção das compressões torácicas para verificar o ritmo ou aplicar um choque?",
+      "options": [
+        "Menos de 10 segundos",
+        "Menos de 5 segundos",
+        "Menos de 15 segundos",
+        "Menos de 20 segundos"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Parada Cardiorrespiratória) A diretriz recomenda pausas de no máximo 10 segundos para verificar ritmo ou aplicar choque, priorizando a fração de compressão torácica. Pausas de 15 ou 20 segundos são excessivas, e 5 segundos, embora desejável, não é o limite formal."
+    },
+    {
+      "question": "Mulher de 32 anos, com transtorno bipolar tipo I, apresenta episódio depressivo atual com irritabilidade, inquietação psicomotora e pensamento acelerado, configurando depressão com características mistas. Qual é o fármaco de escolha para esta fase?",
+      "options": [
+        "Lurasidona",
+        "Sertralina",
+        "Venlafaxina",
+        "Bupropiona"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Transtorno Afetivo Bipolar) A lurasidona é a opção recomendada para depressão bipolar com características mistas. Sertralina e venlafaxina são contraindicadas nesse contexto pelo risco de piora dos sintomas mistos; bupropiona é segunda linha na depressão bipolar pura, mas não preferencial na forma mista."
+    },
+    {
+      "question": "Mulher de 60 anos com perda auditiva severa à direita. Na audiometria tonal sem mascaramento, os limiares da orelha direita aparecem falsamente melhores. Esse achado corresponde a:",
+      "options": [
+        "Curva-sombra",
+        "Recrutamento",
+        "Diploacusia",
+        "Presbiacusia"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Introdução à Audiologia) A curva-sombra ocorre quando o som apresentado à orelha testada atravessa o crânio e é percebido pela orelha não testada, mascarando o limiar real. O recrutamento é um fenômeno coclear de crescimento anormal da sensação de intensidade, não um artefato do exame."
+    },
+    {
+      "question": "Mulher de 68 anos com osteoporose recebe primeira infusão de ácido zoledrônico. No dia seguinte, apresenta febre, mialgia e mal-estar. Qual é a conduta?",
+      "options": [
+        "Orientar que é reação de fase aguda e tratar sintomas",
+        "Suspender o zoledronato e iniciar alendronato oral",
+        "Coletar hemoculturas e prescrever antibiótico venoso",
+        "Prescrever corticoide profilático na próxima infusão"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Osteoporose) Após a primeira infusão de ácido zoledrônico, febre e mialgia configuram reação de fase aguda, autolimitada e que não contraindica as próximas doses. O distrator mais tentador é suspender o tratamento, mas isso é desnecessário; a conduta é apenas alívio sintomático."
+    },
+    {
+      "question": "Paciente de 65 anos com glaucoma primário de ângulo aberto em uso de colírio hipotensor. À fundoscopia, observa-se hemorragia na borda inferior do disco óptico. Qual é o significado desse achado?",
+      "options": [
+        "Sinaliza progressão do glaucoma",
+        "Representa oclusão de veia central",
+        "É sinal de hipertensão arterial",
+        "Sugere neuropatia óptica isquêmica"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Glaucoma) A hemorragia na borda do disco óptico (de Drance) é bem específica de glaucoma e indica provável progressão do dano, mesmo com a PIO aparentemente controlada — costuma pedir meta pressórica mais baixa. A oclusão de veia central daria hemorragias retinianas difusas, e a hipertensão arterial não explica esse achado localizado no disco."
+    },
+    {
+      "question": "Mulher de 34 anos, vítima de violência sexual há 8 meses, com diagnóstico de TEPT, apresenta revivescências, evitação e hipervigilância. Está em uso de sertralina há 10 semanas, com resposta parcial e insônia grave persistente. Qual é a conduta farmacológica mais adequada para o manejo da insônia nesse caso?",
+      "options": [
+        "Associar mirtazapina em dose baixa",
+        "Adicionar clonazepam ao esquema",
+        "Substituir por quetiapina isolada",
+        "Prescrever zolpidem por curto prazo"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · TOC e TEPT) A mirtazapina é opção eficaz para insônia grave associada ao TEPT, sem os riscos dos benzodiazepínicos. O clonazepam, embora sedativo, deve ser evitado porque pode prejudicar o processamento da memória traumática e aumentar o risco de cronificação. A quetiapina isolada não substitui o ISRS já iniciado para os sintomas centrais do TEPT."
+    },
+    {
+      "question": "Paciente de 58 anos com câncer de pâncreas em uso de morfina 10 mg VO a cada 4 horas para dor intensa inicia clonazepam 0,5 mg à noite para insônia, prescrito por outro médico. Após 3 dias, a esposa o encontra sonolento e com respiração lenta. Qual é o mecanismo mais provável da deterioração clínica?",
+      "options": [
+        "Depressão respiratória por sinergismo opioide-benzodiazepínico",
+        "Hipoglicemia por potencialização do efeito insulínico do clonazepam",
+        "Hipotensão postural por vasodilatação induzida pelo clonazepam",
+        "Acúmulo de morfina por inibição do CYP3A4 pelo clonazepam"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Prescrição Médica) Opioides e benzodiazepínicos deprimem o centro respiratório de forma sinérgica, causando sonolência e bradipneia. O distrator 'acúmulo de morfina por inibição do CYP3A4' é tentador, mas o clonazepam não é inibidor relevante dessa via, predominando a interação farmacodinâmica."
+    },
+    {
+      "question": "Durante a Avaliação Geriátrica Ampla, uma idosa de 80 anos é submetida à Mini Avaliação Nutricional (MNA). A pontuação da triagem é 9. Qual deve ser a conduta imediata?",
+      "options": [
+        "Completar avaliação global",
+        "Repetir triagem em 6 meses",
+        "Encaminhar ao nutricionista",
+        "Encerrar acompanhamento"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Avaliação Geriátrica Ampla) Na MNA, pontuação de triagem entre 8 e 11 indica risco nutricional; por isso, deve-se prosseguir com a avaliação global (itens G a R) para obter o escore total e classificar adequadamente. Encaminhar ao nutricionista é uma ação posterior, após a confirmação do estado nutricional."
+    },
+    {
+      "question": "Homem de 52 anos, etilista pesado, é levado à emergência 24 horas após o último gole. Apresenta tremor, sudorese e taquicardia. Refere ouvir vozes que comentam suas ações. Está orientado em tempo e espaço, sem flutuação do nível de consciência. Qual é o diagnóstico mais provável?",
+      "options": [
+        "Alucinose alcoólica",
+        "Delirium tremens",
+        "Abstinência inicial",
+        "Psicose alcoólica"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Transtornos por Uso de Substâncias) A alucinose alcoólica surge 12 a 48 horas após a última dose, com alucinações (predominantemente auditivas) e consciência clara. O delirium tremens, diferentemente, cursa com desorientação, flutuação do nível de consciência e instabilidade autonômica grave, o que o diferencia deste caso."
+    },
+    {
+      "question": "Menino de 6 anos, com ronco persistente, pausas respiratórias durante o sono e respiração bucal há 2 anos. A oroscopia mostra tonsilas grau IV e a radiografia de cavum mostra adenoide obstrutiva. Se a obstrução não for corrigida, qual complicação cardiovascular crônica pode se desenvolver?",
+      "options": [
+        "Cor pulmonale crônico",
+        "Endocardite bacteriana",
+        "Miocardite viral aguda",
+        "Pericardite constritiva"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Faringotonsilites e SAOS) A obstrução crônica da via aérea superior causa hipóxia e retenção de CO2, levando a hipertensão pulmonar e sobrecarga do ventrículo direito, caracterizando o cor pulmonale. Endocardite bacteriana é uma complicação infecciosa e não decorre diretamente da obstrução adenoamigdaliana."
+    },
+    {
+      "question": "Homem de 60 anos, tabagista, apresenta dor no ombro direito, fraqueza e atrofia dos músculos intrínsecos da mão, hipoestesia no quarto e quinto dedos e ptose palpebral ipsilateral com miose. Qual a causa mais provável?",
+      "options": [
+        "Tumor de Pancoast",
+        "Costela cervical",
+        "Neurinoma do plexo",
+        "Trauma penetrante"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Neuropatias Periféricas) A paralisia braquial inferior (C8-T1) com síndrome de Claude-Bernard-Horner, em paciente tabagista com dor no ombro, aponta para tumor do ápice pulmonar (Pancoast). Costela cervical e neurinoma também podem causar lesão do plexo inferior, mas não explicam o quadro sistêmico e a dor torácica; trauma penetrante teria história de ferimento agudo."
+    },
+    {
+      "question": "Um homem de 52 anos, trabalhador rural com exposição solar crônica, apresenta lesão fibrovascular triangular que avança sobre a córnea até atingir o eixo visual. Qual é a conduta mais adequada?",
+      "options": [
+        "Remoção cirúrgica da lesão",
+        "Prescrever lágrima artificial",
+        "Iniciar corticoide tópico",
+        "Aplicar colírio antibiótico"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Diagnóstico Diferencial do Olho Vermelho) O pterígio que avança sobre o eixo visual compromete a visão e tem indicação de excisão cirúrgica. Lágrima artificial alivia o desconforto, mas não impede a progressão nem recupera a transparência corneana. Corticoide e antibiótico não têm papel na doença degenerativa."
+    },
+    {
+      "question": "Idoso de 78 anos, em uso de varfarina por fibrilação atrial, inicia ciprofloxacino para infecção urinária. Qual é o principal risco dessa associação?",
+      "options": [
+        "Aumento do risco de sangramento",
+        "Redução do efeito anticoagulante",
+        "Hepatotoxicidade medicamentosa",
+        "Nefrotoxicidade medicamentosa"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Polifarmácia) Antibióticos como ciprofloxacino podem potencializar o efeito da varfarina, elevando o INR e o risco de sangramento, por alterarem a flora intestinal e/ou inibirem enzimas. O distrator 'redução do efeito anticoagulante' remete ao padrão do álcool crônico, que é indutor enzimático, não ao antibiótico."
+    },
+    {
+      "question": "Segundo a legislação sanitária brasileira, quantos produtos farmacêuticos podem constar em uma única notificação de receita amarela (A) ou azul (B)?",
+      "options": [
+        "Apenas um produto",
+        "Até dois produtos",
+        "Até três produtos",
+        "Sem limite definido"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Prescrição Médica) As notificações amarela e azul só podem conter um único produto farmacêutico, conforme legislação de controle especial. 'Até dois produtos' é o distrator mais tentador, mas pacientes com dois controlados de listas diferentes precisam de duas notificações separadas."
+    },
+    {
+      "question": "Lactente de 2 meses tem catarata congênita unilateral densa à esquerda, confirmada pelo oftalmologista, com reflexo vermelho ausente desse lado. Qual é a conduta inicial?",
+      "options": [
+        "Cirurgia urgente para desobstruir o eixo visual.",
+        "Oclusão do olho contralateral por 6 horas ao dia.",
+        "Prescrição de óculos com hipermetropia plena.",
+        "Observação clínica até completar 7 anos de idade."
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Ambliopia) A catarata congênita densa priva a retina de imagem nítida durante o período crítico e causa ambliopia grave; a conduta é cirurgia precoce para desobstruir o eixo visual. A oclusão do olho bom só tem papel depois de corrigida a causa, e observar até os 7 anos inviabiliza a recuperação. Leucocoria sem diagnóstico pede avaliação oftalmológica urgente, porque também pode ser retinoblastoma."
+    },
+    {
+      "question": "Mulher, 55 anos, em uso de eritromicina, chega com palpitações e pré-síncope. ECG: taquicardia de QRS largo, polimórfica, com QT longo e amplitude que cresce e diminui em torno da linha de base. PA 110/70 mmHg, consciente. Qual a droga de escolha?",
+      "options": [
+        "Sulfato de magnésio 1 a 2 g EV",
+        "Amiodarona 150 mg EV em 10 min",
+        "Lidocaína 1 mg/kg EV em bolus",
+        "Adenosina 6 mg em bolus rápido"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Arritmias) Sulfato de magnésio 1 a 2 g EV é o tratamento específico da torsades de pointes, associada a QT longo. Amiodarona prolonga o QT e não deve ser usada; lidocaína e adenosina não revertem torsades."
+    },
+    {
+      "question": "Paciente de 45 anos com depressão em uso de tranilcipromina (IMAO) vai a uma festa. Qual alimento deve ser evitado para não desencadear crise hipertensiva?",
+      "options": [
+        "Queijos curados, embutidos e vinho",
+        "Queijos frescos, leite e iogurte",
+        "Pães, massas e arroz integrais",
+        "Frutas cítricas, tomate e vegetais"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Psicofarmacoterapia) A tranilcipromina inibe a MAO, impedindo a degradação da tiramina; alimentos ricos em tiramina, como queijos curados, embutidos e vinho, liberam noradrenalina em massa e causam crise hipertensiva. Queijos frescos e laticínios têm baixo teor de tiramina e não oferecem esse risco."
+    },
+    {
+      "question": "Homem de 82 anos, com depressão maior, relata perda de 6 kg nos últimos dois meses e IMC de 18. Qual ISRS é menos adequado para iniciar o tratamento?",
+      "options": [
+        "Fluoxetina",
+        "Sertralina",
+        "Escitalopram",
+        "Citalopram"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Depressão no Idoso) A fluoxetina tem efeito anorexígeno e meia-vida muito longa, o que a torna má escolha para um idoso que já perdeu peso. Sertralina e escitalopram são opções mais seguras nesse perfil, e o citalopram, embora tenha limite de dose no idoso, não piora o apetite."
+    },
+    {
+      "question": "Mulher de 42 anos relata zumbido pulsátil em ouvido direito, sincronizado com os batimentos cardíacos, sem perda auditiva. Qual é a conduta mais apropriada?",
+      "options": [
+        "Investigar causas vasculares",
+        "Encaminhar para terapia sonora",
+        "Solicitar audiometria apenas",
+        "Prescrever aparelho auditivo"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Zumbido e Tontura) Zumbido pulsátil sincronizado com o batimento cardíaco sai do terreno da disfunção coclear e aponta para causas vasculares ou de alto débito, exigindo investigação dirigida. Terapia sonora, aparelho auditivo e audiometria isolada não contemplam a etiologia vascular subjacente."
+    },
+    {
+      "question": "Homem de 70 anos, com doença de Parkinson, apresenta passos curtos, arrastados, sem balanço dos braços e com inclinação do tronco para frente. Qual é o padrão de marcha descrito?",
+      "options": [
+        "Marcha parkinsoniana",
+        "Marcha atáxica sensitiva",
+        "Marcha atáxica motora",
+        "Marcha apráxica frontal"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Semiologia Neurológica) A marcha parkinsoniana caracteriza-se por passos curtos e arrastados, ausência de balanço dos braços e inclinação do tronco, como descrito no caso. Marcha apráxica frontal cursa com incapacidade de iniciar os passos sem déficit motor, mas sem os achados parkinsonianos clássicos."
+    },
+    {
+      "question": "Homem de 68 anos, submetido a artroplastia de quadril há 6 dias, apresenta parada cardiorrespiratória em atividade elétrica sem pulso. Durante a reanimação, observa-se turgência jugular, murmúrio vesicular presente bilateralmente e hipotensão refratária à reposição volêmica. Qual é a conduta mais apropriada?",
+      "options": [
+        "Trombólise empírica",
+        "Pericardiocentese",
+        "Drenagem torácica",
+        "Gluconato de cálcio"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Parada Cardiorrespiratória) O quadro clínico sugere tromboembolismo pulmonar por imobilização pós-operatória, uma causa reversível que autoriza considerar trombólise durante a PCR. Pericardiocentese é indicada no tamponamento, e drenagem torácica no pneumotórax hipertensivo, mas os achados de murmúrio bilateral e ausência de trauma não sustentam essas hipóteses."
+    },
+    {
+      "question": "Homem de 60 anos, hipertenso, apresenta episódio de hemiparesia direita com recuperação completa em 30 minutos. TC de crânio normal. Após orientar controle dos fatores de risco, qual medida medicamentosa reduz em cerca de 30% a incidência de icto completo nesse paciente?",
+      "options": [
+        "Ácido acetilsalicílico",
+        "Nimodipina 60 mg 4/4h",
+        "Varfarina (RNI 2-3)",
+        "Pentoxifilina 400 mg"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · AVC Isquêmico e Hemorrágico) Após o ataque isquêmico transitório, o ácido acetilsalicílico reduz em cerca de 30% a incidência de AVC completo. Varfarina só se houver fonte cardioembólica (como fibrilação atrial), nimodipina é da hemorragia subaracnóidea e pentoxifilina não traz benefício. Pela diretriz atual, no AIT de alto risco associa-se clopidogrel ao AAS por 21 dias."
+    },
+    {
+      "question": "Paciente de 45 anos, sexo masculino, com otite média crônica e perda auditiva condutiva, será submetido a timpanoplastia. Durante o procedimento, a integridade da janela redonda é verificada, pois essa estrutura é responsável por:",
+      "options": [
+        "Permitir o deslocamento da perilinfa dentro da cóclea",
+        "Equalizar a pressão entre a orelha média e a rinofaringe",
+        "Comunicar as rampas vestibular e timpânica no ápice",
+        "Produzir a endolinfa rica em potássio da cóclea"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Anátomo-Fisiologia do Sistema Auditivo) A janela redonda, fechada por membrana, atua como válvula de escape, permitindo que a perilinfa se desloque dentro da cápsula óssea rígida durante a vibração. O helicotrema comunica as rampas no ápice, a tuba auditiva equaliza pressão com a rinofaringe e a estria vascular produz endolinfa."
+    },
+    {
+      "question": "Homem de 82 anos, com noctúria e duas quedas noturnas ao ir ao banheiro. Qual medida é mais adequada para reduzir o risco de novas quedas?",
+      "options": [
+        "Deixar urinol ao lado da cama",
+        "Manter o quarto escuro à noite",
+        "Passar sonda vesical noturna",
+        "Usar fralda geriátrica noturna"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Quedas no Idoso) O urinol ao lado da cama elimina o trajeto noturno, que é onde as quedas acontecem. Manter o quarto escuro aumenta o risco — o recomendado é luz noturna no caminho do banheiro; sonda vesical é invasiva e a fralda não impede que o idoso se levante para urinar."
+    },
+    {
+      "question": "Homem de 35 anos, sem queixas visuais, apresenta anel esbranquiçado na periferia da córnea, separado do limbo por zona clara. Qual é a conduta mais adequada?",
+      "options": [
+        "Investigar dislipidemia",
+        "Tranquilizar e liberar",
+        "Prescrever lubrificante",
+        "Encaminhar para cirurgia"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Doenças da Córnea) No paciente com menos de 40 anos, o halo senil deixa de ser alteração benigna e passa a indicar possível dislipidemia, exigindo investigação laboratorial. Tranquilizar e liberar é o erro mais comum, pois ignora o valor de rastreamento cardiovascular do achado. Lubrificante e cirurgia não tratam a causa nem são indicados para esse depósito lipídico."
+    },
+    {
+      "question": "Uma paciente de 38 anos com transtorno depressivo maior, antes ativa e organizada, agora permanece acamada, não cozinha, não toma banho e não comparece ao trabalho. No exame psíquico, além do humor deprimido, qual alteração melhor descreve esse prejuízo funcional?",
+      "options": [
+        "Redução do pragmatismo",
+        "Lentificação psicomotora",
+        "Diminuição da volição",
+        "Pensamento empobrecido"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Exame Psíquico) O pragmatismo avalia a capacidade de manter as atividades básicas da vida prática e, na depressão, ocorre sua redução. A lentificação psicomotora diz respeito à execução motora, enquanto a diminuição da volição refere-se a atos intencionais e deliberação, não especificamente ao desempenho de tarefas cotidianas."
+    },
+    {
+      "question": "Homem de 72 anos refere esquecimento progressivo há dois anos, sem outras queixas cognitivas. A avaliação neuropsicológica evidencia prejuízo isolado da memória episódica, com preservação das atividades instrumentais e básicas de vida diária. Qual é o diagnóstico sindrômico mais provável?",
+      "options": [
+        "Comprometimento cognitivo leve",
+        "Demência de Alzheimer inicial",
+        "Síndrome confusional aguda",
+        "Pseudodemência depressiva"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Alzheimer e Demências) O diagnóstico de demência exige comprometimento de memória e de pelo menos outra função cognitiva, além de repercussão funcional; aqui há apenas prejuízo isolado de memória e vida diária preservada, configurando comprometimento cognitivo leve. Delirium se caracteriza por rebaixamento do nível de consciência, ausente no caso, e a pseudodemência depressiva costuma cursar com déficit de atenção e queixas desproporcionais, não com déficit mnésico isolado."
+    },
+    {
+      "question": "Mulher de 28 anos, com IMC 21 kg/m², procura atendimento por restrição alimentar progressiva há 1 ano. Evita todo alimento industrializado, glúten, lactose e açúcar, e deixou de frequentar eventos sociais por não conhecer a procedência dos alimentos. Nega medo de engordar ou distorção da imagem corporal. Qual o diagnóstico mais provável?",
+      "options": [
+        "Ortorexia nervosa",
+        "Anorexia nervosa",
+        "Bulimia nervosa",
+        "Vigorexia nervosa"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Psiquiatria · Transtornos Alimentares) A paciente apresenta obsessão por pureza alimentar e moralização da comida, com prejuízo social, sem medo de engordar ou distorção corporal, características da ortorexia nervosa. Na anorexia nervosa haveria medo mórbido de engordar e distorção grave da imagem; bulimia tem compulsão e compensação; vigorexia foca em musculatura."
+    },
+    {
+      "question": "Mulher de 28 anos, submetida a raquianestesia para cesariana há 48 horas, apresenta cefaleia frontal que surge ao ficar de pé e desaparece ao deitar. Qual é o diagnóstico mais provável?",
+      "options": [
+        "Hipotensão liquórica",
+        "Enxaqueca sem aura",
+        "Cefaleia em salvas",
+        "Cefaleia tipo tensão"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Neurologia · Cefaleias) A cefaleia que piora em ortostase e melhora em decúbito após punção lombar é típica de hipotensão liquórica. Enxaqueca e cefaleia tipo tensão não têm relação postural característica; a em salvas é periorbitária e acompanhada de sintomas autonômicos."
+    },
+    {
+      "question": "Um menino de 6 anos tem papilomatose laríngea recidivante, com lesões exofíticas em cacho de uva já ressecadas duas vezes. Além da cirurgia, qual antiviral adjuvante está indicado?",
+      "options": [
+        "Cidofovir",
+        "Aciclovir",
+        "Ribavirina",
+        "Zanamivir"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Otorrino · Disfonias) O cidofovir é o antiviral adjuvante indicado na papilomatose laríngea recidivante, associado à ressecção cirúrgica. Aciclovir é eficaz contra herpes-vírus, mas não contra o HPV que causa a lesão. Ribavirina e zanamivir são usados, respectivamente, em hepatite C/VSR e influenza, sem papel na papilomatose."
+    },
+    {
+      "question": "Homem, 55 anos, chega à emergência com dor torácica opressiva há 40 minutos. PA 140/90 mmHg, SpO₂ 97% em ar ambiente. Após monitorização, oxigênio conforme necessidade e acesso venoso, qual é a conduta imediata seguinte?",
+      "options": [
+        "Realizar ECG de 12 derivações em 10 min",
+        "Solicitar radiografia de tórax no leito",
+        "Dosar troponina sérica a cada 3 h",
+        "Aguardar avaliação do cardiologista"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Práticas · Protocolo ABCDE e Dispositivos) No paciente com dor torácica, o MOVE inclui ECG de 12 derivações em até 10 minutos, pois permite identificar infarto com supra ou outras causas e orientar reperfusão imediata. Radiografia de tórax não exclui isquemia, troponina seriada demanda tempo e aguardar especialista atrasa o tratamento."
+    },
+    {
+      "question": "Uma paciente de 78 anos com suspeita de sarcopenia será avaliada com o SARC-CalF. Como deve ser aferida a circunferência da panturrilha para esse instrumento?",
+      "options": [
+        "Perna direita, em pé, pés afastados 20 cm",
+        "Perna esquerda, sentado, pés afastados",
+        "Perna dominante, deitado, pés elevados",
+        "Ambas as pernas, deitado, pés cruzados"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Geriatria · Fragilidade e Sarcopenia) O SARC-CalF define que a circunferência da panturrilha seja medida na perna direita, com o paciente em pé e os pés afastados 20 cm, para padronizar a aferição. Medir em outra perna ou com o paciente sentado ou deitado pode distorcer o valor e alterar a interpretação do rastreio."
+    },
+    {
+      "question": "Mulher de 30 anos apresenta nódulo doloroso e hiperemiado na pálpebra superior, com ponto de flutuação voltado para a pele. Qual é o diagnóstico mais provável?",
+      "options": [
+        "Hordéolo externo agudo",
+        "Hordéolo interno agudo",
+        "Calázio infectado agudo",
+        "Carcinoma basocelular"
+      ],
+      "correctIndex": 0,
+      "explanation": "(Oftalmo · Alterações Palpebrais) O hordéolo externo é infecção aguda das glândulas de Zeiss ou Moll, que drenam para a pele, causando nódulo doloroso com ponto de flutuação cutâneo. O hordéolo interno acomete a glândula de Meibômio e drena pela conjuntiva, enquanto o calázio é inflamação crônica indolor e o carcinoma basocelular é lesão ulcerada de evolução lenta."
+    }
+  ]
+}

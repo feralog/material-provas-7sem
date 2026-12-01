@@ -305,7 +305,7 @@ details.peg ul{padding-left:18px;margin:8px 0 2px}
 </div></section>
 <div class="prova" id="prova-mfc">Prova · <b>Medicina e Comunidade VII</b> · qui 10/12 às 13:30</div>
 <details class="peg" id="peg-mfc"><summary>Pegadinhas de MC VII</summary><ul><li>Todo o material de MFC é de referência (políticas do SUS e diretrizes), sem slide da aula. Se a prova cobrar algo específico da aula, é lacuna conhecida.</li><li><b>Fumante</b> — abordagem breve (mínima, ~3 min) é o <b>PAAP</b>: perguntar, avaliar, aconselhar, preparar. Com o <b>acompanhar</b> vira PAAPA, a abordagem básica.</li><li><b>Internação involuntária</b> — comunicada ao Ministério Público em 72 h (Lei 10.216/2001); na dependência química (Lei 13.840/2019) dura no máximo 90 dias.</li><li><b>Tiamina</b> no etilista — antes ou junto da glicose, sem atrasar a correção da hipoglicemia.</li><li><b>Câncer de próstata</b> — o Ministério da Saúde e o INCA não recomendam rastreio populacional; é decisão compartilhada.</li></ul></details>
-  <div class="foot">Páginas de revisão: <a href="Revisao/revisao_sai.html">SAI III</a> · <a href="Revisao/revisao_ped.html">SCA III</a> · <a href="Revisao/revisao_go.html">SM III</a> · <a href="Revisao/revisao_mfc.html">MC VII</a><br>Gerado em 29/11/2026 por _scripts/montar_plano.py</div>
+  <div class="foot">Páginas de revisão: <a href="Revisao/revisao_sai.html">SAI III</a> · <a href="Revisao/revisao_ped.html">SCA III</a> · <a href="Revisao/revisao_go.html">SM III</a> · <a href="Revisao/revisao_mfc.html">MC VII</a><br>Gerado em 01/12/2026 por _scripts/montar_plano.py</div>
 </div>
 <script>
 // aberto por duplo clique, "Materiais" volta ao indice local
@@ -354,7 +354,7 @@ if (location.protocol === 'file:') document.getElementById('voltaIdx').href = 'i
     if (el.getAttribute('data-dia') < hoje) el.classList.add('past');
   });
   atualizar();
-  if (alvo && !location.hash) setTimeout(function(){ alvo.scrollIntoView({ block: 'start' }); }, 60);
+  // abre no topo da página (sem rolar até o dia de hoje)
 })();
 
 </script>

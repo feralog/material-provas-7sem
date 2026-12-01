@@ -508,7 +508,7 @@ JS = r"""
     if (el.getAttribute('data-dia') < hoje) el.classList.add('past');
   });
   atualizar();
-  if (alvo && !location.hash) setTimeout(function(){ alvo.scrollIntoView({ block: 'start' }); }, 60);
+  // abre no topo da página (sem rolar até o dia de hoje)
 })();
 """
 

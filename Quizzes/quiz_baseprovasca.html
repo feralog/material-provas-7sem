@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BaseProvaSCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#f5f3ef;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  button{font:inherit;color:inherit;font-family:'IBM Plex Sans',system-ui,sans-serif}
+  a{color:#2b57cc;text-decoration:none}
+  a:hover{color:#1e3f9c;text-decoration:underline}
+  @keyframes qFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes qDrawer{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  /* hovers — no canvas eram style-hover, aqui viram CSS de verdade */
+  .h-dark:hover{background:#2b57cc!important;transform:translateY(-1px)}
+  .h-darkflat:hover{background:#2b57cc!important}
+  .h-line:hover{border-color:#121a2b!important}
+  .h-ink:hover{color:#121a2b!important}
+  .h-opt:not(.locked):hover{border-color:var(--hbd)!important;transform:translateY(-1px)}
+  .h-card:hover{border-color:#121a2b!important;transform:translateY(-2px)}
+
+  /* tipografia do resumo */
+  .rsm{font-size:16.5px;line-height:1.72;color:#2a3141;max-width:64ch}
+  .rsm h2{font-family:'Newsreader',Georgia,serif;font-size:27px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:42px 0 14px;padding-top:20px;border-top:1px solid #e4e0d8;text-wrap:pretty}
+  .rsm h2:first-child{margin-top:0;padding-top:0;border-top:0}
+  .rsm h3{font-family:'Newsreader',Georgia,serif;font-size:20px;font-weight:600;letter-spacing:-.01em;margin:28px 0 10px;text-wrap:pretty}
+  .rsm h4{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2b57cc;margin:24px 0 8px}
+  .rsm p{margin:0 0 15px;text-wrap:pretty}
+  .rsm ul,.rsm ol{margin:0 0 15px;padding-left:22px}
+  .rsm li{margin-bottom:7px;text-wrap:pretty}
+  .rsm li>ul,.rsm li>ol{margin:7px 0 0}
+  .rsm strong{font-weight:600;color:#121a2b}
+  .rsm em{font-style:italic}
+  .rsm code{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:#efece5;border:1px solid #e4e0d8;border-radius:5px;padding:1px 5px}
+  .rsm hr{border:0;border-top:1px solid #e4e0d8;margin:32px 0}
+  .rsm blockquote{margin:0 0 18px;padding:15px 18px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 12px 12px 0;font-size:15px;line-height:1.65;color:#39404f}
+  .rsm blockquote p:last-child{margin-bottom:0}
+  .rsm .tbl{overflow-x:auto;margin:0 0 20px;border:1px solid #e4e0d8;border-radius:12px;background:#fff}
+  .rsm table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+  .rsm th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a8578;font-weight:600;padding:11px 14px;background:#faf9f6;border-bottom:1px solid #e4e0d8;white-space:nowrap}
+  .rsm td{padding:11px 14px;border-bottom:1px solid #efece5;vertical-align:top;text-wrap:pretty}
+  .rsm tr:last-child td{border-bottom:0}
+  .rsm .key{background:#f2f6fb;border:1px solid #d6e2f4;border-radius:12px;padding:16px 18px;margin:0 0 18px}
+  .rsm .key>*:last-child{margin-bottom:0}
+
+  /* figuras — no resumo e na questao */
+  .fig{margin:0 0 20px;background:#fff;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden}
+  .fig img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .fig figcaption{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#8a8578;padding:9px 13px;border-top:1px solid #efece5;background:#faf9f6;text-wrap:pretty}
+  .qfig{margin:0 0 20px}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;z-index:90;background:rgba(18,26,43,.86);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  #lb.on{display:flex;animation:qFade .16s ease}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+
+  @media(max-width:560px){
+    .rsm{font-size:16px}
+    .rsm h2{font-size:24px}
+    .home-grid{grid-template-columns:1fr!important}
+  }
+</style>
+</head>
+<body>
+
+<div style="min-height:100vh;background:#f5f3ef;color:#121a2b;font-family:'IBM Plex Sans',system-ui,sans-serif">
+  <header style="position:sticky;top:0;z-index:30;background:rgba(245,243,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e4e0d8">
+    <div style="max-width:720px;margin:0 auto;padding:12px 16px 10px" id="hdr"></div>
+  </header>
+  <main style="max-width:720px;margin:0 auto;padding:0 16px 80px" id="stage"></main>
+</div>
+<div id="lb"><img alt=""></div>
+
+<script type="text/html" id="resumoSrc"><h2>Sobre este banco</h2>
+<p>Cem questões inéditas no formato das provas de Saúde da Criança e do Adolescente III: quatro alternativas, maioria em caso clínico, cobrança de conduta e de ética no atendimento ao adolescente.</p>
+<blockquote><p>O conteúdo de estudo está nos resumos de cada tema de Pediatria. Use este banco como treino de prova.</p></blockquote>
+<h2>Temas cobertos</h2>
+<ul><li>Imunidade, imunodeficiências, alergia e atopia</li><li>Reumatologia e doenças musculoesqueléticas</li><li>Tireoide, puberdade, diabetes, síndrome metabólica e obesidade</li><li>Adolescência: ética, sigilo, consentimento, saúde sexual, violência sexual</li><li>Saúde mental e transtornos alimentares</li><li>Oncologia pediátrica e emergências oncológicas</li><li>Síndromes glomerulares e função renal</li></ul></script>
+<!-- Tutor local: define window.DEEPSEEK_KEY. O arquivo NAO vai para o repositorio,
+     entao online ele da 404 e o chat simplesmente nao aparece. -->
+<script src="../deepseek_key.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTRATO DE DADOS — para adaptar a outro tema, troque apenas QUIZ e o resumo.
+   Cada item: { question, options[2..6], correctIndex, explanation }
+   ──────────────────────────────────────────────────────────────────────────── */
+var TITLE      = "BaseProvaSCA";
+var EYEBROW    = "Pediatria · estilo das provas antigas";
+var DISCIPLINA = "BaseProvaSCA";   // pasta de origem (PED, GO...) — usada pelo índice
+var SUBTITLE = "Cem questões inéditas no formato das provas de SCA III";
+var INTRO    = "Questões novas escritas imitando o estilo das duas provas antigas de Saúde da Criança e do Adolescente III: imuno, alergia, reumato, endócrino, adolescência, saúde sexual e mental, oncologia e nefro.";
+
+var QUIZ = [
+  {
+    "question": "Lactente de 4 meses, com baixo peso, candidíase oral persistente desde o nascimento, diarreia crônica e pneumonia intersticial por Pneumocystis jirovecii, tem diagnóstico de imunodeficiência combinada grave (SCID). A família questiona a conduta sobre o calendário vacinal. Qual é a orientação correta?",
+    "options": [
+      "Suspender as vacinas de agente vivo, como BCG, rotavírus, poliomielite oral, tríplice viral e varicela.",
+      "Manter todo o calendário, pois a vacinação protege a criança das infecções que ela já apresenta.",
+      "Aplicar as vacinas de agente vivo com reforço precoce, para compensar a resposta imune menor.",
+      "Substituir somente a BCG por vacina inativada, mantendo os demais imunizantes vivos no esquema."
+    ],
+    "correctIndex": 0,
+    "explanation": "Sem imunidade celular não há como conter o microrganismo atenuado, e a própria vacina pode causar doença disseminada: BCG, poliomielite oral, rotavírus, tríplice viral e varicela ficam contraindicados. Vacinas inativadas e toxoides não oferecem esse risco, mas podem não gerar resposta protetora."
+  },
+  {
+    "question": "Lactente de 5 meses, com imunodeficiência combinada grave confirmada, mantém-se estável com antimicrobianos profiláticos e reposição periódica de imunoglobulina G. A equipe discute o tratamento capaz de curar a doença. Qual é a terapia definitiva?",
+    "options": [
+      "Transplante de células-tronco hematopoiéticas, realizado o mais precocemente possível.",
+      "Reposição de imunoglobulina G por toda a vida, associada a profilaxia antibiótica contínua.",
+      "Corticoterapia sistêmica em dose imunossupressora, mantida até a recuperação dos linfócitos T.",
+      "Esplenectomia seguida de vacinação com polissacarídeos contra bactérias encapsuladas."
+    ],
+    "correctIndex": 0,
+    "explanation": "O suporte (antimicrobianos e reposição de IgG) mantém a criança viva, mas a terapia definitiva da SCID é o transplante de células-tronco hematopoiéticas, o mais rápido possível. Por isso a triagem neonatal com TREC, que permite transplantar antes da primeira infecção grave, muda o prognóstico."
+  },
+  {
+    "question": "Menino de 10 meses apresenta a terceira otite média e a segunda pneumonia lobar por pneumococo desde os 7 meses de vida. Tem crescimento adequado, não teve candidíase nem infecções oportunistas. O hemograma mostra contagem normal de linfócitos T e quase ausência de linfócitos B, com IgG, IgA e IgM muito baixas. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Agamaglobulinemia ligada ao X.",
+      "Imunodeficiência combinada grave.",
+      "Síndrome de DiGeorge completa.",
+      "Doença granulomatosa crônica."
+    ],
+    "correctIndex": 0,
+    "explanation": "Número extremamente baixo de linfócitos B, panhipogamaglobulinemia e infecções bacterianas sinopulmonares por germes encapsulados após o sexto mês (quando a IgG materna se esgota) definem a agamaglobulinemia, e a forma ligada ao X responde por cerca de 85% dos casos. Linfócitos T preservados e ausência de oportunistas afastam a SCID e a DiGeorge; a doença granulomatosa crônica cursa com abscessos por S. aureus e fungos filamentosos."
+  },
+  {
+    "question": "Adolescente de 14 anos, sem outras queixas, teve dois episódios de meningite meningocócica em 3 anos. Os pais referem que um tio morreu na infância de meningococcemia. Qual é o defeito imunológico mais provável e o exame inicial indicado?",
+    "options": [
+      "Deficiência de C5 a C9 do complemento; dosagem das proteínas do complemento.",
+      "Deficiência de linfócitos T; hemograma com contagem de linfócitos e teste de estimulação.",
+      "Defeito de fagócitos; hemograma com contagem de neutrófilos e teste de explosão oxidativa.",
+      "Deficiência de anticorpos; dosagem de imunoglobulinas G, A e M e resposta vacinal."
+    ],
+    "correctIndex": 0,
+    "explanation": "A infecção invasiva de repetição por Neisseria é a marca da deficiência dos componentes terminais do complemento (C5 a C9), que formam o complexo de ataque à membrana, e costuma aparecer em idade escolar ou na adolescência. O exame inicial é a dosagem das proteínas do complemento."
+  },
+  {
+    "question": "Menino de 3 anos é levado à consulta com adenomegalia cervical e axilar e esplenomegalia há mais de um ano, sem febre nem infecções graves. Já teve anemia hemolítica autoimune e, no último ano, plaquetopenia imune. Os exames mostram defeito na apoptose de linfócitos por mutação do gene FAS. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Síndrome linfoproliferativa autoimune.",
+      "Síndrome IPEX, por mutação do FOXP3.",
+      "Imunodeficiência comum variável.",
+      "Leucemia linfoblástica aguda inicial."
+    ],
+    "correctIndex": 0,
+    "explanation": "Linfoproliferação crônica não maligna (adenomegalia e esplenomegalia) somada a citopenias autoimunes, com defeito na apoptose linfocitária por alteração do FAS, é a ALPS: a criança chega com linfonodos e citopenia, não com pneumonia. A IPEX decorre de perda do FOXP3 e se manifesta em lactente do sexo masculino com enteropatia grave, endocrinopatias e dermatite."
+  },
+  {
+    "question": "Menina de 7 anos tem otites e sinusites de repetição há 2 anos, com 6 a 7 cursos de antibiótico por ano e dois episódios de diarreia prolongada no último ano. O crescimento está preservado, não houve internações nem infecções oportunistas, e tem rinite importante. Qual exame de triagem melhor fecha a principal hipótese diagnóstica?",
+    "options": [
+      "Dosagem sérica de IgA, IgG e IgM.",
+      "Dosagem sérica de IgE total e eosinófilos.",
+      "Pesquisa de TREC em papel-filtro neonatal.",
+      "Contagem de linfócitos CD4 por citometria."
+    ],
+    "correctIndex": 0,
+    "explanation": "Infecções de mucosa recorrentes (otite, sinusite, diarreia) com crescimento preservado e sem oportunistas sugerem deficiência seletiva de IgA, que se confirma com dosagem das imunoglobulinas: IgA muito baixa ou indetectável, com IgG e IgM geralmente normais. A IgE total é inespecífica, e o TREC é a triagem neonatal da SCID."
+  },
+  {
+    "question": "Sobre os mecanismos de tolerância imunológica e os erros inatos da imunidade, assinale a alternativa correta:",
+    "options": [
+      "Defeitos de RAG impedem a recombinação V(D)J e causam SCID, Omenn ou imunodeficiência combinada, com autoimunidade associada.",
+      "A síndrome de DiGeorge decorre de alteração do gene AIRE, com falha da seleção negativa dentro de um timo normalmente formado.",
+      "A síndrome IPEX resulta de excesso de FOXP3, com supressão exagerada da resposta imune e risco aumentado de câncer.",
+      "A APECED decorre da ausência de formação do timo, com falta do braço celular e, secundariamente, do humoral."
+    ],
+    "correctIndex": 0,
+    "explanation": "A recombinação V(D)J gera o repertório de TCR e BCR; quando RAG falha, faltam linfócitos funcionantes e a seleção negativa não elimina clones autorreativos: é um defeito único lido em duas direções. A APECED é causada por AIRE (timo presente), a DiGeorge é a síndrome do timo que não se forma, e a IPEX resulta da perda de função de FOXP3, com perda do freio e autoimunidade grave."
+  },
+  {
+    "question": "Menina de 12 anos, que ganhou brincos de bijuteria no fim de semana, apresenta há 2 dias placas eritematosas, vesiculosas e muito pruriginosas restritas ao lobo das orelhas, com limites que coincidem com o local do metal. Qual é o diagnóstico e o exame indicado para confirmá-lo?",
+    "options": [
+      "Dermatite de contato alérgica, hipersensibilidade tipo IV; teste de contato (patch), com leitura em 48 a 96 horas.",
+      "Dermatite de contato irritativa, sem mecanismo imune; teste de contato (patch), com leitura em 15 a 20 minutos.",
+      "Dermatite atópica, hipersensibilidade tipo I; teste cutâneo de puntura (prick), com leitura em 48 horas.",
+      "Urticária de contato, hipersensibilidade tipo I; dosagem de IgE específica, com leitura imediata."
+    ],
+    "correctIndex": 0,
+    "explanation": "Lesão pruriginosa com limites ligados à exposição, 24 a 48 horas após o contato, é dermatite de contato alérgica: hipersensibilidade tardia tipo IV, mediada por linfócito T, sem anticorpo. O exame padrão é o teste de contato (patch), com oclusão por 48 horas e leitura entre 48 e 96 horas; leitura precoce perde a resposta celular."
+  },
+  {
+    "question": "Menino de 6 anos, com 30 kg, sofre picada de abelha no jardim e, em 10 minutos, apresenta urticária generalizada, dispneia e sibilos difusos. A prescrição correta de adrenalina nesse momento é:",
+    "options": [
+      "0,3 mg (0,3 mL da solução 1:1000) por via intramuscular na coxa, repetida a cada 5 a 15 minutos se necessário.",
+      "0,3 mg (0,3 mL da solução 1:1000) por via subcutânea no deltoide, repetida a cada 30 minutos se necessário.",
+      "0,03 mg (0,03 mL da solução 1:1000) por via intramuscular na coxa, repetida somente após 60 minutos.",
+      "0,3 mg (0,3 mL da solução 1:1000) por via endovenosa em bolus, após falha do anti-histamínico."
+    ],
+    "correctIndex": 0,
+    "explanation": "A dose é 0,01 mg/kg da solução 1:1000, com máximo de 0,3 mg na criança, por via intramuscular na face anterolateral da coxa (vasto lateral), que atinge pico sérico mais rápido que a via subcutânea ou o deltoide. Pode ser repetida a cada 5 a 15 minutos se a resposta for insuficiente; anti-histamínico e corticoide são adjuvantes e não substituem nem antecedem a adrenalina."
+  },
+  {
+    "question": "Sobre o reconhecimento e o manejo da anafilaxia na criança, assinale a alternativa correta:",
+    "options": [
+      "A ausência de lesões cutâneas não afasta o diagnóstico, que é clínico e não aguarda a dosagem de triptase.",
+      "O anti-histamínico e o corticoide são as drogas de primeira linha, e a adrenalina fica para os casos refratários.",
+      "A urticária isolada, mesmo sem outro sistema acometido, já preenche o critério diagnóstico de anafilaxia.",
+      "Após melhora completa dos sintomas, a alta imediata é segura, pois a reação bifásica não ocorre em crianças."
+    ],
+    "correctIndex": 0,
+    "explanation": "O diagnóstico é clínico, com início agudo e envolvimento de dois ou mais sistemas (ou hipotensão após alérgeno conhecido); uma parcela dos casos graves cursa sem urticária, e a triptase só confirma retrospectivamente. A adrenalina é a primeira medida, a urticária isolada não é anafilaxia e a reação bifásica exige observação prolongada."
+  },
+  {
+    "question": "Escolar de 7 anos, com dermatite atópica desde o primeiro ano de vida, em tratamento com emolientes e corticoide tópico, apresenta piora abrupta do eczema nos membros, com crostas melicéricas, secreção e dor local. Qual é a conduta mais adequada?",
+    "options": [
+      "Tratar a infecção secundária com antibiótico e manter o emoliente e o anti-inflamatório tópico.",
+      "Suspender emolientes e corticoide tópico e iniciar corticoide oral prolongado por quatro semanas.",
+      "Iniciar dieta de exclusão ampla de leite, ovo e trigo, pois a piora indica alergia alimentar.",
+      "Manter apenas o tratamento tópico atual, pois o antibiótico não tem indicação na dermatite atópica."
+    ],
+    "correctIndex": 0,
+    "explanation": "Crostas melicéricas, exsudato, dor e piora abrupta caracterizam impetiginização: a infecção secundária só se trata com antibiótico quando há evidência clínica, e a base do tratamento (emoliente e controle da inflamação) deve ser mantida. Corticoide oral prolongado e dietas de exclusão amplas sem contexto clínico não fazem parte da conduta."
+  },
+  {
+    "question": "Menino de 5 anos apresenta prurido muito intenso, pior à noite, há 3 semanas, com pápulas e escoriações nos espaços interdigitais, nos punhos e na região axilar. O irmão de 8 anos e a mãe começaram a coçar na última semana. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Escabiose, transmitida por contato próximo.",
+      "Dermatite atópica, comum na infância.",
+      "Dermatite de contato por sabonete novo.",
+      "Psoríase em placas, de evolução crônica."
+    ],
+    "correctIndex": 0,
+    "explanation": "Prurido intenso noturno, lesões interdigitais, em punhos e axilas, com contactantes domiciliares também sintomáticos, é a apresentação clássica da escabiose, um dos principais mimetizadores das dermatites eczematosas. A psoríase forma placas bem delimitadas em extensores, e a dermatite de contato segue o local de exposição, sem acometer a família."
+  },
+  {
+    "question": "Menino de 5 anos tem IgE específica para amendoim positiva (classe 3), solicitada por um painel de alérgenos sem história dirigida. A mãe informa que ele come amendoim e pasta de amendoim toda semana, sem qualquer sintoma. Qual é a conduta correta?",
+    "options": [
+      "Interpretar como sensibilização assintomática e manter o consumo, sem dieta de exclusão.",
+      "Suspender o amendoim por 12 meses e repetir a IgE específica antes de qualquer reintrodução.",
+      "Diagnosticar alergia ao amendoim, prescrever adrenalina autoinjetável e manter a exclusão total.",
+      "Realizar teste de provocação oral imediato para confirmar o diagnóstico de alergia."
+    ],
+    "correctIndex": 0,
+    "explanation": "Os testes de IgE detectam sensibilização, e alergia exige sensibilização somada a reação clínica reprodutível. Quem come o alimento regularmente sem sintomas tem sensibilização assintomática, e excluí-lo só produz risco nutricional e ansiedade; o teste de provocação não é triagem e é desnecessário aqui. O painel sem história dirigida é a pegadinha: o exame confirma a suspeita clínica, não a cria."
+  },
+  {
+    "question": "Lactente de 4 meses, em uso de fórmula infantil, apresenta há 3 semanas episódios de vômitos profusos e repetidos cerca de 3 horas após as mamadas, com palidez e letargia, sem urticária, sem angioedema e sem sibilância. O teste cutâneo de puntura para leite de vaca é negativo. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Alergia alimentar não mediada por IgE.",
+      "Alergia alimentar mediada por IgE.",
+      "Intolerância à lactose do lactente.",
+      "Refluxo gastroesofágico fisiológico."
+    ],
+    "correctIndex": 0,
+    "explanation": "Início tardio (1 a 4 horas), predomínio digestivo com vômitos repetidos, palidez e letargia, pele e vias aéreas poupadas e prick negativo caracterizam a alergia alimentar não IgE-mediada, de mecanismo celular. Na forma IgE-mediada os sintomas começam em minutos a 2 horas, com urticária, angioedema ou broncoespasmo, e o prick e a IgE específica são positivos."
+  },
+  {
+    "question": "Lactente de 8 meses, com dermatite atópica moderada desde os 2 meses, é levado pelos pais, ambos asmáticos, que desejam saber o que esperar. De acordo com a história natural das doenças atópicas, qual é a sequência esperada de manifestações?",
+    "options": [
+      "Alergia alimentar na primeira infância, rinite alérgica e asma na infância e adolescência.",
+      "Asma na primeira infância, alergia alimentar, dermatite atópica e rinite alérgica na adolescência.",
+      "Rinite alérgica, asma, alergia alimentar e persistência da dermatite atópica na vida adulta.",
+      "Alergia alimentar, asma e rinite alérgica, com surgimento tardio de nova dermatite atópica."
+    ],
+    "correctIndex": 0,
+    "explanation": "A marcha atópica segue a ordem dermatite atópica, alergia alimentar, rinite alérgica e asma. A dermatite vem primeiro porque a falha da barreira cutânea permite sensibilização transcutânea e estabelece o terreno Th2; reconhecer a marcha permite rastrear ativamente o degrau seguinte."
+  },
+  {
+    "question": "Adolescente de 15 anos, com fotossensibilidade, artralgias em mãos e joelhos, úlceras orais indolores e plaquetopenia, tem FAN reagente em título 1:640. Qual exame apresenta maior especificidade para confirmar a principal hipótese diagnóstica?",
+    "options": [
+      "Anticorpo anti-dsDNA, acompanhado da dosagem de complemento C3 e C4.",
+      "Fator reumatoide, acompanhado da pesquisa de anticorpo anti-CCP.",
+      "Antiestreptolisina O, acompanhada da dosagem de proteína C reativa.",
+      "Anticorpo antitireoperoxidase, acompanhado da dosagem de TSH."
+    ],
+    "correctIndex": 0,
+    "explanation": "O quadro sugere lúpus eritematoso sistêmico juvenil: o FAN é sensível, mas pouco específico, e o anti-dsDNA (com complemento consumido na atividade da doença) é o marcador mais específico. Fator reumatoide e anti-CCP orientam a artrite poliarticular, e anti-TPO e ASLO apontam outras doenças."
+  },
+  {
+    "question": "Menina de 4 anos, com artrite oligoarticular do joelho esquerdo há 8 semanas e FAN positivo, inicia tratamento. A primeira avaliação oftalmológica com lâmpada de fenda foi normal, a criança nega queixas visuais e os olhos estão brancos. Qual é a conduta quanto ao rastreio de uveíte?",
+    "options": [
+      "Repetir a lâmpada de fenda a cada 3 meses, mesmo sem sintomas oculares.",
+      "Repetir o exame somente se surgir olho vermelho, dor ou queixa visual.",
+      "Repetir o exame uma vez por ano, por se tratar de doença oligoarticular.",
+      "Dispensar novos exames, pois a primeira avaliação normal afasta uveíte."
+    ],
+    "correctIndex": 0,
+    "explanation": "A uveíte anterior crônica da AIJ oligoarticular é assintomática (\"olho branco\") e pode levar a catarata, glaucoma e cegueira. FAN positivo e idade abaixo de 7 anos definem o perfil de maior risco, que exige lâmpada de fenda ao diagnóstico e a cada 3 meses, independentemente dos sintomas."
+  },
+  {
+    "question": "Menino de 5 anos apresenta febre alta diária, com picos vespertinos, há 3 semanas, acompanhada de exantema róseo-salmão evanescente durante os picos, hepatoesplenomegalia e artralgia em joelhos. Os exames mostram leucocitose, plaquetose e ferritina elevada, com FAN e fator reumatoide negativos. Qual é o diagnóstico e a complicação mais temida?",
+    "options": [
+      "AIJ sistêmica; síndrome de ativação macrofágica.",
+      "AIJ oligoarticular; uveíte anterior crônica.",
+      "Febre reumática; cardite com lesão valvar permanente.",
+      "AIJ relacionada à entesite; sacroiliíte com anquilose."
+    ],
+    "correctIndex": 0,
+    "explanation": "Febre cotidiana por pelo menos 2 semanas, exantema salmão que acompanha a febre, hepatoesplenomegalia, leucocitose, plaquetose e ferritina alta, sem autoanticorpos, definem a AIJ sistêmica (doença de Still). A complicação temida é a síndrome de ativação macrofágica; a uveíte crônica é característica da forma oligoarticular com FAN positivo."
+  },
+  {
+    "question": "Menino de 6 anos, com artrite idiopática juvenil sistêmica, apresenta febre alta persistente e piora súbita do estado geral. Os exames mostram queda de plaquetas de 450.000 para 90.000/mm³, queda do VHS, transaminases elevadas e ferritina de 12.000 ng/mL. Qual é o diagnóstico e a conduta?",
+    "options": [
+      "Síndrome de ativação macrofágica; investigação e tratamento imediatos, em ambiente hospitalar.",
+      "Atividade habitual da doença; aumentar o anti-inflamatório e reavaliar em uma semana.",
+      "Infecção bacteriana oculta; antibiótico empírico e suspensão definitiva da imunossupressão.",
+      "Efeito adverso do anti-inflamatório; suspender o fármaco e observar a evolução em casa."
+    ],
+    "correctIndex": 0,
+    "explanation": "Na AIJ sistêmica ativa comum, plaquetas e VHS sobem. A queda súbita de plaquetas e VHS com ferritina que dispara, transaminases altas e febre persistente indica síndrome de ativação macrofágica, a complicação que mata, e exige investigação e tratamento imediatos."
+  },
+  {
+    "question": "Escolar de 9 anos apresenta, 3 semanas após faringoamigdalite, poliartrite migratória de grandes articulações, muito dolorosa e com resposta dramática ao ácido acetilsalicílico. Tem febre de 38,5 °C, PCR elevada e antiestreptolisina O em ascensão. O ecocardiograma com Doppler mostra regurgitação mitral patológica, sem sopro à ausculta. Qual é a interpretação correta?",
+    "options": [
+      "Preenche os critérios de Jones: poliartrite e cardite subclínica são critérios maiores, com infecção estreptocócica prévia.",
+      "Não preenche os critérios, pois a cardite subclínica, sem sopro, não é aceita como critério maior.",
+      "Preenche apenas um critério maior, e seria obrigatória a presença de coreia ou eritema marginado.",
+      "Não preenche os critérios, pois a poliartrite migratória só vale como critério menor na doença."
+    ],
+    "correctIndex": 0,
+    "explanation": "Desde 2015, a cardite subclínica (valvulite vista só ao Doppler) conta como critério maior, e a poliartrite é maior em qualquer população. Com evidência de infecção estreptocócica prévia, dois critérios maiores fecham o diagnóstico no primeiro surto. A artrite é migratória, de grandes articulações e sem sequela; a cardite é o que deixa dano permanente."
+  },
+  {
+    "question": "Adolescente de 13 anos, 45 kg, teve febre reumática aos 12 anos, com cardite que evoluiu com lesão valvar residual leve. Qual é a profilaxia secundária adequada?",
+    "options": [
+      "Penicilina G benzatina 1.200.000 UI intramuscular a cada 21 dias, até os 25 anos ou 10 anos após o surto.",
+      "Penicilina G benzatina 600.000 UI intramuscular a cada 21 dias, até os 21 anos ou 5 anos após o surto.",
+      "Penicilina V oral a cada 28 dias, mantida até os 18 anos, quando se encerra a adolescência.",
+      "Penicilina G benzatina 1.200.000 UI intramuscular a cada 28 dias, mantida por toda a vida."
+    ],
+    "correctIndex": 0,
+    "explanation": "A profilaxia é feita com penicilina G benzatina a cada 21 dias, 1.200.000 UI a partir de 20 kg. Com cardite que regrediu ou lesão residual leve, mantém-se até 25 anos ou 10 anos após o surto, vale o critério que cobrir o período maior; a duração mais curta (21 anos ou 5 anos) é para quem não teve cardite, e o prolongamento até os 40 anos ou por toda a vida, para lesão valvar moderada a grave."
+  },
+  {
+    "question": "Menino de 4 anos apresenta febre de 39 °C, recusa-se a apoiar o membro inferior direito e mantém o quadril em flexão, abdução e rotação externa. Os exames mostram VHS de 55 mm/h e leucócitos de 16.000/mm³. Qual é a conduta mais adequada?",
+    "options": [
+      "Artrocentese guiada por ultrassom, hemocultura, drenagem cirúrgica e antibiótico endovenoso.",
+      "Anti-inflamatório em domicílio, repouso e reavaliação em 48 horas por sinovite transitória.",
+      "Radiografia de quadril e observação ambulatorial até a definição por ressonância magnética.",
+      "Infiltração intra-articular de corticoide e retorno gradual à carga em uma semana."
+    ],
+    "correctIndex": 0,
+    "explanation": "Febre acima de 38,5 °C, incapacidade de apoiar, VHS acima de 40 mm/h e leucócitos acima de 12.000/mm³ são os quatro critérios de Kocher, que na derivação original elevam a probabilidade de artrite séptica a cerca de 99%. A artrite séptica é emergência: punção guiada, drenagem cirúrgica e antibiótico venoso. A sinovite transitória tem criança afebril ou com febre baixa, que apoia o membro."
+  },
+  {
+    "question": "Adolescente de 13 anos, com IMC de 34 kg/m², queixa-se de dor no joelho direito e claudicação há 3 semanas, com exame do joelho normal. Ao exame do quadril direito observa-se perda da rotação interna, e o quadril roda externamente quando fletido. A radiografia confirma escorregamento da epífise femoral proximal. Qual é a conduta?",
+    "options": [
+      "Suspender a carga e fixar a epífise in situ com parafuso, com radiografias dos dois quadris.",
+      "Reduzir a epífise por manipulação fechada sob sedação e imobilizar com gesso por 6 semanas.",
+      "Prescrever anti-inflamatório e fisioterapia, liberando o esporte quando a dor cessar.",
+      "Manter observação ambulatorial com repouso relativo até o fechamento fisário, sem cirurgia."
+    ],
+    "correctIndex": 0,
+    "explanation": "A epifisiólise proximal do fêmur é urgência ortopédica do adolescente obeso: dor referida ao joelho, perda de rotação interna e sinal de Drehmann. Suspende-se a carga e fixa-se in situ com parafuso; não se tenta reduzir por manipulação, pelo risco de necrose avascular, e a radiografia inclui AP e incidência em rã dos dois quadris, pois pode ser bilateral."
+  },
+  {
+    "question": "Menino de 4 anos apresenta dor óssea e articular noturna há 5 semanas, febre baixa, palidez, hepatoesplenomegalia e equimoses. Os exames mostram VHS de 90 mm/h, hemoglobina de 8,5 g/dL e plaquetas de 85.000/mm³. Qual é a hipótese diagnóstica e a conduta inicial?",
+    "options": [
+      "Leucemia linfoblástica aguda; hemograma com esfregaço e mielograma antes de qualquer corticoide.",
+      "Artrite idiopática juvenil sistêmica; iniciar prednisona e solicitar ferritina e fator antinuclear.",
+      "Dor do crescimento; tranquilizar a família, indicar massagem e analgésico, sem exames.",
+      "Osteomielite hematogênica; iniciar antibiótico venoso e aguardar a ressonância magnética."
+    ],
+    "correctIndex": 0,
+    "explanation": "A leucemia linfoblástica aguda é a neoplasia que mais imita a AIJ: dor óssea ou articular noturna, citopenias e VHS alto com plaquetas baixas ou normais, enquanto na AIJ ativa as plaquetas sobem. Hemograma com esfregaço, e mielograma se houver dúvida, vêm antes de qualquer corticoide, que destrói a possibilidade de classificar os blastos."
+  },
+  {
+    "question": "Menino de 12 anos, que joga futebol quatro vezes por semana, queixa-se de dor no joelho direito que piora com corridas e saltos e melhora com repouso. Ao exame há proeminência dolorosa na tuberosidade anterior da tíbia, sem derrame, sem febre e sem dor noturna. Qual é o diagnóstico e a conduta?",
+    "options": [
+      "Doença de Osgood-Schlatter; redução relativa da carga, gelo, analgésico e alongamento.",
+      "Doença de Sinding-Larsen-Johansson; imobilização gessada por seis semanas e cirurgia.",
+      "Osteossarcoma; encaminhamento imediato para biópsia óssea e estadiamento tumoral.",
+      "Doença de Sever; palmilha ortopédica e afastamento total do esporte por doze meses."
+    ],
+    "correctIndex": 0,
+    "explanation": "Dor mecânica na tuberosidade anterior da tíbia, com proeminência, em adolescente em estirão que salta e corre, é a doença de Osgood-Schlatter, uma apofisite de tração do tendão patelar. O diagnóstico é clínico e o tratamento é conservador, com cura no fechamento da placa de crescimento. Febre, derrame, massa ou dor noturna que acorda tirariam o quadro do território da sobrecarga."
+  },
+  {
+    "question": "Adolescente de 14 anos, 52 kg, com fadiga, ganho de peso, constipação e bócio firme e indolor, tem TSH de 28 mUI/L, T4 livre baixo e anticorpo antitireoperoxidase em títulos elevados. Qual é a prescrição e o controle adequados?",
+    "options": [
+      "Levotiroxina 2 a 4 mcg/kg/dia por via oral, em dose única, com TSH e T4 livre após 4 a 6 semanas.",
+      "Levotiroxina 10 a 15 mcg/kg/dia por via oral, em dose única, com TSH e T4 livre após 4 a 6 semanas.",
+      "Levotiroxina 1,7 mcg/kg/dia por via oral, em dose única, com TSH e T4 livre após 12 meses.",
+      "Metimazol 0,2 a 0,8 mg/kg/dia por via oral, em duas tomadas, com TSH e T4 livre após 2 semanas."
+    ],
+    "correctIndex": 0,
+    "explanation": "Bócio firme, TSH alto, T4 livre baixo e anti-TPO positivo definem tireoidite de Hashimoto com hipotireoidismo primário manifesto. A dose de levotiroxina cai com a idade: 2 a 4 mcg/kg/dia entre 10 e 16 anos, enquanto 10 a 15 mcg/kg/dia vale para o lactente de até 3 meses e 1,7 mcg/kg/dia, acima de 16 anos. O controle é feito 4 a 6 semanas após o início ou após cada ajuste de dose."
+  },
+  {
+    "question": "Menina de 12 anos, obesa, assintomática, apresenta em exame de rotina TSH de 12 mUI/L e T4 livre de 1,1 ng/dL (referência de 0,8 a 1,8), com anti-TPO negativo. Qual é a classificação do quadro?",
+    "options": [
+      "Hipotireoidismo subclínico grau 2, frequente na obesidade, com possível participação da leptina.",
+      "Hipotireoidismo primário manifesto, que exige levotiroxina imediata em dose plena de reposição.",
+      "Hipotireoidismo central, com falha da hipófise em estimular a tireoide por deficiência de TSH.",
+      "Síndrome do eutireoidiano doente, com T3 reverso elevado e T4 livre também elevado."
+    ],
+    "correctIndex": 0,
+    "explanation": "TSH acima do limite superior com T4 livre normal define hipotireoidismo subclínico, que é grau 2 quando o TSH é de pelo menos 10 mUI/L. É mais prevalente na obesidade, com elevação do TSH que parece mediada pela leptina e se reverte com a perda de peso. No manifesto o T4 livre está baixo, e no central o TSH não sobe."
+  },
+  {
+    "question": "Menino de 8 anos, com baixa estatura e cefaleia progressiva há dois meses, apresenta T4 livre de 0,4 ng/dL (referência de 0,8 a 1,8) e TSH de 1,5 mUI/L (referência de 0,4 a 4,5), sem bócio. Qual é a interpretação e a conduta?",
+    "options": [
+      "Hipotireoidismo central; avaliar o eixo adrenal antes da levotiroxina e pedir ressonância de hipófise.",
+      "Hipotireoidismo primário; iniciar levotiroxina imediatamente e ajustar a dose pelo valor do TSH.",
+      "Deficiência de TBG; manter observação, pois o T4 livre baixo com TSH normal não indica tratamento.",
+      "Hipotireoidismo subclínico; repetir TSH e T4 livre em seis meses sem outras investigações."
+    ],
+    "correctIndex": 0,
+    "explanation": "T4 livre baixo com TSH normal ou baixo é o achado que discrimina o hipotireoidismo central: a hipófise não reage, e o defeito está acima da glândula. Investigam-se outras deficiências hipofisárias e faz-se ressonância (um craniofaringioma é possível), avaliando a função adrenal antes de iniciar a levotiroxina; o controle é pelo T4 livre. Na deficiência de TBG o T4 total é baixo, mas o T4 livre é normal."
+  },
+  {
+    "question": "Adolescente de 15 anos com doença de Graves, em uso de metimazol há 3 semanas, procura o pronto atendimento com febre de 38,8 °C e dor de garganta intensa. Qual é a conduta imediata?",
+    "options": [
+      "Suspender o metimazol e solicitar hemograma com contagem de neutrófilos com urgência.",
+      "Manter o metimazol e prescrever antibiótico oral para amigdalite, com retorno em 7 dias.",
+      "Trocar o metimazol por propiltiouracil, que não causa alterações hematológicas graves.",
+      "Associar propranolol e aguardar a normalização do T4 livre antes de investigar a febre."
+    ],
+    "correctIndex": 0,
+    "explanation": "As drogas antitireoidianas podem causar agranulocitose, hepatite e vasculite. Febre e faringite em quem as usa obrigam a parar o fármaco imediatamente e pedir hemograma urgente. O propiltiouracil é contraindicado em crianças e adolescentes pelo risco de hepatotoxicidade fulminante, e não é alternativa segura."
+  },
+  {
+    "question": "Menino de 4 anos tem doença de Graves, com recidiva após tratamento clínico prolongado com metimazol, e bócio volumoso. Os pais pedem uma solução definitiva. Qual é a opção mais adequada?",
+    "options": [
+      "Tireoidectomia, pois o radioiodo deve ser evitado em menores de 5 anos.",
+      "Radioiodo, que é a primeira escolha em qualquer idade e dispensa cirurgia.",
+      "Propiltiouracil em dose plena, por também inibir a conversão de T4 em T3.",
+      "Metimazol por mais seis meses, com suspensão sem tratamento definitivo."
+    ],
+    "correctIndex": 0,
+    "explanation": "O tratamento definitivo (radioiodo ou tireoidectomia) é indicado em recidiva após tratamento prolongado, efeitos adversos graves ou má adesão. O radioiodo deve ser evitado em menores de 5 anos, e a tireoidectomia é a opção para crianças pequenas e bócios volumosos, quase sempre levando ao hipotireoidismo. O propiltiouracil, apesar de reduzir a conversão de T4 em T3, é contraindicado em crianças."
+  },
+  {
+    "question": "Recém-nascido a termo, assintomático, tem TSH de 45 mU/L na triagem neonatal em papel-filtro coletada no 4º dia de vida. Qual é a conduta correta?",
+    "options": [
+      "Coletar TSH e T4 livre séricos e iniciar levotiroxina logo após a coleta, sem aguardar o resultado.",
+      "Repetir o teste em papel-filtro em 2 semanas e tratar apenas se o TSH persistir elevado.",
+      "Aguardar o resultado do TSH e do T4 livre séricos antes de iniciar qualquer tratamento.",
+      "Orientar acompanhamento ambulatorial e reavaliar a função tireoidiana somente aos 6 meses."
+    ],
+    "correctIndex": 0,
+    "explanation": "O hormônio tireoidiano é fundamental ao desenvolvimento cerebral até os 2 anos, e a reposição tardia não corrige a lesão já instalada, o que justifica a triagem em recém-nascidos assintomáticos. Com TSH acima de 40 mU/L, o tratamento (levotiroxina 10 a 15 mcg/kg/dia, de preferência nos primeiros 10 dias de vida) começa assim que os exames séricos são coletados, sem aguardar o resultado."
+  },
+  {
+    "question": "Prematuro de 30 semanas, nascido com 1.300 g e internado em UTI neonatal, teve TSH normal em papel-filtro coletado no 5º dia de vida. Qual é a conduta quanto à triagem para hipotireoidismo congênito?",
+    "options": [
+      "Repetir o TSH em papel-filtro com 2 a 4 semanas de vida, pelo risco de resultado falso-negativo.",
+      "Considerar a triagem encerrada, pois o TSH normal no 5º dia exclui o hipotireoidismo congênito.",
+      "Repetir somente aos 6 meses de idade, quando a imaturidade do eixo tireoidiano estiver resolvida.",
+      "Dosar apenas o T3 total, que é o exame de escolha para o recém-nascido prematuro."
+    ],
+    "correctIndex": 0,
+    "explanation": "Recém-nascidos prematuros, de baixo peso ou doentes podem ter falso-negativo na primeira amostra, por imaturidade do eixo e elevação tardia do TSH, e pedem segundo teste com 2 a 4 semanas. Também têm segunda amostra os portadores de síndrome de Down, os gemelares e os expostos a excesso de iodo."
+  },
+  {
+    "question": "Adolescente de 15 anos, assintomática, apresenta nódulo palpável no lobo direito da tireoide. A ultrassonografia mostra nódulo sólido, hipoecogênico, mais alto que largo, de 1,8 cm, com microcalcificações e fluxo aumentado ao Doppler. O TSH é normal. Qual é a conduta?",
+    "options": [
+      "Punção aspirativa por agulha fina, com classificação pelo sistema Bethesda.",
+      "Cintilografia da tireoide com iodo, para avaliar a captação do nódulo.",
+      "Levotiroxina em dose supressora e nova ultrassonografia em cinco anos.",
+      "Observação clínica com ultrassonografia anual, por ser nódulo provavelmente benigno."
+    ],
+    "correctIndex": 0,
+    "explanation": "O risco de malignidade dos nódulos sólidos pediátricos é de 20 a 25%, de 2 a 3 vezes maior que no adulto. A PAAF está indicada para qualquer nódulo com características suspeitas à ultrassonografia (sólido, hipoecogênico, mais alto que largo, calcificações, fluxo aumentado) e para nódulo sólido ou parcialmente cístico de pelo menos 1 cm. A cintilografia é reservada ao TSH suprimido, que sugere nódulo autônomo."
+  },
+  {
+    "question": "Menina de 5 anos e 8 meses apresenta broto mamário bilateral e odor axilar há 6 meses, com aceleração do crescimento (9 cm/ano) e idade óssea de 8 anos. O LH basal ultrassensível é de 0,8 UI/L, o estradiol é de 25 pg/mL e o útero tem 4,5 cm³ com eco endometrial. Qual é a conduta?",
+    "options": [
+      "Solicitar ressonância magnética de encéfalo e iniciar análogo de depósito de GnRH.",
+      "Iniciar espironolactona e acetato de ciproterona, para bloquear a ação dos esteroides sexuais.",
+      "Manter apenas observação e reavaliar em seis meses, por se tratar de telarca precoce isolada.",
+      "Investigar cisto ovariano ou tumor adrenal e iniciar cetoconazol para bloquear a esteroidogênese."
+    ],
+    "correctIndex": 0,
+    "explanation": "LH basal puberal (acima de 0,3 UI/L), idade óssea avançada, estradiol elevado e útero puberal configuram puberdade precoce central (GnRH-dependente). A ressonância de sela é recomendada em meninas abaixo de 6 anos, e o padrão-ouro de tratamento é o análogo de depósito do GnRH. Antiandrogênicos e inibidores da esteroidogênese são medidas da forma periférica."
+  },
+  {
+    "question": "Na puberdade precoce central, a leuprorrelina em dose de depósito, aplicada continuamente a cada 28 dias, reduz a produção de esteroides sexuais porque:",
+    "options": [
+      "A estimulação contínua, e não pulsátil, dessensibiliza os receptores hipofisários de GnRH e derruba LH e FSH.",
+      "Bloqueia diretamente os receptores de estrogênio nos tecidos-alvo, sem alterar os níveis de LH e FSH.",
+      "Inibe a enzima aromatase, impedindo a conversão periférica de androgênios em estrogênios.",
+      "Mimetiza o pulso fisiológico do GnRH, mantendo a hipófise em ritmo puberal controlado."
+    ],
+    "correctIndex": 0,
+    "explanation": "O GnRH fisiológico é secretado em pulsos; o análogo, por ser administrado de forma contínua, provoca dessensibilização e down-regulation dos receptores hipofisários, com queda de LH e FSH e, depois, da produção gonadal de estradiol ou testosterona. Por isso não resolve a puberdade precoce periférica, que é independente de GnRH. O monitoramento é feito com LH após 3 meses e idade óssea anual."
+  },
+  {
+    "question": "Menino de 7 anos apresenta aumento do volume testicular (6 mL), pelos pubianos, odor axilar e aceleração da velocidade de crescimento há 8 meses. O LH basal ultrassensível tem valor puberal. Qual é a conduta quanto à investigação etiológica?",
+    "options": [
+      "Solicitar ressonância de encéfalo, pois cerca de 60% dos meninos com esse quadro têm lesão do sistema nervoso central.",
+      "Dispensar a neuroimagem, pois a forma idiopática é a regra também nos meninos, como nas meninas.",
+      "Dosar apenas o DHEA-S, que é o marcador que define a puberdade precoce central nos meninos.",
+      "Realizar radiografia simples de crânio e iniciar análogo de GnRH sem outros exames de imagem."
+    ],
+    "correctIndex": 0,
+    "explanation": "Em meninas a puberdade precoce central idiopática é a regra, mas nos meninos a estatística se inverte: cerca de 60% têm lesão do sistema nervoso central (hamartoma hipotalâmico, tumores, glioma de vias ópticas). Por isso a ressonância é recomendada em todos os meninos com PPC antes de considerar o diagnóstico idiopático."
+  },
+  {
+    "question": "Menina de 1 ano e 6 meses apresenta tecido mamário bilateral assimétrico, sem papila, há 4 meses. Não há pelos pubianos, odor, acne nem aceleração do crescimento, e a idade óssea é compatível com a cronológica. Qual é o diagnóstico e a conduta?",
+    "options": [
+      "Telarca precoce isolada; acompanhamento a cada 3 a 6 meses, sem exames hormonais de rotina.",
+      "Puberdade precoce central; ressonância de encéfalo e início de análogo de depósito de GnRH.",
+      "Adrenarca precoce; teste de estímulo com ACTH e dosagem de 17-OH-progesterona.",
+      "Puberdade precoce periférica; ultrassonografia de adrenais e início de inibidor de aromatase."
+    ],
+    "correctIndex": 0,
+    "explanation": "Tecido mamário isolado, sem outros sinais puberais, aceleração de crescimento ou avanço da idade óssea, em menina abaixo de 8 anos (comum entre 6 meses e 2 anos), é telarca precoce. Apenas cerca de 5% evoluem para puberdade precoce, e a conduta é o acompanhamento. Velocidade acelerada, idade óssea muito avançada e sinais de virilização empurrariam para puberdade precoce verdadeira."
+  },
+  {
+    "question": "Menino de 14 anos e 6 meses, sem aumento testicular, apresenta baixa estatura, idade óssea atrasada compatível com a idade estatural, desaceleração do crescimento nos últimos anos e pai com puberdade tardia. LH e FSH são pré-puberais e a investigação não mostra doença crônica. Qual é o diagnóstico e a conduta?",
+    "options": [
+      "Retardo constitucional do crescimento e da puberdade; acompanhamento e apoio psicológico, sem hormônio de rotina.",
+      "Síndrome de Klinefelter; cariótipo e início imediato de testosterona em dose plena de adulto.",
+      "Craniofaringioma; ressonância de encéfalo e indicação de conduta cirúrgica de urgência.",
+      "Hipogonadismo hipergonadotrófico; indução da puberdade com estrógeno em dose crescente."
+    ],
+    "correctIndex": 0,
+    "explanation": "O retardo constitucional (cerca de 53% dos atrasos puberais) é mais comum em meninos, tem história familiar em 50 a 75% dos casos e idade óssea atrasada proporcional à idade estatural; é variação da normalidade e diagnóstico de exclusão. Normalmente não exige tratamento, apenas acompanhamento e suporte psicológico; se o impacto emocional for grande, usam-se doses baixas de testosterona por 6 meses, após os 14 anos. LH e FSH elevados indicariam hipogonadismo hipergonadotrófico."
+  },
+  {
+    "question": "Adolescente de 16 anos, com estatura normal, sem desenvolvimento puberal (Tanner G1), apresenta criptorquidia e micropênis na história, e LH e FSH baixos. Relata que nunca sentiu cheiros, como perfume ou comida. Qual é o diagnóstico mais provável?",
+    "options": [
+      "Síndrome de Kallmann, por falha de migração dos neurônios de GnRH e hipoplasia dos bulbos olfatórios.",
+      "Síndrome de Klinefelter, por cariótipo 47,XXY e hipogonadismo hipergonadotrófico.",
+      "Retardo constitucional do crescimento e da puberdade, com anosmia associada ao acaso.",
+      "Craniofaringioma, com pan-hipopituitarismo e redução da velocidade de crescimento."
+    ],
+    "correctIndex": 0,
+    "explanation": "Estatura normal sem estirão, LH e FSH baixos e anosmia sugerem a síndrome de Kallmann, a forma mais comum de deficiência isolada de gonadotrofinas, por falha de migração dos neurônios de GnRH do placódio olfatório (gene KAL1). Pode vir com criptorquidia, micropênis, surdez e malformação renal. No Klinefelter, LH e FSH estão elevados, e o craniofaringioma cursa com redução da velocidade de crescimento."
+  },
+  {
+    "question": "Menino de 11 anos, com poliúria, polidipsia e perda de 4 kg em 1 mês, apresenta glicemia casual de 318 mg/dL, HbA1c de 10,8% e glicosúria 4+. A gasometria venosa mostra pH de 7,37 e bicarbonato de 23 mEq/L, com ânion gap de 12 mEq/L, β-hidroxibutirato de 0,4 mmol/L e cetonúria negativa. Qual é a interpretação correta?",
+    "options": [
+      "Diabetes mellitus sem cetoacidose; iniciar insulina no mesmo dia e solicitar autoanticorpos.",
+      "Cetoacidose diabética leve; internar para insulina endovenosa e correção de eletrólitos.",
+      "Pré-diabetes; solicitar teste oral de tolerância à glicose e orientar mudança de estilo de vida.",
+      "Diabetes tipo 2; iniciar metformina isolada e reavaliar a HbA1c em 3 meses."
+    ],
+    "correctIndex": 0,
+    "explanation": "Sintomas clássicos e glicemia casual de pelo menos 200 mg/dL confirmam diabetes, mas a ausência de acidose, de cetonemia significativa e de alargamento do ânion gap exclui cetoacidose: hiperglicemia intensa e HbA1c alta, isoladamente, não fazem CAD. O fenótipo (IMC baixo, início agudo) sugere DM1, que exige insulina no mesmo dia; a classificação definitiva depende de autoanticorpos."
+  },
+  {
+    "question": "Menina de 9 anos, com diabetes tipo 1 em uso de insulina basal-bolus, apresenta gastroenterite com vômitos e recusa alimentar. A mãe quer suspender a insulina porque a filha \"não está comendo\". Qual é a orientação correta?",
+    "options": [
+      "Não suspender a insulina, pois a necessidade aumenta no dia doente, e monitorar glicemia e cetonas.",
+      "Suspender a insulina rápida e a basal até que a criança volte a se alimentar normalmente.",
+      "Reduzir pela metade a dose total e mantê-la até a melhora, sem a medida de cetonas.",
+      "Trocar a insulina por hipoglicemiante oral até o fim do quadro, por estar sem se alimentar."
+    ],
+    "correctIndex": 0,
+    "explanation": "Em dia de doença a necessidade de insulina sobe (1,2 a 1,5 U/kg/dia), e a interrupção da injeção diária é o fator precipitante número um da cetoacidose. Devem-se monitorar glicemia e cetonas e procurar atendimento diante de vômitos persistentes, dor abdominal, respiração profunda, desidratação ou sonolência."
+  },
+  {
+    "question": "Menino de 8 anos, com 22 kg e diabetes tipo 1, é encontrado em casa inconsciente, com convulsão generalizada. A glicemia capilar é de 38 mg/dL e não há acesso venoso. Qual é a conduta imediata?",
+    "options": [
+      "Glucagon 0,5 mg por via intramuscular ou subcutânea.",
+      "Glucagon 1 mg por via intramuscular ou subcutânea.",
+      "Suco de laranja 200 mL por via oral, em decúbito lateral.",
+      "Insulina regular em dose de correção e reavaliação em 15 minutos."
+    ],
+    "correctIndex": 0,
+    "explanation": "Hipoglicemia grave (nível 3) é a que exige assistência de terceiros, com perda da capacidade cognitiva, coma ou convulsão. Sem via oral, usa-se glucagon por via intramuscular ou subcutânea: 1 mg se mais de 25 kg e 0,5 mg se menos de 25 kg. Oferecer líquido a um paciente inconsciente é perigoso, e insulina agravaria o quadro."
+  },
+  {
+    "question": "Adolescente de 14 anos, com IMC de 32 kg/m², acantose nigricans, mãe com diabetes tipo 2 e pais com síndrome metabólica, tem glicemia de jejum de 154 mg/dL e HbA1c de 7,8%. O pH é de 7,38, o β-hidroxibutirato é de 0,3 mmol/L e os autoanticorpos pancreáticos são negativos. Qual é o tratamento inicial mais adequado?",
+    "options": [
+      "Mudança do estilo de vida e metformina, com avaliação de comorbidades já ao diagnóstico.",
+      "Metformina associada à insulina basal, com internação hospitalar para início do tratamento.",
+      "Insulina endovenosa em protocolo de cetoacidose, com transição posterior para metformina.",
+      "Apenas mudança do estilo de vida, com reavaliação da HbA1c somente em seis meses."
+    ],
+    "correctIndex": 0,
+    "explanation": "Obesidade, acantose, antecedente familiar e autoanticorpos negativos sem cetose sugerem DM2. Com HbA1c abaixo de 8,5% e sem cetose ou acidose, a conduta é mudança do estilo de vida mais metformina (liraglutida pode ser considerada). Insulina basal associada é para HbA1c de 8,5% ou mais, e as complicações e comorbidades devem ser avaliadas já no diagnóstico."
+  },
+  {
+    "question": "Adolescente de 15 anos, com IMC de 33 kg/m² e acantose nigricans, chega ao pronto-socorro com poliúria, vômitos e respiração profunda. A glicemia é de 520 mg/dL, o pH é de 7,10 e o β-hidroxibutirato é de 5,2 mmol/L. Os autoanticorpos pancreáticos serão colhidos. Qual é a conduta inicial?",
+    "options": [
+      "Insulina em protocolo de cetoacidose, com hidratação e potássio, e depois transição para metformina.",
+      "Metformina em dose plena imediata, pois o fenótipo é de diabetes tipo 2 e a insulina é dispensável.",
+      "Apenas hidratação oral e mudança do estilo de vida, com reavaliação ambulatorial em duas semanas.",
+      "Agonista de GLP-1 isolado, por promover saciedade e reduzir a glicemia sem uso de insulina."
+    ],
+    "correctIndex": 0,
+    "explanation": "Obesidade não exclui DM1 e cetose não exclui DM2: o fenótipo sugere o tipo, mas não o define. Diante de cetoacidose (glicemia acima de 250 mg/dL e pH abaixo de 7,3), a conduta é a da emergência, com hidratação, insulina e atenção à reposição de potássio, independentemente da HbA1c, e só depois de corrigido o distúrbio metabólico se faz a transição segura para a metformina."
+  },
+  {
+    "question": "Adolescente de 15 anos, com anemia hemolítica crônica e obesidade, apresenta glicemia de jejum de 130 mg/dL e 128 mg/dL em dois dias distintos e HbA1c de 5,4%. Qual é a interpretação correta?",
+    "options": [
+      "Diabetes mellitus, pois a HbA1c é pouco confiável na hemólise e o diagnóstico se apoia nos critérios glicêmicos.",
+      "Normoglicemia, pois a HbA1c abaixo de 5,7% afasta qualquer alteração do metabolismo da glicose.",
+      "Pré-diabetes, pois as glicemias de jejum entre 100 e 125 mg/dL definem a faixa intermediária.",
+      "Diabetes mellitus, mas somente após nova HbA1c, que é sempre o exame de maior valor diagnóstico."
+    ],
+    "correctIndex": 0,
+    "explanation": "A HbA1c é alterada por tudo o que muda a vida média da hemácia ou interfere no ensaio: anemia hemolítica, carência de ferro, hemoglobinopatias, uremia, hipertrigliceridemia e esplenectomia. Nesses casos o diagnóstico se apoia exclusivamente nos critérios glicêmicos, e a glicemia de jejum de pelo menos 126 mg/dL em duas amostras confirma o diabetes."
+  },
+  {
+    "question": "Menino de 10 anos acabou de receber o diagnóstico de diabetes tipo 1, com início de insulinoterapia. Além da educação em diabetes, quais exames de rastreio de doença autoimune associada devem ser solicitados já ao diagnóstico?",
+    "options": [
+      "TSH com anticorpo antitireoperoxidase e antitransglutaminase ou antiendomísio IgA.",
+      "Relação albumina/creatinina urinária e retinografia, que se iniciam já ao diagnóstico.",
+      "Ecocardiograma e Holter de 24 horas, pelo risco de miocardite autoimune associada.",
+      "Polissonografia e densitometria óssea, pelo risco de apneia e osteopenia precoces."
+    ],
+    "correctIndex": 0,
+    "explanation": "No DM1 rastreiam-se a tireoidite (TSH e anti-TPO ao diagnóstico e a cada 1 a 2 anos) e a doença celíaca (antitransglutaminase ou antiendomísio IgA em quem não tem deficiência de IgA; a todos ao diagnóstico e a cada 2 anos até o 5º ano). O rastreio de nefropatia, retinopatia e neuropatia começa aos 11 anos, com 2 a 5 anos de doença; diferentemente do DM2 juvenil, em que as comorbidades se avaliam já ao diagnóstico."
+  },
+  {
+    "question": "Menino de 8 anos, com obesidade, tem circunferência da cintura no percentil 95, triglicerídeos de 180 mg/dL e HDL-colesterol de 35 mg/dL. Pelos critérios da International Diabetes Federation adotados pela Sociedade Brasileira de Pediatria, qual é a interpretação?",
+    "options": [
+      "Não se diagnostica síndrome metabólica entre 6 e menos de 10 anos; registrar a cintura e acompanhar.",
+      "Há síndrome metabólica, pois a cintura no percentil 90 ou mais está associada a dois critérios.",
+      "Há síndrome metabólica somente se a glicemia de jejum também estiver acima de 100 mg/dL.",
+      "Não há síndrome metabólica, pois seria necessário preencher simultaneamente os cinco componentes."
+    ],
+    "correctIndex": 0,
+    "explanation": "Entre 6 e menos de 10 anos não há pontos de corte definidos para disglicemia, dislipidemia e hipertensão, de modo que a síndrome metabólica não é diagnosticada: registra-se a circunferência da cintura no percentil 90 ou mais e acompanha-se. A regra de obesidade central mais 2 critérios vale para 10 a menos de 16 anos, e a partir dos 16 anos aplicam-se os critérios de adulto."
+  },
+  {
+    "question": "Adolescente de 14 anos, obeso, tem pressão arterial de 138/88 mmHg em consulta, aferida no braço direito com manguito pediátrico padrão, e circunferência do braço de 34 cm. A pressão nunca foi medida antes. Qual é a conduta mais adequada?",
+    "options": [
+      "Repetir a aferição com manguito de largura próxima a 40% da circunferência do braço.",
+      "Classificar como hipertensão estágio 2 e iniciar de imediato o tratamento anti-hipertensivo.",
+      "Considerar a medida válida, pois o manguito menor subestima a pressão e reforça o diagnóstico.",
+      "Realizar a aferição no punho, que dispensa o ajuste do tamanho do manguito ao braço."
+    ],
+    "correctIndex": 0,
+    "explanation": "Manguito menor que o adequado superestima a pressão (falso diagnóstico de hipertensão), e o erro por manguito pequeno é o mais comum no obeso, cujo braço tem grande circunferência. A câmara deve ter largura de cerca de 40% e comprimento de 80 a 100% da circunferência do braço, medida no ponto médio; muitas vezes é preciso manguito de adulto grande ou de coxa."
+  },
+  {
+    "question": "Adolescente de 14 anos tem IMC de 41 kg/m² (140% do percentil 95), sem comorbidades até o momento, apesar de intervenção comportamental prévia. Os pais perguntam sobre cirurgia bariátrica. Qual é a orientação correta?",
+    "options": [
+      "Pode ser considerada, pois na classe 3 a comorbidade não é exigida, havendo equipe multidisciplinar.",
+      "Está contraindicada, pois a cirurgia bariátrica só é permitida a partir dos 18 anos de idade.",
+      "Só pode ser considerada se houver comorbidade clinicamente significativa, como diabetes ou apneia.",
+      "Só pode ser considerada a partir dos 16 anos, com IMC de pelo menos 35 e uma comorbidade."
+    ],
+    "correctIndex": 0,
+    "explanation": "A cirurgia pode ser considerada a partir dos 13 anos na obesidade grave: classe 2 (IMC ≥ 35 ou 120% do P95) com comorbidade clinicamente significativa, ou classe 3 (IMC ≥ 40 ou 140% do P95), com ou sem comorbidade. Exige adesão às recomendações dietéticas, ausência de transtorno alimentar e centro com programa multidisciplinar. Trocar os limiares de classe 2 e 3 é o erro mais cobrado."
+  },
+  {
+    "question": "Adolescente de 14 anos, com obesidade classe 2 e falha de resposta à terapia comportamental intensiva, é candidata à farmacoterapia. A mãe tem carcinoma medular de tireoide. Qual medicação está contraindicada?",
+    "options": [
+      "Agonista do receptor de GLP-1, como liraglutida ou semaglutida.",
+      "Orlistate, com suplementação de vitaminas lipossolúveis.",
+      "Metformina, como adjuvante na resistência insulínica.",
+      "Terapia comportamental intensiva, com 26 horas em 3 meses."
+    ],
+    "correctIndex": 0,
+    "explanation": "Os agonistas do receptor de GLP-1 (liraglutida e semaglutida) têm alerta de tarja preta para tumores de células C da tireoide e são contraindicados em história pessoal ou familiar de carcinoma medular. A farmacoterapia pode ser considerada a partir dos 12 anos, sempre como adjuvante da terapia comportamental, que continua sendo a base do tratamento."
+  },
+  {
+    "question": "Adolescente de 15 anos procura sozinha a unidade básica de saúde para iniciar anticoncepcional oral, pois já tem vida sexual ativa com uso irregular de preservativo. Ela pede que os pais não sejam informados. Qual é a conduta mais adequada?",
+    "options": [
+      "Prescrever o método, orientar a dupla proteção e manter o sigilo, estimulando o diálogo familiar sem condicioná-lo ao atendimento.",
+      "Condicionar a prescrição à presença de um responsável, pois menores de 18 anos não podem decidir sobre contracepção.",
+      "Prescrever o método e comunicar os pais em seguida, porque a vida sexual da paciente já configura risco à saúde.",
+      "Adiar a prescrição para uma nova consulta com a mãe, a fim de avaliar a maturidade da adolescente junto da família."
+    ],
+    "correctIndex": 0,
+    "explanation": "A contracepção pode e deve ser indicada ao adolescente com discernimento, respeitando os critérios de elegibilidade da OMS e preservando o sigilo. Vida sexual consentida, sem risco identificado, é exatamente o que o sigilo protege: comunicar os pais seria quebra indevida. O diálogo familiar é estimulado, mas nunca é condição para atender."
+  },
+  {
+    "question": "Na consulta de adolescentes, qual das situações abaixo configura indicação de quebra do sigilo, com o adolescente informado previamente?",
+    "options": [
+      "Menino de 15 anos que relata ideação suicida com plano definido e acesso ao meio.",
+      "Menina de 16 anos que inicia a vida sexual com namorado da mesma idade, usando preservativo.",
+      "Menino de 15 anos que conta ter experimentado maconha uma única vez, sem sinais de dependência.",
+      "Menina de 17 anos com dúvidas sobre a orientação sexual, sem sofrimento intenso ou risco."
+    ],
+    "correctIndex": 0,
+    "explanation": "A quebra do sigilo se justifica por risco à vida ou à saúde do adolescente ou de terceiros: violência, autoagressão e ideação suicida, uso escalonado de drogas e gravidez, entre outras. Iniciação sexual consensual, experimentação sem dependência e questões de orientação sexual ou identidade têm o sigilo mantido. Quando a quebra é necessária, o adolescente é avisado antes e acompanhado em cada passo."
+  },
+  {
+    "question": "Sobre a estrutura recomendada para a consulta do adolescente, assinale a alternativa correta:",
+    "options": [
+      "Ocorre em três tempos: com a família, a sós com o médico (acordando o que será contado aos pais) e retorno dos pais, guardando o sigilo.",
+      "A consulta deve começar sempre a sós, sem ouvir os pais, pois os dados trazidos pela família podem contaminar a história do adolescente.",
+      "Toda a anamnese é feita com os pais presentes, e a entrevista a sós fica reservada apenas aos casos de suspeita de violência.",
+      "O exame físico completo e despido deve ser feito já na primeira consulta, pois é ele que constrói o vínculo com o adolescente."
+    ],
+    "correctIndex": 0,
+    "explanation": "A consulta se organiza em três tempos: adolescente com a família (dados que o responsável conhece melhor), adolescente a sós (parte pessoal e sigilosa, exame físico e acordo sobre o que será contado aos pais) e retorno dos pais, com sigilo preservado. O exame é craniocaudal, pode ser feito por partes e não precisa ocorrer na primeira consulta, salvo situações de risco."
+  },
+  {
+    "question": "Ao iniciar a consulta de um adolescente de 13 anos acompanhado pela mãe, qual é a melhor forma de oferecer a confidencialidade?",
+    "options": [
+      "Explicar no início que o conteúdo fica entre os dois, exceto se ele estiver em risco de se machucar ou de ser machucado, descrevendo cada passo.",
+      "Garantir segredo absoluto sobre tudo o que for dito, para que ele se sinta seguro e revele as informações sem qualquer receio.",
+      "Não mencionar o sigilo na abertura e explicar os limites somente se surgir uma situação de risco durante a conversa.",
+      "Oferecer o sigilo apenas se ele pedir, pois falar do assunto antes pode induzir o adolescente a esconder fatos dos pais."
+    ],
+    "correctIndex": 0,
+    "explanation": "A confidencialidade é oferecida de forma explícita, com os limites nomeados logo no início, nunca depois que a revelação já aconteceu. Prometer segredo absoluto é o erro mais caro: se surgir risco de vida ou violência, a promessa rompida destrói justamente o vínculo que permitiu a revelação."
+  },
+  {
+    "question": "Sobre os direitos do adolescente no atendimento em saúde, assinale a alternativa correta:",
+    "options": [
+      "Com discernimento, faz consulta e exames não invasivos sozinho; a internação exige autorização do responsável, sem impedir a conduta de emergência.",
+      "Qualquer procedimento, inclusive a coleta de exames de sangue, exige autorização dos pais enquanto ele tiver menos de 18 anos de idade.",
+      "A autorização do responsável para internação é dispensada em qualquer situação a partir dos 12 anos, idade inicial da adolescência no ECA.",
+      "Só pode receber informações sobre sexualidade e saúde reprodutiva depois dos 14 anos, quando se presume que tenha capacidade de consentir."
+    ],
+    "correctIndex": 0,
+    "explanation": "O adolescente com discernimento sobre a própria saúde pode consultar desacompanhado, realizar procedimentos não invasivos (incluindo coleta de exames), receber informação sobre sexualidade e escolher método contraceptivo. O limite é a internação hospitalar, que exige autorização do responsável; essa exigência, porém, jamais pode atrasar uma conduta de emergência."
+  },
+  {
+    "question": "Sobre o uso da entrevista psicossocial HEADSSS na consulta do adolescente, assinale a alternativa correta:",
+    "options": [
+      "É uma conversa guiada: organiza os domínios a explorar, mas é o vínculo que faz o adolescente revelar o que só diz quando se sente seguro.",
+      "Deve ser aplicada como formulário fechado, com todas as perguntas na ordem, para garantir que nenhum domínio deixe de ser investigado.",
+      "Restringe-se ao rastreio de uso de drogas e comportamento sexual, domínios em que o adolescente costuma omitir informações importantes.",
+      "Substitui a anamnese e o exame físico, pois reúne os dados necessários para o diagnóstico e para a conduta em cada caso."
+    ],
+    "correctIndex": 0,
+    "explanation": "O HEADSSS (Home, Education/Employment, Activities, Drugs, Sexuality, Suicide, Safety) organiza os domínios psicossociais, mas não é checklist: aplicado como formulário, perde exatamente o que existe para captar. Ele complementa a anamnese e o exame físico, sem substituí-los, e cobre muito mais que drogas e sexualidade, incluindo casa, escola, humor e segurança."
+  },
+  {
+    "question": "Adolescente de 14 anos chega à consulta com o pai, que descreve por ela todos os sintomas e responde às perguntas; a menina permanece calada, olhando para o chão. Qual é a melhor conduta para a anamnese?",
+    "options": [
+      "Ouvir o pai com atenção e propor um tempo a sós com a adolescente, explicando que isso é rotina para todos os adolescentes.",
+      "Dispensar o pai da sala logo no início, sem explicações, para que a adolescente possa falar livremente sobre qualquer assunto.",
+      "Seguir a consulta com o pai presente, pois a adolescente está confortável com ele e o silêncio indica ausência de queixas.",
+      "Interromper o pai e exigir que a adolescente responda sozinha a cada pergunta, mesmo diante dele, para estimular a autonomia."
+    ],
+    "correctIndex": 0,
+    "explanation": "O acolhimento da fala do responsável é parte da consulta, mas o centro é o adolescente. Propor o tempo a sós como rotina para todos retira o peso da proposta e preserva o vínculo com o pai. Dispensar o responsável sem explicação ou constrangê-lo gera resistência, e tomar o silêncio como ausência de queixa deixa invisíveis humor, violência e sexualidade."
+  },
+  {
+    "question": "Adolescente de 15 anos entende bem os riscos explicados pelo médico, mas decide continuar usando cigarro eletrônico com os amigos em festas. Qual interpretação do desenvolvimento neurocognitivo explica melhor esse comportamento?",
+    "options": [
+      "O sistema límbico dopaminérgico amadurece antes do córtex pré-frontal, e a compreensão está preservada, mas a autorregulação sob pressão dos pares é imatura.",
+      "Há incapacidade de compreender as informações recebidas, o que justifica que as decisões de saúde sejam tomadas integralmente pelos responsáveis.",
+      "O córtex pré-frontal já está plenamente maduro aos 12 anos, de modo que a escolha reflete um traço de personalidade imodificável.",
+      "Existe déficit de informação por falha do profissional, pois o adolescente que conhece os riscos não adota comportamentos de risco."
+    ],
+    "correctIndex": 0,
+    "explanation": "O sistema límbico (recompensa, novidade, pares) amadurece cedo, enquanto o córtex pré-frontal (planejamento, julgamento, controle de impulsos) só completa a maturação por volta dos 25 anos. O adolescente que entende e mesmo assim decide por impulso não é incapaz de decidir: a compreensão está preservada, e a conduta é decisão compartilhada e gradual, sem tutela nem abandono."
+  },
+  {
+    "question": "Quanto às definições de adolescência em diferentes documentos, assinale a alternativa correta:",
+    "options": [
+      "OMS: 10 a 19 anos; ECA: 12 a 18 anos incompletos; Ministério da Saúde (Portaria 980/89): 10 a 20 anos incompletos.",
+      "OMS: 10 a 24 anos; ECA: 10 a 18 anos incompletos; Ministério da Saúde (Portaria 980/89): 12 a 18 anos incompletos.",
+      "OMS: 12 a 18 anos; ECA: 10 a 19 anos; Ministério da Saúde (Portaria 980/89): 10 a 24 anos de idade completos.",
+      "OMS: 10 a 19 anos; ECA: 12 a 21 anos; Ministério da Saúde (Portaria 980/89): 15 a 24 anos de idade completos."
+    ],
+    "correctIndex": 0,
+    "explanation": "A OMS delimita a adolescência entre 10 e 19 anos; o ECA (Lei 8.069/90), entre 12 e 18 anos incompletos; e o Ministério da Saúde, pela Portaria 980/89 que criou o PROSAD, entre 10 anos completos e 20 incompletos. Juventude (15 a 24 anos) é outro recorte e não deve ser confundido com adolescência."
+  },
+  {
+    "question": "Adolescente de 16 anos com doença renal crônica em tratamento conservador passou a recusar medicamentos e consultas. Os pais, muito controladores, brigam diariamente por causa dos remédios. Qual é a leitura mais adequada da não adesão?",
+    "options": [
+      "Costuma ser a forma de exercer vontade própria, devendo ser abordada com negociação, metas pequenas e pactuação do mínimo viável.",
+      "É indisciplina, que se corrige com maior supervisão dos pais e punição a cada dose recusada pelo adolescente doente.",
+      "É esquecimento simples, resolvido com alarme no celular, sem necessidade de avaliar humor ou conflitos familiares.",
+      "Indica incapacidade de decidir, devendo o médico dispensar a participação do adolescente nas decisões do tratamento."
+    ],
+    "correctIndex": 0,
+    "explanation": "Na doença crônica, a não adesão raramente é esquecimento: costuma ser a única forma de o adolescente retomar o controle sobre algo. Tratar como indisciplina agrava; tratar como pedido de autonomia, com reunião adolescente-cuidador, divisão de papéis, metas pequenas, rastreio de humor e uso de substâncias e plano simples de adesão, melhora o desfecho."
+  },
+  {
+    "question": "Adolescente de 14 anos é levada pela mãe por 'preguiça': dorme após a meia-noite, acorda com dificuldade e tem sonolência na escola. A família quer impor o horário de dormir às 21 horas. Qual é a orientação mais adequada?",
+    "options": [
+      "Explicar o atraso fisiológico do ritmo circadiano da adolescência e negociar higiene do sono, com menos telas à noite e horários realistas.",
+      "Prescrever indutor do sono por 30 dias, pois a dificuldade de acordar cedo indica insônia primária com indicação medicamentosa.",
+      "Impor o horário rígido das 21 horas e retirar os aparelhos eletrônicos à força, tratando o atraso do sono como indisciplina.",
+      "Investigar depressão como causa única do atraso, pois o ritmo circadiano do adolescente não difere do da criança."
+    ],
+    "correctIndex": 0,
+    "explanation": "Dormir tarde na adolescência é característica biológica, por atraso fisiológico do ritmo circadiano, e não indisciplina. Reconhecer isso muda a conduta: em vez de culpar, orienta-se higiene do sono, redução de telas noturnas e negociação de horários possíveis. Hipnótico e rastreio exclusivo de depressão não são o primeiro passo."
+  },
+  {
+    "question": "Adolescente de 17 anos, com múltiplas parcerias e relações frequentes sem preservativo, quer iniciar a profilaxia pré-exposição ao HIV (PrEP). O que deve preceder o início?",
+    "options": [
+      "Testar o HIV, avaliar a função renal e rastrear outras IST, mantendo o preservativo, pois a PrEP protege apenas contra o HIV.",
+      "Iniciar a PrEP no mesmo dia sem testagem, pois o risco continuado dispensa exames e a testagem pode ser feita depois.",
+      "Prescrever PrEP por 28 dias e suspender, como na profilaxia pós-exposição, com testagem apenas ao final do esquema.",
+      "Indicar a PrEP e dispensar o preservativo, pois o esquema também previne sífilis, gonorreia, clamídia e infecção pelo HPV."
+    ],
+    "correctIndex": 0,
+    "explanation": "A PrEP é indicada a quem tem risco sexual continuado e exige teste de HIV antes do início: começar em pessoa já infectada expõe o vírus a esquema incompleto e seleciona resistência. A função renal é avaliada pelo perfil do tenofovir. A PrEP não previne outras IST, então preservativo e testagem periódica continuam obrigatórios; o esquema de 28 dias é o da PEP."
+  },
+  {
+    "question": "Adolescente de 16 anos, sexualmente ativa, com dor pélvica há 5 dias, corrimento vaginal e dor à mobilização do colo uterino. Está afebril, estável e sem sinais de gravidade. Qual é a conduta?",
+    "options": [
+      "Iniciar tratamento empírico para doença inflamatória pélvica, coletar testes para IST e tratar as parcerias, sem aguardar os resultados.",
+      "Aguardar o resultado das culturas e do ultrassom antes de tratar, pois a ausência de febre afasta doença inflamatória pélvica.",
+      "Prescrever apenas analgésico e reavaliar em 15 dias, já que o quadro afebril tende a resolver espontaneamente.",
+      "Internar para antibioticoterapia intravenosa, pois toda doença inflamatória pélvica em adolescente exige internação hospitalar."
+    ],
+    "correctIndex": 0,
+    "explanation": "Dor pélvica, corrimento e dor à mobilização do colo bastam para tratar a DIP, que é polimicrobiana (clamídia e gonococo, entre outros): o tratamento é empírico, sem esperar exames. A febre nem sempre está presente, e o atraso custa infertilidade tubária, gravidez ectópica e dor pélvica crônica. A internação fica para os sinais de gravidade, como dor intensa, febre alta, vômitos, gestação ou abscesso tubo-ovariano."
+  },
+  {
+    "question": "Adolescente de 15 anos, com enxaqueca com aura, procura contracepção eficaz que não dependa de lembrar todos os dias. Qual é a opção mais adequada?",
+    "options": [
+      "Implante subdérmico de etonogestrel, método de longa duração sem estrógeno, com aconselhamento prévio sobre o sangramento irregular.",
+      "Pílula combinada de baixa dose, por ser a de menor risco vascular entre os métodos que contêm estrógeno na composição.",
+      "Adesivo transdérmico combinado, pois a via transdérmica evita o risco vascular que os estrógenos orais apresentam.",
+      "Preservativo isolado, já que todo método hormonal é contraindicado em adolescentes com enxaqueca com ou sem aura."
+    ],
+    "correctIndex": 0,
+    "explanation": "Na adolescência a falha de uso típico pesa mais que a do método, o que favorece os LARC. A pílula combinada é contraindicada na enxaqueca com aura (risco vascular do estrógeno), e o adesivo combinado compartilha o problema. O implante de etonogestrel é eficaz independentemente da adesão diária e não contém estrógeno; o sangramento irregular deve ser antecipado para evitar abandono."
+  },
+  {
+    "question": "Sobre a contracepção na adolescência, assinale a alternativa correta:",
+    "options": [
+      "Nuliparidade e pouca idade não contraindicam o DIU, e a dupla proteção com preservativo segue indicada, pois nenhum LARC protege contra IST.",
+      "O DIU é contraindicado em nulíparas, porque a pouca idade e a nuliparidade aumentam o risco de perfuração e de infertilidade.",
+      "O injetável trimestral é a melhor primeira escolha, pois não afeta a densidade mineral óssea durante a adolescência.",
+      "Com implante ou DIU instalado, o preservativo torna-se dispensável, já que esses métodos previnem IST além da gravidez."
+    ],
+    "correctIndex": 0,
+    "explanation": "A crença de que nuliparidade e idade contraindicam o DIU é a que mais afasta adolescentes do método mais eficaz. Nenhum método hormonal ou intrauterino protege contra IST, por isso a dupla proteção (preservativo mais outro método) é a orientação padrão. O injetável trimestral reduz a densidade mineral óssea durante o uso, justamente na fase de aquisição do pico de massa óssea."
+  },
+  {
+    "question": "Adolescente de 16 anos procura atendimento 4 dias após uma relação sexual sem preservativo e sem uso de método contraceptivo. Qual é a conduta?",
+    "options": [
+      "Ainda há indicação: levonorgestrel 1,5 mg em dose única ou DIU de cobre, o mais eficaz, em até 5 dias após a relação.",
+      "Não há mais indicação de contracepção de emergência, pois a janela de 72 horas já foi ultrapassada nesse caso.",
+      "Prescrever levonorgestrel 1,5 mg e orientar que ele interromperá a gestação, caso ela já esteja estabelecida.",
+      "Prescrever pílula combinada por 3 meses, pois ela funciona como contracepção de emergência quando iniciada depois."
+    ],
+    "correctIndex": 0,
+    "explanation": "O levonorgestrel mantém alguma eficácia até 5 dias (120 horas), tanto maior quanto mais precoce, e o DIU de cobre inserido em até 5 dias é a opção mais eficaz de contracepção de emergência. O mecanismo é retardar ou inibir a ovulação: não interrompe gestação já estabelecida. A janela de 72 horas é a da profilaxia pós-exposição ao HIV, não a da contracepção."
+  },
+  {
+    "question": "Sobre a contracepção de emergência e a profilaxia após relação sexual desprotegida, analise as sentenças: (1ª) o levonorgestrel retarda ou inibe a ovulação e não interrompe gestação já estabelecida; (2ª) a inserção do DIU de cobre em até 5 dias é a opção mais eficaz de contracepção de emergência; (3ª) a profilaxia pós-exposição ao HIV deve ser iniciada o quanto antes, no máximo até 72 horas. A sentença está:",
+    "options": [
+      "Correta em suas três partes.",
+      "Correta somente nas 1ª e 2ª partes.",
+      "Correta somente na 3ª parte.",
+      "Incorreta em todas as partes."
+    ],
+    "correctIndex": 0,
+    "explanation": "As três partes são verdadeiras. O levonorgestrel age sobre a ovulação e não causa dano a uma gestação já estabelecida; o DIU de cobre em até 5 dias tem taxa de falha bem inferior à do levonorgestrel e ainda deixa um método de longa duração instalado; e a PEP-HIV é tempo-dependente, com limite prático de 72 horas e duração de 28 dias."
+  },
+  {
+    "question": "Adolescente de 15 anos, com ciclos antes regulares, está há 3 meses sem menstruar e nega ter iniciado a vida sexual. A mãe acha que é 'coisa da idade'. Qual é a conduta inicial mais adequada?",
+    "options": [
+      "Realizar teste de gravidez, pois a gravidez é a causa mais comum de amenorreia secundária e a negativa de atividade sexual não a exclui.",
+      "Aceitar a negativa de atividade sexual e dosar apenas prolactina e TSH, causas mais comuns de amenorreia na adolescência.",
+      "Prescrever progestágeno por 10 dias para induzir a menstruação, o que também confirmaria a ausência de gravidez.",
+      "Aguardar mais três meses, pois a irregularidade menstrual é esperada na adolescência mesmo após ciclos regulares."
+    ],
+    "correctIndex": 0,
+    "explanation": "Em adolescente com amenorreia secundária, a gravidez é a causa mais comum, e a negação da atividade sexual (frequente por medo ou vergonha) não a exclui. O teste de gravidez vem antes de qualquer outra investigação ou de prova terapêutica com progestágeno, que seria inadequada diante de uma gestação não reconhecida. Não testar por constrangimento é um erro clássico."
+  },
+  {
+    "question": "Adolescente de 13 anos, vítima de violência sexual há 5 dias, nunca recebeu a vacina contra o HPV. Qual esquema indica o calendário nacional?",
+    "options": [
+      "Três doses, pois vítimas de violência sexual seguem o esquema ampliado, assim como imunossuprimidos e pessoas vivendo com HIV.",
+      "Dose única, pois a vacina quadrivalente é de dose única para todas as meninas de 9 a 14 anos, sem nenhuma exceção.",
+      "Nenhuma dose, pois a vacina só tem benefício quando aplicada antes da primeira relação, o que já ocorreu.",
+      "Duas doses com intervalo de seis meses, esquema usado para quem inicia a vacinação depois dos 14 anos de idade."
+    ],
+    "correctIndex": 0,
+    "explanation": "O calendário nacional oferece a vacina HPV quadrivalente em dose única para meninas e meninos de 9 a 14 anos, mas imunossuprimidos, pessoas vivendo com HIV e vítimas de violência sexual seguem esquema de três doses. A resposta imune é melhor antes do início da vida sexual, mas a vacinação continua indicada depois, e a checagem do cartão faz parte de toda oportunidade de atendimento."
+  },
+  {
+    "question": "Adolescente de 14 anos é levada ao pronto atendimento pela tia, relatando que foi forçada a ter relação sexual com um colega há cerca de 60 horas, sem preservativo. A última menstruação foi há 12 dias. Qual é a conduta?",
+    "options": [
+      "Profilaxia pós-exposição ao HIV (ainda na janela de 72 h), contracepção de emergência, profilaxia de outras IST, apoio psicológico e notificação ao Conselho Tutelar.",
+      "Solicitar sorologias e aguardar os resultados antes de qualquer medicação, pois a profilaxia só pode ser prescrita com a infecção descartada.",
+      "Encaminhar à delegacia para boletim de ocorrência e exame de corpo de delito, retomando o atendimento depois de concluídos os trâmites.",
+      "Contraindicar a profilaxia pós-exposição ao HIV, pois passaram mais de 48 horas, e oferecer só contracepção de emergência com retorno em 7 dias."
+    ],
+    "correctIndex": 0,
+    "explanation": "Com 60 horas, a adolescente está dentro da janela da PEP-HIV (até 72 horas, por 28 dias) e da contracepção de emergência (até 120 horas). O atendimento é tríplice, PEP, contracepção e suporte psicológico, somado às demais profilaxias de IST, à notificação compulsória e à comunicação ao Conselho Tutelar. Sorologias são colhidas como linha de base, sem esperar resultado, e o atendimento nunca é condicionado a boletim de ocorrência ou corpo de delito."
+  },
+  {
+    "question": "Adolescente de 15 anos conta, em consulta de rotina, que foi vítima de violência sexual por um conhecido há 10 dias. Está assintomática. Qual afirmação é correta?",
+    "options": [
+      "Não há benefício em profilaxia pós-exposição após 7 dias; o cuidado é rastrear IST e gestação, apoiar a saúde mental e acionar a rede de proteção.",
+      "Deve-se iniciar a profilaxia pós-exposição ao HIV por 28 dias, pois não existe prazo máximo quando a paciente não tem sintomas.",
+      "Deve-se prescrever levonorgestrel, que continua eficaz como contracepção de emergência até 15 dias após a exposição sexual.",
+      "Pode-se dispensar a notificação e a comunicação ao Conselho Tutelar, pois o evento é antigo e a adolescente está assintomática."
+    ],
+    "correctIndex": 0,
+    "explanation": "Passados sete dias, a profilaxia pós-exposição não traz benefício, e o eixo do cuidado passa a ser rastrear IST e gestação, tratar, cuidar da saúde mental, articular a rede e fazer plano de segurança; reconhecer a janela perdida também é conduta. A contracepção de emergência vai até 5 dias. A comunicação ao Conselho Tutelar e a notificação compulsória são obrigatórias em qualquer suspeita ou confirmação, mesmo tardia."
+  },
+  {
+    "question": "Uma adolescente de 13 anos revela, durante a consulta, que sofre abuso sexual. Qual resposta do médico é a mais adequada nesse momento?",
+    "options": [
+      "Obrigado por me contar. Eu acredito em você e a culpa não é sua. Não posso prometer segredo absoluto, mas explico cada passo.",
+      "Por que você não reagiu nem pediu ajuda antes? Conte tudo desde o começo, com todos os detalhes, para eu registrar no prontuário.",
+      "Fique tranquila, o que você contou fica só entre nós dois. Prometo que não direi nada a ninguém, nem aos seus pais.",
+      "Vou chamar agora seus pais e o suposto agressor para conversarmos juntos e esclarecer o que realmente aconteceu."
+    ],
+    "correctIndex": 0,
+    "explanation": "O primeiro minuto da revelação se resume em três frases: agradecer, acreditar e isentar de culpa, e explicar que não há segredo absoluto se houver risco. Devem ser evitadas a entrevista detalhada e repetida, as perguntas que culpam, a dúvida sobre o relato, a promessa de sigilo absoluto (impossível de cumprir) e chamar agressor ou família antes de avaliar a segurança. O objetivo do atendimento é cuidado e proteção, não investigação."
+  },
+  {
+    "question": "Adolescente de 14 anos, grávida de 10 semanas, diz que o parceiro tem 29 anos. O médico quer investigar coerção sexual. Qual abordagem é mais adequada?",
+    "options": [
+      "Perguntar a sós e sem acusar, com pergunta universal: 'eu pergunto isso a todos: alguém te pressionou ou te obrigou a ter relação?'.",
+      "Perguntar diante do parceiro e da família, para que todos esclareçam as circunstâncias da relação em conjunto.",
+      "Informar à família, antes de conversar com a adolescente, que houve crime, para que ela seja protegida imediatamente.",
+      "Evitar o assunto, pois a gestação já confirma a atividade sexual e a pergunta sobre coerção torna-se desnecessária."
+    ],
+    "correctIndex": 0,
+    "explanation": "Parceria bem mais velha é sinal de alerta e pede rastreio ativo. A pergunta universal, feita a sós e sem acusar, retira o peso pessoal e abre espaço para a resposta. Interrogar diante do parceiro ou anunciar o crime à família antes de falar com a adolescente fecha a porta e a coloca em risco, e a gravidez nunca dispensa a pergunta."
+  },
+  {
+    "question": "Sobre a comunicação de violência sexual contra adolescente, assinale a alternativa correta:",
+    "options": [
+      "A comunicação ao Conselho Tutelar e a notificação são dever legal, sem depender de boletim de ocorrência nem de autorização da família.",
+      "A comunicação depende da autorização da adolescente, que decide se deseja ou não que o fato seja levado às autoridades competentes.",
+      "O atendimento e a profilaxia só podem ser iniciados após o boletim de ocorrência e o exame de corpo de delito da adolescente.",
+      "A notificação é obrigatória apenas nos casos com lesão física evidente, pois sem lesões não há como comprovar o fato ocorrido."
+    ],
+    "correctIndex": 0,
+    "explanation": "Suspeita ou confirmação de violência contra criança ou adolescente exige comunicação obrigatória ao Conselho Tutelar e notificação compulsória e imediata à vigilância epidemiológica (arts. 13 e 245 do ECA), independentemente de registro policial ou autorização. Não é escolha do profissional, e a adolescente deve ser informada do que será feito e por quê. A assistência vem primeiro; os trâmites correm em paralelo."
+  },
+  {
+    "question": "Adolescente de 15 anos, antes estudioso, há 2 meses apresenta irritabilidade, explosões de raiva, queda do rendimento escolar, cefaleia e dor abdominal sem causa orgânica, abandono do futebol e isolamento. Nega uso de substâncias. Qual é a hipótese mais provável?",
+    "options": [
+      "Transtorno depressivo, que na adolescência costuma ser mascarado por irritabilidade, raiva e queixas somáticas.",
+      "Transtorno opositor desafiador, pois a irritabilidade e o confronto são o sintoma central em qualquer adolescente.",
+      "Comportamento normal da adolescência, sem necessidade de avaliação, pois oscilações de humor são esperadas nessa fase.",
+      "Transtorno de ansiedade de separação, por ser o quadro mais frequente e o mais associado a queixas somáticas."
+    ],
+    "correctIndex": 0,
+    "explanation": "Na adolescência a depressão costuma vir mascarada por agitação, ataques de raiva, hostilidade, queixas de dor e queda do rendimento, o que faz o diagnóstico passar despercebido. A mudança de padrão com anedonia (abandono do esporte) e isolamento, por dois meses e com prejuízo, afasta oscilação normal do humor. A distinção entre normal e transtorno se faz por intensidade, duração e prejuízo."
+  },
+  {
+    "question": "Adolescente de 14 anos tem diagnóstico de TDAH grave sem resposta a dois psicoestimulantes. A mãe relata crises de 5 dias com euforia, grandiosidade, fala acelerada e sono de 3 horas, alternadas com semanas de tristeza. Qual hipótese deve ser considerada?",
+    "options": [
+      "Transtorno bipolar, pois a desatenção extrema do quadro de humor costuma ser rotulada como TDAH grave refratário.",
+      "TDAH associado a transtorno opositor desafiador, com indicação de aumentar a dose do psicoestimulante em uso.",
+      "Transtorno de ajustamento, já que os episódios surgiram após estressores e remitem em até 6 meses.",
+      "Psicose esquizofreniforme, pois a grandiosidade e a fala acelerada são os sintomas negativos da psicose."
+    ],
+    "correctIndex": 0,
+    "explanation": "A desatenção extrema do adolescente bipolar costuma motivar o diagnóstico de TDAH grave com má resposta ao tratamento: diante de um 'TDAH refratário', é preciso pensar em transtorno de humor. Euforia, grandiosidade, pressão para falar e redução do sono alternados com depressão sugerem bipolaridade. Os sintomas negativos da psicose são retraimento e empobrecimento afetivo, e aumentar o estimulante pode piorar o quadro."
+  },
+  {
+    "question": "Adolescente de 16 anos apresenta cortes lineares recentes nos antebraços, feitos para aliviar uma angústia intensa. Nega intenção de morrer e ideação atual. Qual é a interpretação e a conduta mais adequada?",
+    "options": [
+      "Autoagressão sem intenção suicida, fator de risco para tentativas; exige avaliação de saúde mental, plano de segurança e reavaliação.",
+      "Busca de atenção sem risco, devendo-se ignorar o comportamento para não reforçá-lo e apenas orientar os pais da paciente.",
+      "Tentativa de suicídio de baixa letalidade, com indicação obrigatória de internação psiquiátrica imediata da paciente.",
+      "Comportamento benigno por não haver ideação suicida, dispensando encaminhamento e seguimento da adolescente em consulta."
+    ],
+    "correctIndex": 0,
+    "explanation": "A autoagressão não suicida é a produção intencional de lesões sem desejo de morrer, usada para aliviar a dor psíquica. Não é achado benigno: a autolesão repetida é fator de risco para tentativas de suicídio e exige avaliação de saúde mental, plano de segurança e reavaliação. Banalizar como busca de atenção e saltar direto para a internação são erros opostos e igualmente graves."
+  },
+  {
+    "question": "Sobre a notificação de violência autoprovocada, assinale a alternativa correta:",
+    "options": [
+      "Autoagressão e tentativa de suicídio são de notificação compulsória em até 24 horas ao SINAN, conforme a Lei 13.819/2019.",
+      "Somente o suicídio consumado é de notificação compulsória, ficando tentativas e autoagressão sob o sigilo médico.",
+      "A notificação depende da autorização do adolescente, por se tratar de informação protegida pelo sigilo profissional.",
+      "A notificação é compulsória apenas quando a tentativa envolve método de alta letalidade, como o enforcamento."
+    ],
+    "correctIndex": 0,
+    "explanation": "A Lei 13.819/2019 torna compulsória, em até 24 horas e ao SINAN, a notificação de autoagressão e de tentativa de suicídio, independentemente do método. A violência autoprovocada abrange ideação, autoagressão, tentativa e suicídio consumado, e todas as situações são indicadores de problemas potenciais."
+  },
+  {
+    "question": "Adolescente de 15 anos chega ao pronto atendimento após ingerir medicamentos da mãe com intenção de morrer, já clinicamente estabilizada. Qual é a abordagem mais adequada?",
+    "options": [
+      "Acolher sem julgar, garantir a segurança, tratar a condição de base e restringir o acesso a meios letais, com abordagem multidisciplinar.",
+      "Considerar o ato uma forma de chamar a atenção e orientar a família a ignorá-lo, para não reforçar o comportamento.",
+      "Dar alta imediata com retorno em 30 dias, pois a ausência de doença psiquiátrica formal afasta o risco de nova tentativa.",
+      "Prometer sigilo absoluto sobre o ato e não comunicar os responsáveis, para preservar o vínculo com a adolescente."
+    ],
+    "correctIndex": 0,
+    "explanation": "O manejo começa com acolhimento sem julgamento, segurança e estabilização, verificação da persistência da ideação, tratamento das condições subjacentes e abordagem multidisciplinar, com restrição de acesso a meios letais. Tentativas de suicídio não são maneira de chamar a atenção: envolvem ambivalência e podem ser pedido de ajuda. Nem todos têm doença psiquiátrica formal, e a ausência dela não afasta o risco."
+  },
+  {
+    "question": "Menina de 13 anos, com bom desempenho prévio, apresenta há 2 meses humor deprimido, choro fácil e queda do rendimento, iniciados 1 mês após o divórcio dos pais. Não tem ideação suicida e não preenche critérios para depressão maior. Qual é o diagnóstico?",
+    "options": [
+      "Transtorno de ajustamento, reação desproporcional a um estressor psicossocial, tratada com psicoterapia e trabalho de resiliência.",
+      "Transtorno depressivo persistente, que exige humor deprimido na maior parte dos dias por pelo menos 1 ano nessa idade.",
+      "Transtorno bipolar tipo II, caracterizado pela alternância entre episódios hipomaníacos e episódios depressivos.",
+      "Luto patológico, pois o divórcio equivale à perda de um familiar e o luto pode durar até 2 anos de evolução."
+    ],
+    "correctIndex": 0,
+    "explanation": "O transtorno de ajustamento é a reação mal adaptativa a um estressor (como divórcio dos pais ou problemas escolares), com sintomas desproporcionais que surgem nos primeiros 3 meses e remitem em até 6 meses após o fim do estressor. A distimia exige pelo menos 1 ano em adolescentes, e não há episódio hipomaníaco. O tratamento é psicoterapia, e psicofármacos só por curto período e para sintomas específicos."
+  },
+  {
+    "question": "Menino de 12 anos, com preocupação excessiva com notas e com desastres, cefaleia e dor abdominal recorrentes, sem prejuízo grave do funcionamento. O quadro é compatível com ansiedade generalizada leve. Qual é a conduta inicial?",
+    "options": [
+      "Suporte familiar e psicoterapia cognitivo-comportamental, evitando medicamentos nos quadros leves de ansiedade.",
+      "Benzodiazepínico contínuo, por ser a primeira escolha para o controle da ansiedade em crianças e adolescentes.",
+      "ISRS em dose plena desde a primeira consulta, pois qualquer ansiedade na infância exige tratamento antidepressivo.",
+      "Internação psiquiátrica, pois as queixas somáticas associadas à ansiedade indicam risco iminente à vida do paciente."
+    ],
+    "correctIndex": 0,
+    "explanation": "Na ansiedade leve, o tratamento é suporte familiar e emocional com terapia cognitivo-comportamental, evitando medicamentos. ISRS (fluoxetina, sertralina, escitalopram) entram na ansiedade moderada a grave, e benzodiazepínicos só nos quadros mais graves, nunca como primeira escolha. A ansiedade é a apreensão diante de ameaça futura ou imaginada, e as queixas somáticas são frequentes sem indicar risco de vida."
+  },
+  {
+    "question": "Menino de 13 anos joga on-line cerca de 8 horas por dia há 8 meses; ao ter o tempo restringido, apresenta agitação, agressividade e queda do rendimento. Qual critério define o uso problemático de internet?",
+    "options": [
+      "Absorção excessiva em atividades on-line com prejuízo social, acadêmico e de relacionamentos, e não apenas o número de horas de uso.",
+      "Tempo de uso acima de 4 horas por dia, independentemente de haver ou não prejuízo funcional para o adolescente.",
+      "Presença isolada de sintomas de abstinência ao ser impedido de acessar, mesmo sem repercussão escolar ou social.",
+      "Uso restrito a jogos de azar com dinheiro, pois jogos eletrônicos comuns nunca configuram uso problemático."
+    ],
+    "correctIndex": 0,
+    "explanation": "O uso problemático de internet se caracteriza pela absorção excessiva em atividades on-line que provoca comprometimento social, acadêmico e de relacionamentos: o critério é o prejuízo funcional, não um número de horas. A abstinência (irritabilidade, agitação, agressividade) pode ocorrer quando o acesso é impedido, mas isolada não define o quadro. O tratamento combina psicoterapia e medidas de supervisão."
+  },
+  {
+    "question": "Adolescente de 14 anos perdeu 8 kg em 4 meses (IMC abaixo do percentil 5), exclui progressivamente carboidratos e carnes, evita comer com a família e passou a preparar a própria comida. Tem medo intenso de engordar e se vê 'gorda'. Qual é o diagnóstico?",
+    "options": [
+      "Anorexia nervosa, tipo restritivo, com distorção da imagem corporal e restrição calórica levando a baixo peso.",
+      "Bulimia nervosa, pois o isolamento nas refeições e a preocupação com o corpo caracterizam o quadro descrito.",
+      "Transtorno alimentar restritivo/evitativo, por haver seletividade alimentar e baixo peso associados no caso.",
+      "Transtorno de compulsão alimentar, por haver controle rígido e alteração importante do comportamento alimentar."
+    ],
+    "correctIndex": 0,
+    "explanation": "Restrição calórica com baixo peso, medo intenso de ganhar peso e distorção da imagem corporal fecham anorexia nervosa. A exclusão progressiva de grupos alimentares, a recusa de comer com outras pessoas e o preparo da própria comida são a instalação típica do quadro. O transtorno restritivo/evitativo cursa sem preocupação com peso ou forma corporal, e bulimia e compulsão exigem episódios de hiperfagia."
+  },
+  {
+    "question": "Adolescente de 15 anos com obesidade relata episódios, uma a duas vezes por semana há 4 meses, em que come grande quantidade de comida rapidamente, sente que não consegue parar e depois tem culpa intensa. Nega vômitos, laxantes, jejum ou exercício compensatório. Qual é o diagnóstico?",
+    "options": [
+      "Transtorno de compulsão alimentar, definido pela hiperfagia com perda de controle e sem comportamento purgativo.",
+      "Bulimia nervosa, pois a hiperfagia com perda de controle e culpa é suficiente para firmar o diagnóstico.",
+      "Síndrome do comer noturno, pois a ingestão ocorre de forma recorrente com sofrimento clinicamente significativo.",
+      "Anorexia nervosa subtipo compulsivo-purgativo, por haver compulsão alimentar com culpa intensa associada."
+    ],
+    "correctIndex": 0,
+    "explanation": "Hiperfagia, perda de controle e culpa existem na bulimia e no transtorno de compulsão alimentar; a pergunta que separa os dois é se houve purgação depois. Sem vômitos, laxantes, jejum ou exercício compensatório, o diagnóstico é de compulsão alimentar, tipicamente com peso elevado. A anorexia exige baixo peso, e o comer noturno se caracteriza por ingestão ao despertar do sono, com recordação."
+  },
+  {
+    "question": "Adolescente de 17 anos, com bulimia nervosa e vômitos autoinduzidos diários, chega com fraqueza e palpitações. Qual perfil metabólico é o esperado?",
+    "options": [
+      "Alcalose metabólica hipoclorêmica e hipocalêmica, com risco de arritmia, o que justifica o eletrocardiograma.",
+      "Acidose metabólica hipocalêmica, pois o vômito repetido causa perda de bicarbonato pelo trato digestivo.",
+      "Acidose respiratória com hipercalemia, por hipoventilação durante os episódios repetidos de vômito.",
+      "Alcalose metabólica com hipercalemia, pois o vômito reduz a excreção renal de potássio e de cloro."
+    ],
+    "correctIndex": 0,
+    "explanation": "O vômito faz o paciente perder ácido gástrico (H+ e Cl-), com alcalose metabólica hipoclorêmica; a hipocalemia é a alteração de risco imediato por arritmia, e justifica o eletrocardiograma. O par é invertido nos laxantes, que causam perda de bicarbonato nas fezes e acidose metabólica. Ambos cursam com hipocalemia, e a desidratação pode levar a lesão renal aguda pré-renal."
+  },
+  {
+    "question": "Adolescente de 15 anos com anorexia nervosa tem IMC equivalente a 72% do esperado para idade e sexo, frequência cardíaca de 44 bpm à noite e temperatura de 35,2 °C. Qual é a conduta?",
+    "options": [
+      "Internação hospitalar, pois IMC igual ou inferior a 75% do esperado, bradicardia grave e hipotermia são critérios de internação.",
+      "Tratamento ambulatorial com plano alimentar de 2.000 kcal desde o início, pois a maioria dos casos responde ao ambulatório.",
+      "Início de ISRS com reavaliação em 4 semanas, pois a medicação corrige o peso e dispensa a internação.",
+      "Hospital-dia sem avaliação cardíaca, pois a bradicardia noturna é esperada e inofensiva na desnutrição."
+    ],
+    "correctIndex": 0,
+    "explanation": "A internação está indicada com IMC igual ou inferior a 75% do esperado, bradicardia grave (FC menor que 50 de dia e menor que 45 à noite), hipotermia abaixo de 35,6 °C, alterações eletrocardiográficas, distúrbio eletrolítico, recusa alimentar aguda e outras complicações. A maioria dos casos responde ao ambulatório, mas não este. Na realimentação, quanto mais grave a desnutrição, menor o aporte inicial, para evitar a síndrome de realimentação."
+  },
+  {
+    "question": "Criança de 5 anos com febre há 2 semanas, palidez, dor óssea noturna em membros inferiores e hepatoesplenomegalia. Hemograma: Hb 6,4 g/dL, leucócitos 2.300/mm³ com blastos na lâmina e plaquetas 31.000/mm³. Qual é a conduta mais adequada?",
+    "options": [
+      "Coletar mielograma antes de qualquer tratamento e encaminhar a centro de oncologia pediátrica.",
+      "Iniciar prednisona oral, pois a bicitopenia com dor osteoarticular sugere doença reumatológica.",
+      "Prescrever imunoglobulina intravenosa 1 g/kg, pois a plaquetopenia indica púrpura imunológica.",
+      "Tratar com antibiótico empírico por 10 dias e reavaliar o hemograma, pois a febre explica as alterações."
+    ],
+    "correctIndex": 0,
+    "explanation": "Citopenia em mais de uma série, blastos, hepatoesplenomegalia e dor óssea noturna apontam para leucemia, e a regra é colher medula antes de qualquer tratamento. O corticoide é ativo contra linfoblastos: reduz os blastos, distorce o mielograma e compromete a definição do subtipo e do grupo de risco. A púrpura imunológica cursa com plaquetopenia isolada, criança bem e sem visceromegalia."
+  },
+  {
+    "question": "Menino de 13 anos é levado após uma pancada na coxa jogando futebol. Três semanas depois, a massa na coxa continua crescendo, endurecida, sem sinais flogísticos, com dor noturna. A família atribui tudo ao trauma. Qual é a conduta?",
+    "options": [
+      "Investigar neoplasia com imagem e biópsia em centro de referência, pois o trauma só chamou a atenção para a lesão preexistente.",
+      "Prescrever compressas e repouso por 4 semanas, pois o hematoma pós-trauma pode demorar a ser reabsorvido pelo organismo.",
+      "Realizar drenagem do hematoma em ambulatório, pois massa persistente após trauma é uma coleção organizada de sangue.",
+      "Iniciar anti-inflamatório e fisioterapia, pois a dor noturna é comum na recuperação de contusões musculares extensas."
+    ],
+    "correctIndex": 0,
+    "explanation": "A história de trauma antes de uma massa de partes moles é comum, mas não tem relação de causa e efeito: o trauma só chama a atenção para a lesão já existente. Massa que cresce, endurecida, com dor noturna é sarcoma até prova em contrário e exige imagem e biópsia em centro de referência. Atribuir a massa ao trauma é o erro que atrasa o diagnóstico."
+  },
+  {
+    "question": "Adolescente de 15 anos com linfonodo cervical lateral de 3 cm, indolor, firme e borrachoide, de crescimento lento há 2 meses, com sudorese noturna, perda de peso e tosse seca. A radiografia de tórax mostra alargamento do mediastino. Qual é o exame essencial para o diagnóstico?",
+    "options": [
+      "Biópsia do linfonodo, preferencialmente excisional, com histopatológico e imuno-histoquímica.",
+      "Ciclo de antibiótico por 14 dias com reavaliação do linfonodo, antes de qualquer biópsia.",
+      "Sorologia para mononucleose e toxoplasmose como único exame, dispensando biópsia se positiva.",
+      "Prova tuberculínica isolada, pois sintomas B com linfonodo cervical equivalem a tuberculose ganglionar."
+    ],
+    "correctIndex": 0,
+    "explanation": "Linfonodo cervical lateral indolor e borrachoide, sintomas B e envolvimento mediastinal sugerem linfoma de Hodgkin. Nenhum achado clínico, laboratorial ou de imagem define o linfoma nem o subtipo, que determina o protocolo: a biópsia, preferencialmente excisional pela preservação da arquitetura ganglionar, é indispensável. Linfonodo maior que 2,5 cm, supraclavicular ou persistente por mais de 4 a 6 semanas não é para observação."
+  },
+  {
+    "question": "Lactente de 14 meses, irritável e emagrecido, tem massa abdominal dura e irregular que cruza a linha média, além de equimoses periorbitárias sem trauma. Qual exame direciona o diagnóstico?",
+    "options": [
+      "Dosagem de catecolaminas urinárias (ácido vanilmandélico e homovanílico).",
+      "Dosagem de alfafetoproteína, marcador típico do hepatoblastoma, tumor mais comum do fígado.",
+      "Pesquisa de hematúria e Doppler renal, pois o tumor mais provável tem origem renal.",
+      "Radiografia de crânio para fratura de base, pois a equimose periorbitária indica maus-tratos."
+    ],
+    "correctIndex": 0,
+    "explanation": "Massa abdominal endurecida, irregular, que cruza a linha média, em lactente doente com equimose periorbitária (olhos de guaxinim, por metástase orbitária) é neuroblastoma até prova em contrário. Os metabólitos das catecolaminas (VMA e HVA) estão elevados em cerca de 90% dos casos. O Wilms é liso, não cruza a linha média e ocorre em criança em bom estado geral; a alfafetoproteína marca o hepatoblastoma."
+  },
+  {
+    "question": "Menino de 3 anos, em ótimo estado geral, tem massa lisa e firme no flanco esquerdo, descoberta pela mãe no banho, que não cruza a linha média, com pressão arterial elevada e hematúria microscópica. Qual é a conduta inicial mais adequada?",
+    "options": [
+      "Ultrassonografia abdominal e encaminhamento urgente a centro de oncologia pediátrica, com palpação delicada e mínima.",
+      "Biópsia percutânea da massa na unidade de origem, para definir a histologia antes do encaminhamento.",
+      "Palpação repetida por vários examinadores, para delimitar a massa e orientar o estadiamento do tumor.",
+      "Dosagem de catecolaminas urinárias como exame decisivo, por serem o marcador mais sensível desse tumor."
+    ],
+    "correctIndex": 0,
+    "explanation": "Massa lisa, que não cruza a linha média, em criança de 2 a 5 anos bem, com hipertensão e hematúria, é tumor de Wilms. A ultrassonografia é o exame inicial, e a criança vai para centro de referência. A cápsula é frágil: palpação vigorosa ou repetida pode rompê-la e elevar o estadiamento, e massa abdominal não se biopsia fora do centro. Não há marcador urinário útil no Wilms; as catecolaminas são do neuroblastoma."
+  },
+  {
+    "question": "Menino de 7 anos com aumento indolor do testículo direito há 3 semanas, palidez, astenia, febre baixa e linfonodomegalias generalizadas. Qual exame é mais direcionador?",
+    "options": [
+      "Hemograma, pois pode revelar citopenias e blastos que reclassificam o caso como doença onco-hematológica.",
+      "Ultrassonografia de bolsa escrotal isolada, que define a natureza do tumor e dispensa outros exames.",
+      "Alfafetoproteína e beta-hCG, pois o aumento testicular indolor indica tumor de células germinativas.",
+      "Doppler testicular de urgência, pois o quadro indica torção testicular e exige exploração cirúrgica."
+    ],
+    "correctIndex": 0,
+    "explanation": "Aumento testicular indolor dentro de um quadro sistêmico (palidez, astenia, febre, adenomegalia) sugere infiltração leucêmica, pois o testículo é sítio santuário. Nesse cenário o hemograma é o exame que mais direciona: barato, rápido e capaz de mostrar blastos. O tumor germinativo costuma cursar sem sinais sistêmicos, e a torção é dor súbita e intensa, com reflexo cremastérico abolido."
+  },
+  {
+    "question": "Menino de 8 anos com linfoma de Burkitt abdominal volumoso apresenta, na admissão e antes de qualquer quimioterapia, LDH de 4.200 U/L, ácido úrico de 11 mg/dL e creatinina de 1,4 mg/dL. Qual é a conduta inicial?",
+    "options": [
+      "Hidratação venosa vigorosa e rasburicase, com monitorização metabólica seriada e quimioterapia após a estabilização.",
+      "Iniciar a quimioterapia de imediato e corrigir os distúrbios metabólicos apenas se surgirem complicações.",
+      "Restrição hídrica e furosemida para proteger o rim, com alopurinol oral como única medida terapêutica.",
+      "Hemodiálise como primeira medida, pois hiperuricemia com creatinina elevada indica falência renal estabelecida."
+    ],
+    "correctIndex": 0,
+    "explanation": "O Burkitt (duplicação em cerca de 24 horas) é o cenário de maior risco de lise tumoral, que pode ser espontânea. Ácido úrico já elevado pede rasburicase (urato-oxidase), que degrada o urato circulante, e não só alopurinol, que bloqueia a formação nova; ela é contraindicada na deficiência de G6PD. A hidratação vigorosa é a medida que mais protege o rim, e a quimioterapia é adiada por algumas horas. Restringir volume agrava a precipitação de cristais, e diálise é apenas para casos refratários."
+  },
+  {
+    "question": "Menino de 12 anos com tosse seca e sibilância há 3 semanas, edema facial matinal e dispneia que piora ao deitar. A radiografia mostra massa mediastinal anterior. Qual é a conduta mais segura?",
+    "options": [
+      "Mantê-lo sentado, com oximetria e oxigênio, e obter o diagnóstico pelo método menos invasivo, sem sedação nem decúbito dorsal.",
+      "Realizar sedação profunda e decúbito dorsal para tomografia e biópsia no mesmo ato, para abreviar o diagnóstico.",
+      "Iniciar corticoide em dose alta por vários dias e só então colher o material, para reduzir a massa antes da biópsia.",
+      "Prescrever broncodilatador e reavaliar em 7 dias, pois o quadro é compatível com asma de início tardio."
+    ],
+    "correctIndex": 0,
+    "explanation": "Massa mediastinal anterior com edema facial e dispneia ortopneica configura síndrome da veia cava superior/mediastinal superior, geralmente por linfoma. A posição sentada é terapêutica: sedação, anestesia e decúbito dorsal podem fechar a via aérea e causar parada, e o paciente entra sedado e não sai. O diagnóstico vem do sítio menos invasivo (sangue, derrame, medula, linfonodo periférico sob anestesia local), e corticoide antes do material pode apagar o diagnóstico e desencadear lise tumoral."
+  },
+  {
+    "question": "Criança de 6 anos em quimioterapia para leucemia, com cateter venoso central, chega com temperatura de 38,6 °C e neutrófilos de 300/mm³, sem foco aparente e hemodinamicamente estável. Qual é a conduta?",
+    "options": [
+      "Coletar hemoculturas, incluindo a do cateter, e iniciar de imediato antibiótico intravenoso antipseudomonas, sem aguardar resultados.",
+      "Aguardar o resultado das culturas por 24 horas para iniciar o antibiótico, pois não há foco infeccioso evidente.",
+      "Administrar antitérmico e observar em casa, já que a ausência de foco e a estabilidade afastam infecção grave.",
+      "Iniciar antibiótico por via oral em casa e coletar culturas em 48 horas, se a febre persistir nesse período."
+    ],
+    "correctIndex": 0,
+    "explanation": "Febre de 38,5 °C ou mais (ou 38 °C por 1 hora) com neutrófilos abaixo de 500/mm³ é neutropenia febril: infecção é a maior causa de letalidade no paciente oncológico, e sem neutrófilos os sinais de foco ficam apagados. A conduta é hemoculturas de cada lúmen do cateter e monoterapia imediata com betalactâmico antipseudomonas (cefepima ou piperacilina-tazobactam) antes de qualquer resultado. Nada por via retal."
+  },
+  {
+    "question": "Criança de 4 anos com neuroblastoma paravertebral apresenta dor lombar progressiva há 1 semana, recusa-se a andar e tem retenção urinária recente. Qual é a conduta imediata?",
+    "options": [
+      "Dexametasona intravenosa imediata e ressonância urgente da coluna, com avaliação neurocirúrgica e oncológica.",
+      "Aguardar a ressonância para só então iniciar o corticoide, a fim de não alterar os achados de imagem.",
+      "Prescrever analgésico e fisioterapia motora, reavaliando a deambulação do paciente após duas semanas.",
+      "Radiografia simples da coluna como único exame, dispensando a ressonância caso não haja fratura."
+    ],
+    "correctIndex": 0,
+    "explanation": "A compressão medular maligna é emergência neurológica: a dor, presente em cerca de 90% dos casos, antecede a fraqueza e a disfunção esfincteriana, que são tardias, e em crianças pequenas a recusa de andar pode ser a primeira pista. O corticoide vem primeiro (dexametasona IV, ataque de 1 a 2 mg/kg), seguido da ressonância, padrão-ouro. O atraso custa perda definitiva da função motora e esfincteriana."
+  },
+  {
+    "question": "Menino de 8 anos, 2 semanas após faringite, apresenta urina cor de coca-cola, edema periorbitário, PA de 135/90 mmHg, oligúria, creatinina elevada, C3 baixo e ASLO elevada. Qual é o manejo adequado?",
+    "options": [
+      "Internação com restrição de sal e líquidos, furosemida, controle da PA, monitorização de K e creatinina e erradicação do estreptococo.",
+      "Pulsos de metilprednisolona e biópsia renal imediata, pois hematúria macroscópica com hipertensão indica GN rapidamente progressiva.",
+      "Antibioticoterapia isolada e alta precoce, pois o tratamento da infecção estreptocócica cura por si só a glomerulonefrite instalada.",
+      "Albumina endovenosa e prednisona em dose plena por 4 semanas, como no tratamento habitual da síndrome nefrótica."
+    ],
+    "correctIndex": 0,
+    "explanation": "É glomerulonefrite pós-estreptocócica típica (latência de 1 a 3 semanas após faringite, tríade nefrítica, C3 baixo e ASLO elevada). Para a GNPE não há tratamento específico: o manejo é de suporte e controle da hipervolemia e da hipertensão (sal, restrição hídrica, furosemida, anti-hipertensivo), com monitorização de potássio e creatinina e penicilina benzatina para erradicar o estreptococo. Corticoide não é rotina e biópsia não é indicada na apresentação clássica."
+  },
+  {
+    "question": "Menino de 4 anos com edema palpebral matinal que se generalizou e urina espumosa. PA normal, sem hematúria, albumina de 1,8 g/dL, relação proteína/creatinina urinária de 5,2, colesterol de 310 mg/dL e função renal normal. Qual é o próximo passo?",
+    "options": [
+      "Iniciar prednisona 60 mg/m²/dia sem biópsia prévia, pois a resposta ao corticoide é o próprio teste diagnóstico.",
+      "Realizar biópsia renal antes de qualquer tratamento, pois o diagnóstico histológico é obrigatório em toda criança.",
+      "Iniciar furosemida em altas doses para remover todo o edema, adiando o corticoide até a albumina normalizar.",
+      "Prescrever antibiótico profilático contínuo e apenas observar, pois a síndrome nefrótica típica remite espontaneamente."
+    ],
+    "correctIndex": 0,
+    "explanation": "Edema, proteinúria em faixa nefrótica, hipoalbuminemia e hipercolesterolemia em criança de 1 a 6 anos, sem hipertensão, sem hematúria e com função renal normal, é síndrome nefrótica típica, provavelmente de lesões mínimas. A criança com quadro típico não é biopsiada antes do corticoide (60 mg/m²/dia, máximo 60 mg, por 4 semanas), pois mais de 90% remitem nesse prazo. Diurético agressivo é armadilha: o intravascular pode estar contraído, com risco de choque e lesão renal aguda."
+  },
+  {
+    "question": "Adolescente de 14 anos com diagnóstico presumido de glomerulonefrite pós-estreptocócica há 12 semanas mantém C3 baixo, proteinúria em faixa nefrótica e creatinina em elevação. Qual é a conduta?",
+    "options": [
+      "Suspeitar de outra glomerulopatia (como GNMP ou glomerulopatia por C3) e ampliar a investigação, incluindo biópsia renal.",
+      "Manter a conduta de suporte por mais 12 semanas, pois o C3 pode levar até seis meses para normalizar na GNPE.",
+      "Repetir o esquema de penicilina benzatina, pois o C3 baixo indica estreptococo persistente na orofaringe.",
+      "Considerar a evolução habitual, pois proteinúria nefrótica e piora da creatinina são esperadas na GNPE."
+    ],
+    "correctIndex": 0,
+    "explanation": "Na GNPE o C3 normaliza em até 6 a 8 semanas; C3 baixo além desse prazo é o principal sinal de que o diagnóstico está errado. Proteinúria nefrótica persistente e declínio progressivo da função renal também falam contra GNPE e obrigam a ampliar a investigação para GNMP ou glomerulopatia por C3, com biópsia, que é indicada nos casos atípicos ou de resolução retardada."
+  },
+  {
+    "question": "Menino de 10 anos, 1,30 m de estatura, tem creatinina sérica estável de 0,8 mg/dL (método enzimático). Qual é a TFG estimada pela equação de Schwartz 'bedside' e sua interpretação?",
+    "options": [
+      "Cerca de 67 mL/min/1,73 m², reduzida, pois acima dos 2 anos uma TFGe menor que 90 é sinal de alerta.",
+      "Cerca de 89 mL/min/1,73 m², normal, pois a creatinina de 0,8 mg/dL está dentro da faixa de referência de adultos.",
+      "Cerca de 43 mL/min/1,73 m², reduzida, obtida pela multiplicação de 0,413 pela estatura e pela creatinina.",
+      "Cerca de 105 mL/min/1,73 m², normal, pois a creatinina estável exclui qualquer redução da filtração glomerular."
+    ],
+    "correctIndex": 0,
+    "explanation": "Schwartz bedside: TFGe = 0,413 x estatura (cm) / creatinina (mg/dL) = 0,413 x 130 / 0,8, ou cerca de 67 mL/min/1,73 m², reduzida. O valor de 89 resulta de aplicar o k antigo (0,55, derivado com creatinina por Jaffé) a uma creatinina enzimática, o que superestima a TFG. Nunca se compara a creatinina da criança com a faixa de adultos, e a estatura é indispensável na avaliação pediátrica."
+  }
+];
+
+var LETTERS = ['A','B','C','D','E','F'];
+var SHUFFLE = true, LOCK = true;
+
+var S = { view:'home', started:false, finished:false, i:0, order:[], answers:[], open:{}, filter:'all', warn:false, chat:{} };
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function build(){
+  var qs = QUIZ.map(function(q,id){ return { question:q.question, options:q.options.slice(), correctIndex:q.correctIndex, explanation:q.explanation, image:q.image, imageCaption:q.imageCaption, id:id }; });
+  if (!SHUFFLE) return qs;
+  for (var i=qs.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=qs[i]; qs[i]=qs[j]; qs[j]=t; }
+  return qs.map(function(q){
+    var correct = q.options[q.correctIndex], o = q.options.slice();
+    for (var i=o.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=o[i]; o[i]=o[j]; o[j]=t; }
+    q.options = o; q.correctIndex = o.indexOf(correct); return q;
+  });
+}
+
+/* ── ações ─────────────────────────────────────────────────────────────────── */
+var A = {
+  home:      function(){ S.view='home'; S.started=false; S.finished=false; up(0); },
+  resumo:    function(){ S.view='resumo'; up(0); },
+  start:     function(){ var o=build(); S.view='quiz'; S.started=true; S.finished=false; S.i=0; S.order=o;
+                         S.answers=new Array(o.length).fill(null); S.open={}; S.filter='all'; S.warn=false; up(0); },
+  restart:   function(){ A.start(); },
+  sair:      function(){ S.view='home'; S.started=false; up(0); },   // guarda as respostas
+  retomar:   function(){ S.view='quiz'; S.started=true; S.finished=false; S.warn=false; up(0); },
+  go:        function(n){ if(n<0||n>S.order.length-1) return; S.i=n; S.warn=false; render(); },
+  jump:      function(n){ if(S.finished){ S.finished=false; S.i=n; S.warn=false; } else { if(n<0||n>S.order.length-1) return; S.i=n; S.warn=false; } up(0,'smooth'); },
+  pick:      function(n){ if(LOCK && S.answers[S.i]!==null) return; S.answers[S.i]=n; render(); },
+  prev:      function(){ A.go(S.i-1); },
+  next:      function(){ if(S.i<S.order.length-1) A.go(S.i+1); else A.finish(); },
+  finish:    function(){ var b=S.answers.filter(function(a){return a===null}).length;
+                         if(b>0 && !S.warn){ S.warn=true; render(); return; } S.finished=true; S.warn=false; up(0); },
+  force:     function(){ S.finished=true; S.warn=false; up(0); },
+  gotoBlank: function(){ var n=S.answers.findIndex(function(a){return a===null}); if(n>=0) A.go(n); },
+  back:      function(){ S.finished=false; S.warn=false; up(0); },
+  filter:    function(k){ S.filter=k; render(); },
+  toggle:    function(n){ S.open[n]=!S.open[n]; render(); },
+  toggleAll: function(){ var r=reviewList(), all=r.length>0 && r.every(function(x){return S.open[x.idx]});
+                         S.open={}; if(!all) r.forEach(function(x){ S.open[x.idx]=true; }); render(); }
+};
+function up(top, beh){ render(); window.scrollTo({ top: top||0, behavior: beh||'auto' }); }
+
+/* Aberto por duplo clique (file://) volta para o indice local; servido pela web,
+   volta para o publicado. Os dois listam os mesmos materiais. */
+function idxHref(){
+  var local = (typeof location !== 'undefined' && location.protocol === 'file:');
+  return local ? '../index_local.html' : '../index.html';
+}
+function emAndamento(){
+  return S.order.length > 0 && !S.finished &&
+         S.answers.some(function(a){ return a !== null; });
+}
+
+/* ── header ────────────────────────────────────────────────────────────────── */
+function renderHeader(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var left =
+    '<div style="min-width:0">' +
+      '<div style="display:flex;align-items:center;gap:8px;'+mono+';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8578">' +
+        '<a href="'+idxHref()+'" class="h-ink" style="color:#2b57cc;text-decoration:none;white-space:nowrap">\u2190 Materiais</a>' +
+        '<span style="color:#d3cec4">/</span>' +
+        '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(EYEBROW)+'</span>' +
+      '</div>' +
+      '<h1 style="margin:1px 0 0;font-family:\'Newsreader\',Georgia,serif;font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.15">'+esc(TITLE)+'</h1>' +
+    '</div>';
+
+  var right = '';
+  if (S.view === 'quiz' && S.started) {
+    var hit = counts().hit;
+    right = '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0">' +
+              '<button type="button" data-act="sair" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:9px;padding:6px 11px;'+mono+';font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;transition:border-color .15s ease">Sair</button>' +
+              '<div style="display:flex;align-items:center;gap:6px">' +
+                '<span style="'+mono+';font-size:15px;font-weight:600;letter-spacing:-.02em">'+hit+'</span>' +
+                '<span style="'+mono+';font-size:11px;color:#8a8578">/ '+S.order.length+'</span>' +
+              '</div></div>';
+  } else if (S.view !== 'home') {
+    right = '<button type="button" data-act="home" class="h-line" style="flex-shrink:0;background:none;border:1px solid #ddd8ce;border-radius:9px;padding:7px 13px;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;transition:border-color .15s ease">← Início</button>';
+  }
+
+  var html = '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:'+(S.view==='quiz'&&S.started?'10px':'2px')+'">'+left+right+'</div>';
+
+  if (S.view === 'quiz' && S.started) {
+    var c = counts();
+    var rail = S.order.map(function(q,n){
+      var a = S.answers[n], cur = n===S.i && !S.finished, bg = '#d3cec4';
+      if (a!==null) bg = (a===q.correctIndex) ? '#2e7d55' : '#c04437';
+      if (cur && a===null) bg = '#121a2b';
+      var st = a===null ? 'em branco' : (a===q.correctIndex ? 'correta' : 'incorreta');
+      return '<button type="button" data-act="jump" data-n="'+n+'" title="Questão '+(n+1)+' — '+st+'" aria-label="Questão '+(n+1)+' — '+st+'" style="flex:1 1 0;min-width:0;background:none;border:0;padding:13px 0;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center">' +
+             '<span style="display:block;width:100%;border-radius:99px;transition:height .18s ease,background .18s ease,box-shadow .18s ease;height:'+(cur?'17px':'9px')+';background:'+bg+';box-shadow:'+(cur?'0 0 0 3px rgba(18,26,43,.13)':'none')+'"></span></button>';
+    }).join('');
+    html += '<div><div style="display:flex;align-items:center;gap:3px">'+rail+'</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-2px">' +
+              '<div style="'+mono+';font-size:11px;letter-spacing:.04em;color:#5b6478">Questão '+pad(S.i+1)+' / '+S.order.length+'</div>' +
+              '<div style="display:flex;align-items:center;gap:12px;'+mono+';font-size:10.5px;color:#8a8578">' +
+                dot('#2e7d55',c.hit)+dot('#c04437',c.miss)+dot('#d3cec4',c.blank) +
+              '</div></div></div>';
+  }
+  document.getElementById('hdr').innerHTML = html;
+}
+function dot(color,n){ return '<span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:99px;background:'+color+';display:block"></span>'+n+'</span>'; }
+
+function counts(){
+  var hit=0, miss=0, blank=0;
+  S.answers.forEach(function(a,n){
+    if (a===null) blank++;
+    else if (S.order[n] && a===S.order[n].correctIndex) hit++;
+    else miss++;
+  });
+  return { hit:hit, miss:miss, blank:blank, total:S.order.length };
+}
+
+/* ── tela inicial ──────────────────────────────────────────────────────────── */
+function renderHome(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var secoes = (document.getElementById('resumoSrc').textContent.match(/<h2/g)||[]).length;
+  var cell = function(v,l){
+    return '<div style="background:#faf9f6;padding:16px 14px">' +
+      '<div style="'+mono+';font-size:22px;font-weight:500;letter-spacing:-.03em">'+v+'</div>' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a8578;margin-top:3px">'+l+'</div></div>';
+  };
+  var card = function(act,tag,titulo,desc,cta){
+    return '<button type="button" data-act="'+act+'" class="h-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;background:#fff;border:1px solid #e4e0d8;border-radius:18px;padding:24px 22px;cursor:pointer;transition:border-color .16s ease,transform .14s ease;box-shadow:0 1px 2px rgba(18,26,43,.04),0 12px 28px -20px rgba(18,26,43,.18)">' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:12px">'+tag+'</div>' +
+      '<div style="font-family:\'Newsreader\',Georgia,serif;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px">'+titulo+'</div>' +
+      '<div style="font-size:14px;line-height:1.6;color:#5b6478;margin-bottom:18px;text-wrap:pretty">'+desc+'</div>' +
+      '<div style="'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#121a2b">'+cta+'</div></button>';
+  };
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:56px 0 0;animation:qFade .3s ease">' +
+      '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:16px">Material de revisão</div>' +
+      '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:40px;line-height:1.08;font-weight:400;letter-spacing:-.025em;margin:0 0 18px;text-wrap:pretty">'+esc(SUBTITLE)+'</h2>' +
+      '<p style="font-size:15.5px;line-height:1.65;color:#5b6478;margin:0 0 30px;max-width:52ch;text-wrap:pretty">'+esc(INTRO)+'</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:1px;background:#e4e0d8;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden;margin-bottom:32px">' +
+        cell(QUIZ.length,'Questões') + cell(secoes,'Seções') + cell('~'+Math.round(QUIZ.length*0.75),'Minutos') +
+      '</div>' +
+      '<div class="home-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+        (emAndamento()
+          ? card('retomar','Em andamento','Quiz',
+                 'Você parou na questão '+pad(S.i+1)+' de '+S.order.length+', com '+
+                 (S.order.length-counts().blank)+' respondida'+((S.order.length-counts().blank)===1?'':'s')+
+                 '. Suas respostas continuam guardadas.','Retomar →')
+          : card('start','Praticar','Quiz', QUIZ.length+' questões de múltipla escolha, com explicação assim que você responde e gabarito comentado no fim.','Começar →')) +
+        card('resumo','Estudar','Resumo','O conteúdo da aula em texto corrido, organizado em '+secoes+' seções para leitura antes da prova.','Ler →') +
+      '</div>' +
+      '<div style="margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;'+mono+';font-size:11px;color:#8a8578">' +
+        '<span>← →&nbsp; navegar</span><span>1–'+maxOpts()+'&nbsp; responder</span><span>Enter&nbsp; avançar</span>' +
+        (emAndamento() ? '<button type="button" data-act="start" class="h-ink" style="background:none;border:0;padding:0;'+mono+';font-size:11px;color:#8a8578;cursor:pointer;text-decoration:underline;text-underline-offset:3px">recomeçar do zero</button>' : '') +
+        '</div>' +
+    '</section>';
+}
+function maxOpts(){ return QUIZ.reduce(function(m,q){ return Math.max(m,q.options.length); },0); }
+
+/* ── resumo ────────────────────────────────────────────────────────────────── */
+function renderResumo(){
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:34px 0 0;animation:qFade .3s ease">' +
+      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:14px">Resumo</div>' +
+      '<div class="rsm">' + document.getElementById('resumoSrc').textContent + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:38px;padding-top:24px;border-top:1px solid #e4e0d8">' +
+        '<button type="button" data-act="start" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">Fazer o quiz →</button>' +
+        '<button type="button" data-act="home" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Voltar ao início</button>' +
+      '</div></section>';
+}
+
+/* imagem da questao — data URI ja resolvida pelo montar_quiz.py */
+function figura(q, cls){
+  if (!q.image) return '';
+  return '<figure class="fig'+(cls?' '+cls:'')+'"><img src="'+q.image+'" alt="'+esc(q.imageCaption||'Imagem da questão')+'">' +
+         (q.imageCaption ? '<figcaption>'+esc(q.imageCaption)+'</figcaption>' : '') + '</figure>';
+}
+
+/* ── questão ───────────────────────────────────────────────────────────────── */
+function renderQuestion(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var q = S.order[S.i], ans = S.answers[S.i], reveal = ans !== null;
+
+  var status = 'Não respondida', sColor = '#8a8578';
+  if (reveal) { var ok = ans===q.correctIndex; status = ok?'Você acertou':'Você errou'; sColor = ok?'#2e7d55':'#c04437'; }
+
+  var opts = q.options.map(function(text,n){
+    var isC = n===q.correctIndex, isMine = n===ans;
+    var bd='#e4e0d8', bg='#fff', fg='#121a2b', bBg='#f2efe9', bFg='#8a8578', mark='', mColor='', op='1', hbd='#2b57cc';
+    if (reveal) {
+      op = (isC||isMine) ? '1' : '.62';
+      if (isC)               { bd='#8fc7a7'; bg='#eef7f1'; fg='#1f5c3e'; bBg='#2e7d55'; bFg='#fff'; mark='✓'; mColor='#2e7d55'; }
+      if (isMine && !isC)    { bd='#e0a49a'; bg='#fdf0ee'; fg='#8f2f25'; bBg='#c04437'; bFg='#fff'; mark='✕'; mColor='#c04437'; }
+    } else if (isMine)       { bd='#121a2b'; bg='#f7f6f2'; bBg='#121a2b'; bFg='#f5f3ef'; }
+    var locked = reveal && LOCK;
+    return '<button type="button" data-act="pick" data-n="'+n+'" class="h-opt'+(locked?' locked':'')+'" style="--hbd:'+hbd+';display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;padding:14px 15px;border-radius:13px;font-size:15px;line-height:1.5;transition:border-color .15s ease,background .15s ease,transform .12s ease;border:1.5px solid '+bd+';background:'+bg+';color:'+fg+';cursor:'+(locked?'default':'pointer')+';opacity:'+op+'">' +
+      '<span style="flex-shrink:0;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:11.5px;font-weight:600;margin-top:1px;background:'+bBg+';color:'+bFg+'">'+LETTERS[n]+'</span>' +
+      '<span style="flex:1;min-width:0;text-wrap:pretty">'+esc(text)+'</span>' +
+      (mark ? '<span style="flex-shrink:0;'+mono+';font-size:14px;font-weight:600;margin-top:1px;color:'+mColor+'">'+mark+'</span>' : '') +
+      '</button>';
+  }).join('');
+
+  var expl = reveal ? '<div style="margin-top:20px;padding:16px 18px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 12px 12px 0;animation:qFade .26s ease">' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:8px">Por quê</div>' +
+      '<p style="margin:0;font-size:14.5px;line-height:1.68;color:#39404f;text-wrap:pretty">'+esc(q.explanation)+'</p></div>' : '';
+
+  var blank = counts().blank;
+  var warn = S.warn ? '<div style="margin-top:14px;padding:15px 17px;background:#fdf7e9;border:1px solid #e8d5a3;border-radius:14px;animation:qFade .22s ease">' +
+      '<p style="margin:0 0 12px;font-size:14px;line-height:1.55;color:#6b5620">'+blank+(blank===1?' questão ainda está em branco.':' questões ainda estão em branco.')+' Você pode voltar nelas ou finalizar assim mesmo.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+        '<button type="button" data-act="gotoBlank" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer">Ir para a 1ª em branco</button>' +
+        '<button type="button" data-act="force" style="background:none;color:#6b5620;border:1px solid #e8d5a3;border-radius:9px;padding:9px 16px;font-size:13px;cursor:pointer">Finalizar assim mesmo</button>' +
+      '</div></div>' : '';
+
+  var last = S.i === S.order.length-1;
+  var early = !last && (S.order.length - blank) > 0;
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:26px 0 0">' +
+      '<article style="background:#fff;border:1px solid #e4e0d8;border-radius:18px;padding:26px 22px 24px;box-shadow:0 1px 2px rgba(18,26,43,.04),0 12px 28px -18px rgba(18,26,43,.18)">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">' +
+          '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc">Questão '+pad(S.i+1)+'</div>' +
+          '<div style="'+mono+';font-size:10.5px;letter-spacing:.06em;color:'+sColor+'">'+status+'</div>' +
+        '</div>' +
+        '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:22px;line-height:1.42;font-weight:400;letter-spacing:-.012em;margin:0 0 22px;text-wrap:pretty">'+esc(q.question)+'</h2>' +
+        figura(q, 'qfig') +
+        '<div style="display:flex;flex-direction:column;gap:9px">'+opts+'</div>' + expl +
+        (reveal ? chatBox(q, ans===q.correctIndex) : '') +
+      '</article>' + warn +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px">' +
+        '<button type="button" data-act="prev" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:12px 18px;font-size:14px;cursor:pointer;transition:border-color .15s ease,color .15s ease;color:'+(S.i===0?'#c4bfb4':'#121a2b')+';pointer-events:'+(S.i===0?'none':'auto')+'">← Anterior</button>' +
+        '<div style="display:flex;align-items:center;gap:8px">' +
+          (early ? '<button type="button" data-act="finish" class="h-ink" style="background:none;border:0;padding:12px 6px;'+mono+';font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8578;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Finalizar</button>' : '') +
+          '<button type="button" data-act="next" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:12px 22px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">'+(last?'Finalizar':'Próxima →')+'</button>' +
+        '</div></div></section>';
+}
+
+/* ── resultado + gabarito comentado ────────────────────────────────────────── */
+function reviewList(){
+  return S.order.map(function(q,n){
+    var a = S.answers[n], ok = a!==null && a===q.correctIndex;
+    return { idx:n, ok:ok, blank:a===null, q:q, a:a };
+  }).filter(function(r){
+    return S.filter==='all' || (S.filter==='wrong'&&!r.ok&&!r.blank) || (S.filter==='right'&&r.ok) || (S.filter==='blank'&&r.blank);
+  });
+}
+
+function renderResult(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var c = counts(), pct = c.total ? Math.round(c.hit/c.total*100) : 0;
+
+  var title='Precisa revisar', msg='Releia o material com atenção e refaça o quiz — as explicações abaixo cobrem cada erro.';
+  if (pct>=90)      { title='Domínio sólido';   msg='Desempenho excelente. Confira as explicações das que escaparam e siga em frente.'; }
+  else if (pct>=70) { title='Bom desempenho';   msg='Base consistente. Revise os pontos errados abaixo para fechar as lacunas.'; }
+  else if (pct>=50) { title='Meio do caminho';  msg='Você acertou o essencial, mas há lacunas. Comece pelo filtro de erradas.'; }
+
+  var stat = function(v,l,color){
+    return '<div style="background:#faf9f6;padding:14px 10px">' +
+      '<div style="'+mono+';font-size:19px;font-weight:500;color:'+color+'">'+v+'</div>' +
+      '<div style="'+mono+';font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a8578;margin-top:2px">'+l+'</div></div>';
+  };
+
+  var fdefs = [['all','Todas',c.total],['wrong','Erradas',c.miss],['right','Certas',c.hit],['blank','Em branco',c.blank]];
+  var filters = fdefs.map(function(f){
+    var on = S.filter===f[0];
+    return '<button type="button" data-act="filter" data-k="'+f[0]+'" class="h-line" style="border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer;transition:all .15s ease;border:1px solid '+(on?'#121a2b':'#ddd8ce')+';background:'+(on?'#121a2b':'transparent')+';color:'+(on?'#f5f3ef':'#5b6478')+'">'+f[1]+' '+f[2]+'</button>';
+  }).join('');
+
+  var list = reviewList();
+  var allOpen = list.length>0 && list.every(function(r){ return S.open[r.idx]; });
+
+  var cards = list.map(function(r){
+    var numBg='#f0ede7', numFg='#8a8578';
+    if (!r.blank) { if (r.ok) { numBg='#e3f0e8'; numFg='#1f5c3e'; } else { numBg='#fbe6e2'; numFg='#8f2f25'; } }
+    var open = !!S.open[r.idx];
+    var body = '';
+    if (open) {
+      var opts = r.q.options.map(function(text,n){
+        var isC = n===r.q.correctIndex, isMine = n===r.a;
+        var bd='#eeebe4', bg='#fbfaf8', fg='#5b6478', bBg='#f0ede7', bFg='#8a8578', tag='', tBg='', tFg='';
+        if (isC)            { bd='#bcdcc9'; bg='#eef7f1'; fg='#1f5c3e'; bBg='#2e7d55'; bFg='#fff'; tag='Correta'; tBg='#d9ede1'; tFg='#1f5c3e'; }
+        if (isMine && !isC) { bd='#eec4bd'; bg='#fdf0ee'; fg='#8f2f25'; bBg='#c04437'; bFg='#fff'; tag='Sua resposta'; tBg='#f7ddd8'; tFg='#8f2f25'; }
+        if (isMine && isC)  { tag='Sua resposta ✓'; }
+        return '<div style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:11px;font-size:14px;line-height:1.5;border:1px solid '+bd+';background:'+bg+';color:'+fg+'">' +
+          '<span style="flex-shrink:0;width:21px;height:21px;border-radius:6px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:10.5px;font-weight:600;background:'+bBg+';color:'+bFg+'">'+LETTERS[n]+'</span>' +
+          '<span style="flex:1;min-width:0;text-wrap:pretty">'+esc(text)+'</span>' +
+          (tag ? '<span style="flex-shrink:0;'+mono+';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;margin-top:1px;background:'+tBg+';color:'+tFg+'">'+tag+'</span>' : '') +
+          '</div>';
+      }).join('');
+      body = '<div style="padding:2px 15px 18px;animation:qDrawer .2s ease">' +
+        '<div style="height:1px;background:#eeebe4;margin:0 0 16px"></div>' +
+        '<p style="font-family:\'Newsreader\',Georgia,serif;font-size:18px;line-height:1.5;margin:0 0 16px;text-wrap:pretty">'+esc(r.q.question)+'</p>' +
+        figura(r.q) +
+        '<div style="display:flex;flex-direction:column;gap:7px">'+opts+'</div>' +
+        '<div style="margin-top:16px;padding:14px 16px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 11px 11px 0">' +
+          '<div style="'+mono+';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:7px">Por quê</div>' +
+          '<p style="margin:0;font-size:14px;line-height:1.65;color:#39404f;text-wrap:pretty">'+esc(r.q.explanation)+'</p></div>' +
+        '<button type="button" data-act="jump" data-n="'+r.idx+'" style="margin-top:14px;background:none;border:0;padding:0;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#2b57cc;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Abrir no quiz →</button></div>';
+    }
+    return '<div style="background:#fff;border:1px solid '+(open?'#c9c3b6':'#e4e0d8')+';border-radius:14px;overflow:hidden;transition:border-color .15s ease">' +
+      '<button type="button" data-act="toggle" data-n="'+r.idx+'" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:14px 15px;cursor:pointer">' +
+        '<span style="flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:12px;font-weight:600;background:'+numBg+';color:'+numFg+'">'+pad(r.idx+1)+'</span>' +
+        '<span style="flex:1;min-width:0;font-size:14px;line-height:1.45;color:#39404f;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">'+esc(r.q.question)+'</span>' +
+        '<span style="flex-shrink:0;'+mono+';font-size:16px;color:#8a8578;width:16px;text-align:center">'+(open?'−':'+')+'</span>' +
+      '</button>' + body + '</div>';
+  }).join('');
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:34px 0 0;animation:qFade .3s ease">' +
+      '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:14px">Resultado</div>' +
+      '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:36px;line-height:1.12;font-weight:400;letter-spacing:-.025em;margin:0 0 8px">'+title+'</h2>' +
+      '<p style="font-size:15px;line-height:1.6;color:#5b6478;margin:0 0 24px;max-width:48ch;text-wrap:pretty">'+msg+'</p>' +
+      '<div style="height:8px;border-radius:99px;background:#e4e0d8;overflow:hidden;margin-bottom:10px">' +
+        '<div style="height:100%;border-radius:99px;background:#121a2b;transition:width .7s cubic-bezier(.22,1,.36,1);width:'+pct+'%"></div></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e4e0d8;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden;margin-bottom:34px">' +
+        stat(c.hit,'Certas','#2e7d55')+stat(c.miss,'Erradas','#c04437')+stat(c.blank,'Branco','#8a8578')+stat(pct+'%','Aproveit.','#2b57cc') +
+      '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">' +
+        '<h3 style="font-family:\'Newsreader\',Georgia,serif;font-size:22px;font-weight:500;letter-spacing:-.015em;margin:0">Gabarito comentado</h3>' +
+        '<button type="button" data-act="toggleAll" class="h-ink" style="background:none;border:0;padding:6px 0;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;text-decoration:underline;text-underline-offset:3px">'+(allOpen?'Recolher tudo':'Expandir tudo')+'</button>' +
+      '</div>' +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px">'+filters+'</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">'+cards+'</div>' +
+      (list.length===0 ? '<div style="padding:38px 16px;text-align:center;color:#8a8578;font-size:14px;border:1px dashed #ddd8ce;border-radius:14px">Nenhuma questão neste filtro.</div>' : '') +
+      '<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:28px;padding-top:24px;border-top:1px solid #e4e0d8">' +
+        '<button type="button" data-act="restart" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">Refazer o quiz</button>' +
+        '<button type="button" data-act="back" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Voltar às questões</button>' +
+        '<button type="button" data-act="resumo" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Ler o resumo</button>' +
+      '</div></section>';
+}
+
+/* ── render + eventos ──────────────────────────────────────────────────────── */
+
+/* ─── Tutor DeepSeek — só local, só quando a questão foi errada ──────────────
+   A chave vem de ../deepseek_key.js, que não existe na versão publicada: online
+   o arquivo dá 404, dsOn() vira false e o chat simplesmente não é renderizado.
+   O histórico fica em S.chat[idDaQuestao] e sobrevive ao re-render do stage. */
+var DS_MODEL = 'deepseek-flash';
+var DS_URL   = 'https://api.deepseek.com/chat/completions';
+var NLJS     = String.fromCharCode(10);
+var DS_MONO  = "font-family:'IBM Plex Mono',monospace";
+var DS_SANS  = "font-family:'IBM Plex Sans',system-ui,sans-serif";
+
+function dsOn(){ return typeof window.DEEPSEEK_KEY === 'string' && window.DEEPSEEK_KEY.length > 10; }
+
+
+/* ─── markdown do chat ───────────────────────────────────────────────────────
+   O modelo responde em markdown (**negrito**, listas, `codigo`, tabelas). O texto
+   vem de fora, entao a ordem importa: ESCAPA TUDO primeiro com esc() e so depois
+   aplica formatacao — assim nenhuma tag vinda da resposta vira HTML de verdade.
+   Como esc() ja trocou > por &gt;, a citacao casa com &gt; e nao com >.
+   Trechos de codigo saem de cena por um marcador NUL, que nao pode existir
+   no texto escapado, e voltam no fim — assim ` ` protege o que esta dentro. */
+function mdIn(t){
+  var Z = String.fromCharCode(0), codes = [];
+  t = t.replace(/`([^`]+)`/g, function(_, c){
+    codes.push(c);
+    return Z + 'c' + (codes.length - 1) + Z;
+  });
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  t = t.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  t = t.replace(/(^|[\s(])_([^_\n]+)_/g, '$1<em>$2</em>');
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener" style="color:#2b57cc">$1</a>');
+  return t.replace(new RegExp(Z + 'c([0-9]+)' + Z, 'g'), function(_, i){
+    return '<code style="' + DS_MONO + ';font-size:12px;background:#f2efe9;' +
+           'border-radius:4px;padding:1px 5px">' + codes[i] + '</code>';
+  });
+}
+
+function mdChat(txt){
+  var Z = String.fromCharCode(0);
+  var t = esc(String(txt == null ? '' : txt));
+  var blocos = [];
+  t = t.replace(/```[a-zA-Z]*\n?([\s\S]*?)```/g, function(_, c){
+    blocos.push(c.replace(/\n+$/, ''));
+    return Z + 'b' + (blocos.length - 1) + Z;
+  });
+
+  var linhas = t.split('\n'), out = [], lista = null, par = [];
+  function fechaLista(){ if (lista) { out.push('</' + lista + '>'); lista = null; } }
+  function fechaPar(){
+    if (par.length) { out.push('<p style="margin:0 0 9px">' + mdIn(par.join(' ')) + '</p>'); par = []; }
+  }
+  function fecha(){ fechaPar(); fechaLista(); }
+
+  for (var i = 0; i < linhas.length; i++){
+    var l = linhas[i], t2 = l.trim();
+    if (!t2) { fecha(); continue; }
+
+    var bl = t2.match(new RegExp('^' + Z + 'b([0-9]+)' + Z + '$'));
+    if (bl) {
+      fecha();
+      out.push('<pre style="margin:0 0 9px;padding:9px 11px;background:#f7f6f2;border-radius:9px;' +
+               'overflow-x:auto;' + DS_MONO + ';font-size:12px;line-height:1.5">' + blocos[bl[1]] + '</pre>');
+      continue;
+    }
+
+    // tabela: linha com | ... | seguida da separadora | --- | --- |
+    if (t2.charAt(0) === '|' && i + 1 < linhas.length && /^\|[\s:|-]+\|$/.test(linhas[i+1].trim())) {
+      fecha();
+      var celulas = function(linha){
+        return linha.trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return mdIn(c.trim()); });
+      };
+      var cab = celulas(t2), corpo = [];
+      i += 2;
+      while (i < linhas.length && linhas[i].trim().charAt(0) === '|') { corpo.push(celulas(linhas[i].trim())); i++; }
+      i--;
+      var cel = 'padding:5px 9px;border-bottom:1px solid #eae6de;text-align:left;vertical-align:top';
+      out.push('<div style="overflow-x:auto;margin:0 0 9px">' +
+        '<table style="border-collapse:collapse;font-size:12.5px;width:100%">' +
+        '<thead><tr>' + cab.map(function(c){ return '<th style="' + cel + ';font-weight:600">' + c + '</th>'; }).join('') + '</tr></thead>' +
+        '<tbody>' + corpo.map(function(r){
+          return '<tr>' + r.map(function(c){ return '<td style="' + cel + '">' + c + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>');
+      continue;
+    }
+
+    var h = t2.match(/^#{1,6}\s+(.*)$/);
+    if (h) {
+      fecha();
+      out.push('<div style="font-weight:600;color:#121a2b;margin:11px 0 5px">' + mdIn(h[1]) + '</div>');
+      continue;
+    }
+
+    if (/^(---+|\*\*\*+)$/.test(t2)) {
+      fecha();
+      out.push('<hr style="border:0;border-top:1px solid #eae6de;margin:11px 0">');
+      continue;
+    }
+
+    var cit = t2.match(/^&gt;\s?(.*)$/);
+    if (cit) {
+      fecha();
+      out.push('<div style="margin:0 0 9px;padding:7px 11px;border-left:2.5px solid #c9d6f7;' +
+               'background:#f7f9fe;border-radius:0 7px 7px 0">' + mdIn(cit[1]) + '</div>');
+      continue;
+    }
+
+    var mUl = t2.match(/^[-*•]\s+(.*)$/);
+    var mOl = t2.match(/^\d+[.)]\s+(.*)$/);
+    if (mUl || mOl) {
+      var tipo = mUl ? 'ul' : 'ol';
+      fechaPar();
+      if (lista !== tipo) {
+        fechaLista();
+        out.push('<' + tipo + ' style="margin:0 0 9px;padding-left:19px">');
+        lista = tipo;
+      }
+      out.push('<li style="margin:3px 0">' + mdIn((mUl || mOl)[1]) + '</li>');
+      continue;
+    }
+
+    fechaLista();
+    par.push(t2);
+  }
+  fecha();
+  return out.join('');
+}
+
+function msgHTML(m){
+  if (m.role === 'user')
+    return '<div style="margin:0 0 10px;text-align:right">' +
+      '<span style="display:inline-block;max-width:88%;text-align:left;background:#f2efe9;' +
+      'border-radius:12px 12px 3px 12px;padding:9px 12px;font-size:13.5px;line-height:1.6;' +
+      'color:#39404f;text-wrap:pretty">' + esc(m.content) + '</span></div>';
+  return '<div style="margin:0 0 12px">' +
+    '<div style="' + DS_MONO + ';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;' +
+    'color:#2b57cc;margin-bottom:4px">DeepSeek</div>' +
+    '<div style="font-size:13.5px;line-height:1.65;color:#39404f;text-wrap:pretty">' +
+    mdChat(m.content) + '</div></div>';
+}
+
+function chatBox(q, acertou){
+  if (!dsOn()) return '';
+  var chamada = acertou ? 'Quer ir mais fundo?' : 'Ainda com dúvida?';
+  var dica = acertou ? 'Por que as outras estão erradas?' : 'Por que a que eu marquei está errada?';
+  var hist = (S.chat[q.id] || []).map(msgHTML).join('');
+  return '<div id="ds" data-qid="' + q.id + '" style="margin-top:14px;border:1px solid #e4e0d8;' +
+      'border-radius:14px;background:#fff;overflow:hidden;animation:qFade .26s ease">' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:11px 15px;' +
+        'border-bottom:1px solid #f0ede6;background:#faf9f6">' +
+        '<span style="' + DS_MONO + ';font-size:10px;letter-spacing:.16em;text-transform:uppercase;' +
+        'color:#2b57cc">' + chamada + '</span>' +
+        '<span style="font-size:12px;color:#8a8578">pergunte ao DeepSeek</span></div>' +
+      '<div id="dsLog" style="max-height:280px;overflow-y:auto;padding:' + (hist ? '12px 15px' : '0') + '">' +
+        hist + '</div>' +
+      '<div style="display:flex;gap:8px;padding:11px 12px;border-top:1px solid #f0ede6">' +
+        '<input id="dsIn" type="text" autocomplete="off" ' +
+          'placeholder="' + dica + '" ' +
+          'style="flex:1;min-width:0;border:1px solid #e4e0d8;border-radius:10px;padding:10px 12px;' +
+          'font-size:13.5px;' + DS_SANS + ';color:#121a2b;background:#fff;outline:none">' +
+        '<button type="button" data-act="dsSend" class="h-darkflat" style="flex-shrink:0;' +
+          'background:#121a2b;color:#f5f3ef;border:0;border-radius:10px;padding:10px 16px;' +
+          'font-size:13px;font-weight:500;cursor:pointer;transition:background .16s ease">Enviar</button>' +
+      '</div></div>';
+}
+
+function dsContexto(q, ans){
+  var alts = q.options.map(function(o, n){ return LETTERS[n] + ') ' + o; }).join(NLJS);
+  return 'Questao: ' + q.question + NLJS + alts + NLJS +
+    'Resposta correta: ' + LETTERS[q.correctIndex] + ') ' + q.options[q.correctIndex] + NLJS +
+    'O estudante marcou: ' + (ans === null ? 'nada' : LETTERS[ans] + ') ' + q.options[ans]) + NLJS +
+    'Explicacao que ele ja tem: ' + q.explanation;
+}
+
+A.dsSend = function(){
+  var box = document.getElementById('ds');
+  if (!box || !dsOn() || box.getAttribute('data-busy')) return;
+  var input = document.getElementById('dsIn'), log = document.getElementById('dsLog');
+  var texto = (input.value || '').trim();
+  if (!texto) return;
+
+  var qid = parseInt(box.getAttribute('data-qid'), 10), q = null, ans = null;
+  for (var i = 0; i < S.order.length; i++)
+    if (S.order[i].id === qid) { q = S.order[i]; ans = S.answers[i]; }
+  if (!q) return;
+
+  S.chat[qid] = S.chat[qid] || [];
+  S.chat[qid].push({ role:'user', content:texto });
+  input.value = '';
+  log.style.padding = '12px 15px';
+  log.insertAdjacentHTML('beforeend', msgHTML({ role:'user', content:texto }));
+  log.insertAdjacentHTML('beforeend',
+    '<div><div style="' + DS_MONO + ';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;' +
+    'color:#2b57cc;margin-bottom:4px">DeepSeek</div>' +
+    '<div id="dsTxt" style="font-size:13.5px;line-height:1.65;color:#8a8578;' +
+    'text-wrap:pretty">pensando…</div></div>');
+  log.scrollTop = log.scrollHeight;
+  box.setAttribute('data-busy', '1');
+
+  var acertou = (ans === q.correctIndex);
+  var situacao = acertou
+    ? 'Voce e um tutor de medicina. O estudante do 7o semestre ACERTOU esta questao, mas ficou com uma duvida. '
+    : 'Voce e um tutor de medicina. O estudante do 7o semestre ERROU esta questao. ';
+  var msgs = [
+    { role:'system', content: situacao +
+      'Responda em portugues do Brasil, direto ao ponto, no maximo 150 palavras. ' +
+      'Traga o dado concreto (valor, criterio, mecanismo) em vez de generalidade. ' +
+      'Nao repita a explicacao que ele ja tem; foque na duvida que ele trouxe.' },
+    { role:'user', content: dsContexto(q, ans) }
+  ];
+  var h = S.chat[qid];
+  for (var j = 0; j < h.length; j++) msgs.push({ role:h[j].role, content:h[j].content });
+
+  dsStream(msgs, function(txt, fim, erro){
+    var el = document.getElementById('dsTxt');
+    if (!el) { box.removeAttribute('data-busy'); return; }
+    if (erro) { el.style.color = '#c04437'; el.textContent = erro; box.removeAttribute('data-busy'); return; }
+    el.style.color = '#39404f';
+    el.innerHTML = mdChat(txt);
+    var lg = document.getElementById('dsLog'); if (lg) lg.scrollTop = lg.scrollHeight;
+    if (fim) { el.removeAttribute('id'); S.chat[qid].push({ role:'assistant', content:txt }); box.removeAttribute('data-busy'); }
+  });
+};
+
+function dsStream(messages, cb){
+  var acc = '';
+  fetch(DS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + window.DEEPSEEK_KEY },
+    body: JSON.stringify({ model:DS_MODEL, messages:messages, stream:true, max_tokens:1200, temperature:0.3 })
+  }).then(function(r){
+    if (!r.ok) return r.text().then(function(t){
+      throw new Error(
+        r.status === 401 ? 'Chave recusada (401). Confira o deepseek_key.js.' :
+        r.status === 402 ? 'Sem saldo na conta DeepSeek (402).' :
+        r.status === 429 ? 'Limite de uso atingido (429). Tente daqui a pouco.' :
+        'Erro ' + r.status + ': ' + String(t).slice(0, 120));
+    });
+    var reader = r.body.getReader(), dec = new TextDecoder(), buf = '';
+    (function pump(){
+      return reader.read().then(function(res){
+        if (res.done) { cb(acc || '(resposta vazia)', true); return; }
+        buf += dec.decode(res.value, { stream:true });
+        var linhas = buf.split(NLJS);
+        buf = linhas.pop();
+        for (var i = 0; i < linhas.length; i++){
+          var l = linhas[i].trim();
+          if (l.indexOf('data:') !== 0) continue;
+          var carga = l.slice(5).trim();
+          if (carga === '[DONE]') continue;
+          try {
+            var d = JSON.parse(carga).choices[0].delta;
+            if (d && d.content) { acc += d.content; cb(acc, false); }
+          } catch (_){}
+        }
+        return pump();
+      });
+    })();
+  }).catch(function(e){
+    cb('', true, 'Nao consegui falar com o DeepSeek: ' + (e && e.message ? e.message : e));
+  });
+}
+
+function render(){
+  renderHeader();
+  if (S.view === 'home')        renderHome();
+  else if (S.view === 'resumo') renderResumo();
+  else if (S.finished)          renderResult();
+  else                          renderQuestion();
+}
+
+/* lightbox: clique em qualquer figura amplia */
+document.addEventListener('click', function(e){
+  var lb = document.getElementById('lb');
+  if (e.target.closest('#lb')) { lb.className = ''; return; }
+  var img = e.target.closest('.fig img');
+  if (img) { lb.firstElementChild.src = img.src; lb.className = 'on'; }
+});
+window.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') document.getElementById('lb').className = '';
+});
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if (!b) return;
+  var act = b.getAttribute('data-act'), n = parseInt(b.getAttribute('data-n'),10), k = b.getAttribute('data-k');
+  if (act==='pick'||act==='jump'||act==='toggle') A[act](n);
+  else if (act==='filter') A.filter(k);
+  else if (A[act]) A[act]();
+});
+
+window.addEventListener('keydown', function(e){
+  if (S.view!=='quiz' || !S.started || S.finished) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag==='INPUT' || tag==='TEXTAREA' || (t && t.isContentEditable)) return;
+  if (e.metaKey||e.ctrlKey||e.altKey) return;
+  if (e.key==='ArrowRight')     { e.preventDefault(); A.go(S.i+1); }
+  else if (e.key==='ArrowLeft') { e.preventDefault(); A.go(S.i-1); }
+  else if (e.key==='Enter')     { e.preventDefault(); A.next(); }
+  else if (/^[1-6]$/.test(e.key)) {
+    var n = parseInt(e.key,10)-1;
+    if (n < S.order[S.i].options.length) A.pick(n);
+  }
+});
+
+render();
+</script>
+</body>
+</html>

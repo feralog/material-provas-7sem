@@ -353,6 +353,19 @@ def rever():
         print("  revisao_%s.html  %s%s" % (pid, resumo[0].strip() if resumo else "",
                                           (" · " + figs[0].strip().split(" (em ")[0]) if figs else ""))
 
+    # BaseProvaSCA: banco no estilo das provas antigas de SCA III, com página e fila próprias
+    base = RAIZ / "BaseProvaSCA" / "aula_base_prova_sca.json"
+    if base.exists() and (QUIZZES / ("quiz_%s.html" % snake(json.loads(base.read_text(encoding="utf-8"))["titulo"]))).exists():
+        cmd = [PY, str(FECHAMENTO), str(base), "--fonte", str(RAIZ),
+               "--titulo", "BaseProvaSCA", "--eyebrow", "SCA III · estilo das provas antigas",
+               "--chave", "baseprovasca", "--voltar", "../plano.html|Plano de estudo",
+               "--saida", str(REVISAO / "revisao_baseprovasca.html")]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                           env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
+        if r.returncode:
+            sys.exit("falhou a BaseProvaSCA:\n%s%s" % (r.stdout, r.stderr))
+        print("  revisao_baseprovasca.html")
+
     # figuras das questoes: Revisao/img/<hash>.jpg, compartilhadas entre as provas.
     # Some do disco a que nenhuma pagina de revisao cita mais (figura trocada no banco).
     pasta = REVISAO / "img"
@@ -673,6 +686,11 @@ def montar(bc):
             nq = len(json.loads((RAIZ / "_scripts" / "continuo_ped.json").read_text(encoding="utf-8")))
         botoes.append('<a class="cb" href="%s#continuo" data-dia="%s"><b>%s</b><span>%s · %d questões</span></a>'
                       % (e(rev(pid)), pv["data"], e(pv["sigla"]), e({"sai": "6 áreas", "ped": "Pediatria", "go": "GO", "mfc": "MFC"}.get(pid, "")), nq))
+    base = RAIZ / "BaseProvaSCA" / "aula_base_prova_sca.json"
+    if (REVISAO / "revisao_baseprovasca.html").exists() and base.exists():
+        nb = len(json.loads(base.read_text(encoding="utf-8"))["questoes"])
+        botoes.append('<a class="cb" href="Revisao/revisao_baseprovasca.html#continuo" data-dia="%s"><b>BaseProvaSCA</b>'
+                      '<span>estilo das provas antigas · %d questões</span></a>' % (PROVAS["ped"]["data"], nb))
     if botoes:
         como += ('\n<div class="atalhos cont"><div class="at-h">Quiz contínuo</div>'
                  '<p class="at-txt">Escolha a prova e responda uma questão atrás da outra, com a resposta na hora, '

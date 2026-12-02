@@ -342,6 +342,8 @@ def rever():
                "--eyebrow", "%s · prova em %s" % (pv["nome"], fmt(pv["data"])),
                "--chave", pid, "--voltar", "../plano.html|Plano de estudo",
                "--saida", str(REVISAO / ("revisao_%s.html" % pid))]
+        if pid == "ped":    # contínuo de PED: só questões de caso clínico / raciocínio
+            cmd += ["--continuo-ids", str(RAIZ / "_scripts" / "continuo_ped.json")]
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                            env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
         if r.returncode:
@@ -667,6 +669,8 @@ def montar(bc):
         if not tem_rev(pid):
             continue
         nq = sum(b["q"] for b in bc.values() if b["pasta"] in pv["pastas"])
+        if pid == "ped":
+            nq = len(json.loads((RAIZ / "_scripts" / "continuo_ped.json").read_text(encoding="utf-8")))
         botoes.append('<a class="cb" href="%s#continuo" data-dia="%s"><b>%s</b><span>%s · %d questões</span></a>'
                       % (e(rev(pid)), pv["data"], e(pv["sigla"]), e({"sai": "6 áreas", "ped": "Pediatria", "go": "GO", "mfc": "MFC"}.get(pid, "")), nq))
     if botoes:

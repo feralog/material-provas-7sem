@@ -244,7 +244,8 @@ DIAS = [
     ]),
     ("2026-12-13", "AVI: simulado integrado dos quatro módulos", None, [
         S(AVI, 60, 120, 150, "avi", "Simulado AVI — 60 casos clínicos integrados",
-          nota="15 por módulo (SAI, SCA, SM, MC), cada caso puxando outro módulo; 2 min por questão, sem consulta"),
+          nota="15 por módulo (SAI, SCA, SM, MC), cada caso puxando outro módulo; 2 min por questão, sem consulta",
+          quiz="simulado_avi_completo"),
         F(30, "avi"),
     ]),
     ("2026-12-14", "Manhã da AVI: só a fila de erros", "Avaliação Integrada às 13:30", [
@@ -614,6 +615,15 @@ def montar(bc):
                     atalhos.append(dict(pid=pid, dia=dia, rot=i["rotulo"].split(" — ")[0], href=href,
                                         n=i["n"], tempo=i["tempo"],
                                         ref="%s-%s-%s" % (dia, pid, snake(i["rotulo"]))))
+                # as mesmas questões no quiz padrão: abre direto (#quiz), correção na hora, sem cronômetro
+                qz = i.get("quiz")
+                if qz and (QUIZZES / ("quiz_%s.html" % qz)).exists():
+                    usados[pid].add(qz)
+                    hq = "Quizzes/quiz_%s.html#quiz" % qz
+                    acts.append('<a href="%s">Quiz com correção na hora</a>' % e(hq))
+                    atalhos.append(dict(pid=pid, dia=dia, rot=i["rotulo"].split(" — ")[0] + " · quiz", href=hq,
+                                        n=i["n"], tempo=0, info="%d questões · correção na hora" % i["n"],
+                                        ref="%s-%s-%s-quiz" % (dia, pid, snake(i["rotulo"]))))
             else:
                 acts.append('<span class="off">em preparo</span>')
         elif modo == "F":
@@ -723,8 +733,9 @@ def montar(bc):
         if not dele:
             continue
         links = "".join(
-            '<a class="at" href="%s" data-ref="%s"><b>%s</b><span>%s · %d questões · %d min</span></a>'
-            % (e(a["href"]), e(a["ref"]), e(a["rot"]), fmt_dia(a["dia"]), a["n"], a["tempo"]) for a in dele)
+            '<a class="at" href="%s" data-ref="%s"><b>%s</b><span>%s · %s</span></a>'
+            % (e(a["href"]), e(a["ref"]), e(a["rot"]), fmt_dia(a["dia"]),
+               e(a.get("info") or "%d questões · %d min" % (a["n"], a["tempo"]))) for a in dele)
         linhas.append('<div class="at-pv"><div class="at-s">%s · prova %s</div><div class="at-ls">%s</div></div>'
                       % (e(pv["sigla"]), fmt_dia(pv["data"]), links))
     if linhas:

@@ -729,7 +729,9 @@ window.addEventListener('keydown', function(e){
   }
 });
 
-render();
+/* "#quiz" no endereço abre direto nas questões, sem a tela Quiz/Resumo
+   (o plano usa isso no simulado AVI em formato de quiz) */
+if (typeof location !== 'undefined' && location.hash === '#quiz') A.start(); else render();
 </script>
 </body>
 </html>

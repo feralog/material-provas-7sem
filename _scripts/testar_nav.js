@@ -93,4 +93,34 @@ ok(/data-act="start"/.test(stage()) && !/data-act="retomar"/.test(stage()),
    'quiz zerado ainda aparece como em andamento');
 console.log('  ok  quiz zerado volta a oferecer Comecar');
 
+// 8) "#quiz" no endereco abre direto nas questoes, ja embaralhadas (quiz montado antes disso: pula)
+if (/location\.hash === '#quiz'/.test(js)) {
+  const els2 = {};
+  const mk2 = (id) => els2[id] || (els2[id] = {
+    id, innerHTML: '', textContent: id === 'resumoSrc' ? resumo : '',
+    className: '', value: '', style: {}, attrs: {}, firstElementChild: { src: '' },
+    setAttribute(k, v) { this.attrs[k] = v; },
+    getAttribute(k) { return this.attrs[k] !== undefined ? this.attrs[k] : null; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    insertAdjacentHTML(_, h) { this.innerHTML += h; },
+  });
+  const c2 = {
+    window: { scrollTo() {}, addEventListener() {} },
+    document: { addEventListener() {}, getElementById: mk2 },
+    location: { protocol: comoArquivo ? 'file:' : 'https:', hash: '#quiz' },
+    console, JSON, Math, String, Array, Object, parseInt, isNaN, setTimeout,
+  };
+  c2.globalThis = c2;
+  vm.createContext(c2);
+  vm.runInContext(js, c2);
+  ok(c2.S.view === 'quiz' && c2.S.started && !c2.S.finished, '#quiz nao abriu direto nas questoes');
+  ok(c2.S.order.length === c2.QUIZ.length && c2.S.i === 0, '#quiz nao trouxe todas as questoes desde a primeira');
+  ok(/data-act="sair"/.test(els2['hdr'].innerHTML), '#quiz abriu sem o botao Sair');
+  if (c2.QUIZ.length >= 20) {
+    const emA = c2.S.order.filter(q => q.correctIndex === 0).length / c2.S.order.length;
+    ok(emA < 0.5, '#quiz: correta em A em ' + Math.round(emA * 100) + '% — alternativas nao embaralhadas');
+  }
+  console.log('  ok  #quiz abre direto nas ' + c2.S.order.length + ' questoes, embaralhadas');
+}
+
 console.log('PASSOU  ' + arquivo + (comoArquivo ? '  [file://]' : '  [https]'));

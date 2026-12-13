@@ -53,7 +53,11 @@ PROVAS = {
            "pastas": ["GO"], "simulados": "Simulados/aula_simulado_go.json", "detalhe": "Ginecologia e Obstetrícia"},
     "mfc": {"sigla": "MC VII", "nome": "Medicina e Comunidade VII", "data": "2026-12-10",
             "pastas": ["MFC"], "simulados": "Simulados/aula_simulado_mfc.json", "detalhe": "Medicina de Família e Comunidade — todo o material é de referência"},
+    "avi": {"sigla": "AVI", "nome": "Avaliação Integrada", "data": "2026-12-14",
+            "pastas": [], "simulados": "Simulados/aula_simulado_avi_*.json",
+            "detalhe": "SAI · SCA · SM · MC — 30 questões, todas em caso clínico"},
 }
+AVI = ["simulado_avi_sai", "simulado_avi_sca", "simulado_avi_sm", "simulado_avi_mc"]
 
 # Temas que vieram DEPOIS da AVC 2 (aula dada, nunca cobrada em prova)
 NOVAS = {
@@ -238,6 +242,15 @@ DIAS = [
           nota="como na prova: 60 min, sem consulta; depois leia a explicação de cada erro"),
         F(30, "mfc"),
     ]),
+    ("2026-12-13", "AVI: simulado integrado dos quatro módulos", None, [
+        S(AVI, 60, 120, 150, "avi", "Simulado AVI — 60 casos clínicos integrados",
+          nota="15 por módulo (SAI, SCA, SM, MC), cada caso puxando outro módulo; 2 min por questão, sem consulta"),
+        F(30, "avi"),
+    ]),
+    ("2026-12-14", "Manhã da AVI: só a fila de erros", "Avaliação Integrada às 13:30", [
+        F(40, "avi", nota="o que você errou no simulado AVI, até acertar 2 vezes seguidas"),
+        P(15, "avi"),
+    ]),
 ]
 
 SOBRAR = {
@@ -246,6 +259,7 @@ SOBRAR = {
     "ped": ["simulado", "revisao_global_de_pediatria"],
     "go": [],
     "mfc": [],
+    "avi": [],
 }
 
 PEGADINHAS = {
@@ -288,6 +302,10 @@ PEGADINHAS = {
         "<b>Internação involuntária</b> — comunicada ao Ministério Público em 72 h (Lei 10.216/2001); na dependência química (Lei 13.840/2019) dura no máximo 90 dias.",
         "<b>Tiamina</b> no etilista — antes ou junto da glicose, sem atrasar a correção da hipoglicemia.",
         "<b>Câncer de próstata</b> — o Ministério da Saúde e o INCA não recomendam rastreio populacional; é decisão compartilhada.",
+    ],
+    "avi": [
+        "A AVI mistura os quatro módulos: as pegadinhas de <a href=\"#peg-sai\">SAI III</a>, <a href=\"#peg-ped\">SCA III</a>, <a href=\"#peg-go\">SM III</a> e <a href=\"#peg-mfc\">MC VII</a> continuam valendo.",
+        "Caso integrado: leia a pergunta antes do caso. O enunciado traz dados de dois módulos, mas a pergunta cobra um só; o outro costuma servir de distrator.",
     ],
 }
 
@@ -679,8 +697,8 @@ def montar(bc):
     # quiz contínuo: um botão por prova, abre a página de revisão em #continuo
     botoes = []
     for pid, pv in PROVAS.items():
-        if not tem_rev(pid):
-            continue
+        if not tem_rev(pid) or not pv["pastas"]:
+            continue        # AVI só tem simulados, que o contínuo deixa de fora
         nq = sum(b["q"] for b in bc.values() if b["pasta"] in pv["pastas"])
         if pid == "ped":
             nq = len(json.loads((RAIZ / "_scripts" / "continuo_ped.json").read_text(encoding="utf-8")))

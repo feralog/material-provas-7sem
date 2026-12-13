@@ -1,0 +1,173 @@
+{
+ "titulo": "Simulado AVI · MC",
+ "eyebrow": "Avaliação Integrada · simulado · foco em MC",
+ "subtitulo": "Quinze casos clínicos de MC que puxam outros módulos",
+ "intro": "Parte do simulado da Avaliação Integrada: 15 casos clínicos inéditos com a pergunta central em Medicina e Comunidade VII (medicina de família e comunidade e políticas do SUS), integrando dados de outros módulos do semestre.",
+ "questoes": [
+  {
+   "question": "Uma venezuelana de 22 anos, gestante de 24 semanas, chegou há duas semanas ao município pela interiorização da Operação Acolhida. Não tem nenhum documento brasileiro, nunca fez pré-natal e teme ser deportada se procurar o serviço. A agente comunitária a leva à UBS do território. Qual é a conduta da equipe?",
+   "options": [
+    "Cadastrar na equipe, emitir o Cartão SUS sem exigir documento e iniciar o pré-natal hoje, com testes rápidos",
+    "Orientar a regularização na Polícia Federal e abrir o cadastro na UBS somente depois, com o protocolo em mãos",
+    "Encaminhar ao pré-natal de alto risco do hospital por ser migrante, dispensando o seguimento na UBS",
+    "Fazer só o acolhimento hoje e adiar exames e testes rápidos até que ela apresente documento de identidade"
+   ],
+   "correctIndex": 0,
+   "explanation": "A saúde é direito universal e independe de nacionalidade ou situação migratória: a falta de documento não impede o cadastro, o Cartão SUS nem o atendimento. A equipe não faz fiscalização migratória, e denunciar ou condicionar o cuidado à regularização afasta a gestante do serviço. Ser migrante, por si, não é critério de alto risco; o pré-natal começa já, com testes rápidos de HIV, sífilis e hepatites, e tradução quando houver barreira de língua."
+  },
+  {
+   "question": "Um menino haitiano de 3 anos chegou ao Brasil há um mês e mora em uma ocupação do território da UBS. A mãe, que fala pouco português, não tem comprovante de vacinas; a filha de 11 anos faz a tradução na consulta. Em relação ao esquema vacinal do menino, qual é a conduta?",
+   "options": [
+    "Considerá-lo não vacinado e iniciar o calendário conforme a idade, sem exigir documento, com intérprete adulto",
+    "Aguardar declaração do consulado do Haiti com as doses aplicadas antes de aplicar qualquer vacina do calendário",
+    "Aplicar apenas a vacina contra o sarampo, por ser o agravo de maior risco, e suspender as demais até a chegada dos registros",
+    "Dosar anticorpos contra as doenças do calendário para definir as vacinas que ele realmente precisa receber"
+   ],
+   "correctIndex": 0,
+   "explanation": "Sem comprovante, a dose não vale: a criança é considerada não vacinada e o calendário é iniciado ou completado conforme a idade, sem exigir documento nem sorologia. Esperar papel do país de origem mantém a criança desprotegida, e o surto de sarampo de 2018 mostrou o custo de coberturas baixas. A criança de 11 anos não deve servir de intérprete, porque a tradução expõe a menina a temas delicados; o ideal é intérprete profissional ou mediador cultural."
+  },
+  {
+   "question": "A equipe do Consultório na Rua aborda um homem de 41 anos que vive em situação de rua e relata tosse há cinco dias, suor noturno e emagrecimento. Ele não tem endereço nem telefone e diz que talvez não esteja no mesmo ponto na semana seguinte. Qual é a melhor conduta?",
+   "options": [
+    "Tratá-lo como sintomático respiratório já agora e colher o escarro na hora para teste rápido molecular e cultura",
+    "Aguardar a tosse completar três semanas para classificá-lo como sintomático respiratório e então colher o escarro",
+    "Marcar retorno na UBS com comprovante de endereço, para colher a baciloscopia de escarro em horário agendado",
+    "Prescrever antibiótico empírico para pneumonia por sete dias e reavaliar o caso se a tosse persistir depois disso"
+   ],
+   "correctIndex": 0,
+   "explanation": "Na população em situação de rua, sintomático respiratório é quem tem tosse de qualquer duração, e a incidência de tuberculose é dezenas de vezes maior que na população geral. Como pode não haver segundo encontro, o escarro é colhido no momento da identificação, com teste rápido molecular e cultura com teste de sensibilidade. Esperar três semanas ou exigir endereço repete barreiras de acesso, e o tratamento, se confirmado, será diretamente observado."
+  },
+  {
+   "question": "Uma mulher de 30 anos, surda desde o nascimento e usuária de Libras, vai à UBS com queixa de cefaleia frequente. Veio com a irmã ouvinte, que começa a responder por ela. Não há intérprete no momento, e a paciente lê português com dificuldade. Qual é a conduta mais adequada da equipe?",
+   "options": [
+    "Falar com a paciente, garantir intérprete de Libras ou profissional capacitado e registrar a anamnese",
+    "Conduzir a consulta com a irmã ouvinte, que conhece o caso e dispensa o intérprete de Libras na anamnese",
+    "Entregar um questionário escrito em português para ela preencher e discutir apenas o resultado com a irmã",
+    "Remarcar a consulta até que ela aprenda a leitura labial e a comunicação oral para ser atendida na UBS"
+   ],
+   "correctIndex": 0,
+   "explanation": "A Libras é meio legal de comunicação (Lei 10.436/2002), e o SUS deve garantir atendimento por profissional capacitado ou intérprete (Decreto 5.626/2005). Falar com o acompanhante em vez da paciente é capacitismo, tira a autonomia e a privacidade, e o consentimento é dela. Em surdos, o português escrito costuma ser segunda língua, então o questionário não resolve; exigir leitura labial transfere a barreira para a pessoa."
+  },
+  {
+   "question": "Um homem de 33 anos acompanha a esposa, gestante de 28 semanas, às consultas do pré-natal do parceiro. Na avaliação, bebe todos os dias, o AUDIT soma 17 pontos, não tem tremores nem sinais de abstinência, mantém o emprego e diz que quer diminuir o consumo. Qual é a abordagem mais adequada na APS?",
+   "options": [
+    "Intervenção breve com aconselhamento e monitoramento do consumo na UBS, com retornos programados",
+    "Encaminhamento imediato ao CAPS AD para avaliação diagnóstica de dependência e tratamento especializado",
+    "Orientação educativa sobre o baixo risco do uso, sem intervenção adicional nem retorno programado",
+    "Internação hospitalar breve para desintoxicação alcoólica supervisionada, com alta para a UBS depois"
+   ],
+   "correctIndex": 0,
+   "explanation": "O AUDIT de 16 a 19 pontos (zona III) indica intervenção breve, aconselhamento e monitoramento, que cabem na APS e respondem bem quando o paciente já quer reduzir. A avaliação diagnóstica de dependência e o tratamento especializado ficam para 20 pontos ou mais, ou para quem tem abstinência. A consulta do pré-natal do parceiro é uma boa oportunidade para o vínculo e para envolver a família no plano."
+  },
+  {
+   "question": "Um homem de 29 anos, com dois filhos vivos, procura a UBS para fazer vasectomia. A esposa é contra e se recusa a assinar qualquer autorização. Ele já usa preservativo e está decidido. Qual é a conduta correta da equipe?",
+   "options": [
+    "Garantir aconselhamento e a cirurgia após o prazo mínimo de 60 dias, sem exigir o consentimento da esposa",
+    "Exigir a autorização escrita da esposa, pois a esterilização masculina depende do consentimento do cônjuge",
+    "Negar o pedido, porque a vasectomia só é permitida a partir dos 35 anos, mesmo para quem tem filhos",
+    "Agendar a cirurgia para a mesma semana, já que ele cumpre o critério de dois filhos vivos e é maior de idade"
+   ],
+   "correctIndex": 0,
+   "explanation": "A Lei 14.443/2022 permite a esterilização voluntária a partir dos 21 anos ou com dois filhos vivos, exige prazo mínimo de 60 dias entre a manifestação da vontade e o procedimento e retirou a exigência de consentimento do cônjuge. O prazo existe para o aconselhamento sobre métodos reversíveis e a reflexão, então não se faz na mesma semana. Após a cirurgia, o casal usa outro método até o espermograma confirmar azoospermia."
+  },
+  {
+   "question": "Um homem negro de 52 anos, assintomático, sem história familiar de câncer de próstata, procura a UBS por iniciativa própria porque um colega foi diagnosticado e pede o exame de PSA. Ele tem hipertensão controlada e nunca fez rastreamento algum. Qual é a conduta mais adequada?",
+   "options": [
+    "Conversar sobre benefícios e danos do rastreamento em números absolutos e decidir junto, sem pedido automático",
+    "Solicitar PSA e toque retal anuais, pois a raça negra torna o rastreamento populacional uma recomendação do SUS",
+    "Recusar o exame de forma categórica, explicando que o rastreamento nunca traz benefício para nenhum homem",
+    "Encaminhar direto ao urologista da atenção especializada, que decide o pedido do exame e da biópsia"
+   ],
+   "correctIndex": 0,
+   "explanation": "O Ministério da Saúde e o INCA não recomendam rastreamento populacional com PSA, por causa do sobrediagnóstico, do sobretratamento (incontinência e disfunção erétil), dos falsos-positivos e das biópsias. Quando o homem assintomático pede o exame, a conduta é a decisão compartilhada, com benefícios e danos apresentados de forma clara. Recusar de forma autoritária ou pedir automaticamente são erros; o encaminhamento só cabe se houver sintoma ou toque alterado."
+  },
+  {
+   "question": "Uma mulher de 26 anos com deficiência intelectual leve é curatelada pelo pai, em curatela restrita a atos patrimoniais. Ela vem sozinha à UBS e diz que quer um método para não engravidar agora. O pai telefona exigindo que a equipe faça laqueadura. Qual é a conduta?",
+   "options": [
+    "Oferecer métodos reversíveis em linguagem acessível e respeitar a escolha dela; a curatela não alcança o corpo",
+    "Providenciar a laqueadura com autorização do pai, que é o curador e responde legalmente pelas decisões dela",
+    "Recusar qualquer método contraceptivo até que o juiz da curatela autorize de forma expressa o procedimento",
+    "Conversar apenas com o pai sobre o método a ser usado, por ela não ter capacidade de consentir nessa decisão"
+   ],
+   "correctIndex": 0,
+   "explanation": "A Lei Brasileira de Inclusão afirma que a deficiência não afeta a plena capacidade civil, inclusive para exercer direitos sexuais e reprodutivos, e veda a esterilização compulsória. A curatela é extraordinária e proporcional e alcança só atos patrimoniais e negociais: curador não autoriza laqueadura nem decide sobre a saúde dela. O consentimento livre e esclarecido é dela, com informação em formato acessível, e conversar só com o pai é capacitismo."
+  },
+  {
+   "question": "Uma menina de 2 anos tem paralisia cerebral espástica e foi encaminhada ao Centro Especializado em Reabilitação (CER), onde já iniciou fisioterapia. A mãe, única cuidadora, relata exaustão e dores lombares, e a vacinação da criança está atrasada. Qual deve ser o papel da equipe de Saúde da Família a partir de agora?",
+   "options": [
+    "Seguir como coordenadora do cuidado, com visita domiciliar, vacinas, puericultura e atenção à mãe cuidadora",
+    "Transferir o acompanhamento ao CER, mantendo na UBS apenas a renovação de receitas e atestados",
+    "Limitar-se às consultas de puericultura de rotina, deixando a reabilitação e a mãe sob responsabilidade do CER",
+    "Aguardar o diagnóstico etiológico fechado no CER para só então articular a estimulação e o apoio à família"
+   ],
+   "correctIndex": 0,
+   "explanation": "A Rede de Cuidados à Pessoa com Deficiência tem a APS como porta de entrada e coordenadora do cuidado: a equipe continua responsável quando a reabilitação começa, com acompanhamento longitudinal, visita domiciliar, vacinas e articulação com o CER e a eMulti. A criança precisa de todo o cuidado habitual, e o cuidador, quase sempre uma mulher da família, também é objeto de cuidado, por causa da sobrecarga. A estimulação precoce não espera diagnóstico etiológico."
+  },
+  {
+   "question": "Um lactente de 2 meses nasceu na maternidade do município, filho de refugiados sírios sem documentos brasileiros. A mãe leva o bebê à UBS para a primeira consulta de puericultura e teme que ele seja apátrida, porque os pais não têm certidões do país de origem. Qual é a orientação correta?",
+   "options": [
+    "Orientar o registro civil em cartório com a Declaração de Nascido Vivo, pois nascer no Brasil o torna brasileiro",
+    "Aguardar a regularização dos pais pela Polícia Federal para só então registrar o bebê e abrir o cartão de vacinas",
+    "Solicitar ao CONARE o reconhecimento da condição de apátrida do bebê, já que os pais não têm certidões da Síria",
+    "Registrar o bebê somente no consulado de origem, o que o torna sírio e dispensa o registro em cartório brasileiro"
+   ],
+   "correctIndex": 0,
+   "explanation": "O Brasil adota o critério do solo: toda criança nascida aqui é brasileira e não nasce apátrida, independentemente da situação migratória dos pais, e o registro em cartório parte da Declaração de Nascido Vivo. A puericultura e a vacinação seguem na UBS sem depender de documento, e a equipe pode ajudar a articular o registro com a assistência social. O CONARE trata de refúgio, e o reconhecimento de apatridia é procedimento próprio da Lei de Migração, que não se aplica a quem nasceu no Brasil."
+  },
+  {
+   "question": "Um lactente de 9 meses tem doença falciforme (resultado FS no teste do pezinho) e é acompanhado pela UBS e pelo hemocentro. A mãe o traz com febre de 39 °C há 3 horas; ele está ativo, mamando bem e corado, e ela garante que dá a penicilina profilática todos os dias. Qual é a conduta?",
+   "options": [
+    "Encaminhar imediatamente ao serviço de urgência para hemograma, hemocultura e antibiótico parenteral",
+    "Prescrever antitérmico e orientar retorno em 48 horas, pois a profilaxia com penicilina o protege de infecção grave",
+    "Prescrever amoxicilina por 7 dias e agendar reavaliação na UBS, já que ele está em bom estado geral",
+    "Solicitar hemograma e proteína C reativa na UBS e decidir sobre a conduta apenas quando os resultados saírem"
+   ],
+   "correctIndex": 0,
+   "explanation": "Na doença falciforme há asplenia funcional, e a febre é urgência: o risco de sepse fulminante por pneumococo existe mesmo com bom estado geral e mesmo com penicilina profilática. A criança precisa de avaliação imediata, hemocultura e antibiótico parenteral precoce, sem esperar exames na UBS. É a doença genética monogênica mais comum no Brasil e mais frequente na população negra, e o seguimento compartilhado inclui vacinas do CRIE e hidroxiureia quando indicada."
+  },
+  {
+   "question": "Uma idosa de 71 anos queixa-se de tontura rotatória que dura menos de 1 minuto, desencadeada ao deitar e ao virar na cama, há uma semana. Não tem perda auditiva, zumbido nem déficit neurológico, e já caiu uma vez. A manobra de Dix-Hallpike provoca nistagmo torcional após latência, que cessa em segundos. Qual é a conduta?",
+   "options": [
+    "Realizar a manobra de Epley no consultório e orientar sobre recorrência e prevenção de quedas",
+    "Prescrever betaistina contínua por 30 dias e reavaliar o quadro na consulta de retorno",
+    "Solicitar ressonância magnética de crânio antes de qualquer manobra, por ser idosa e ter caído",
+    "Prescrever dimenidrinato regular e fisioterapia vestibular, evitando manobras de reposicionamento"
+   ],
+   "correctIndex": 0,
+   "explanation": "O quadro e o Dix-Hallpike positivo confirmam vertigem posicional paroxística benigna do canal posterior, e o tratamento é a manobra de Epley, repetível no consultório da APS. A diretriz recomenda não pedir imagem nos casos típicos e não usar supressores vestibulares de rotina, que em idosos aumentam sedação e risco de queda. A betaistina não trata a VPPB; a manobra é que resolve."
+  },
+  {
+   "question": "Um homem de 64 anos, hipertenso, diabético e tabagista, chega à UBS com vertigem intensa e contínua há 12 horas, vômitos e incapacidade de ficar em pé sem apoio. Não tem perda auditiva nem fraqueza. O nistagmo muda de direção conforme o olhar e o teste do impulso cefálico é normal. Qual é a conduta?",
+   "options": [
+    "Encaminhar com urgência ao hospital, por suspeita de AVC de circulação posterior, sem tratar como neurite",
+    "Diagnosticar neurite vestibular, prescrever sintomático e reabilitação vestibular na UBS com retorno em uma semana",
+    "Realizar a manobra de Epley, pois a vertigem intensa nesse perfil costuma ser posicional e responde ao tratamento",
+    "Diagnosticar labirintite, prescrever corticoide oral e orientar retorno apenas se a vertigem persistir por mais de 7 dias"
+   ],
+   "correctIndex": 0,
+   "explanation": "Em vertigem aguda e contínua com nistagmo, o impulso cefálico normal e o nistagmo que muda de direção são sinais centrais no HINTS, e o perfil de risco vascular reforça a suspeita de AVC de cerebelo ou tronco. Na neurite o impulso cefálico é alterado, e o nistagmo é horizontal e unidirecional. Tratar como neurite na UBS pode atrasar o diagnóstico de um AVC, e a Epley só serve para vertigem posicional episódica."
+  },
+  {
+   "question": "Uma mulher de 22 anos, com 8 semanas de puerpério, vai à UBS com cefaleia, palpitações, insônia mesmo quando o bebê dorme, irritabilidade e choro fácil. O SRQ-20 tem 12 respostas positivas. Ela nega ideação suicida e não tem história de mania; o exame físico é normal. Qual é a abordagem inicial mais adequada na APS?",
+   "options": [
+    "Escuta qualificada, avaliação de critérios de depressão, risco e contexto, e plano com apoio matricial",
+    "Encaminhamento ao CAPS para avaliação, por se tratar de transtorno mental no puerpério com sintomas somáticos",
+    "Prescrição de benzodiazepínico para a insônia e a ansiedade, com retorno em 30 dias para renovar a receita",
+    "Bateria de exames laboratoriais e de imagem para esclarecer a cefaleia e as palpitações antes da escuta do caso"
+   ],
+   "correctIndex": 0,
+   "explanation": "O SRQ-20 positivo indica sofrimento psíquico provável, não confirma diagnóstico: a equipe avalia critérios de episódio depressivo, mania prévia, risco de suicídio e contexto de vida (apoio, violência, sono), no vínculo da APS, e constrói o plano com a paciente, com grupos e apoio matricial. O CAPS é para quadros graves e persistentes, e o benzodiazepínico traz risco de dependência sem tratar a causa. Pedir exames de forma reflexa reforça a crença de doença oculta."
+  },
+  {
+   "question": "Um ensaio clínico randomizado com gestantes de risco para parto pré-termo mostrou nascimento antes de 34 semanas em 12% do grupo placebo e 8% do grupo que usou progesterona vaginal. A coordenadora da UBS quer saber quantas gestantes precisam ser tratadas para evitar um parto prematuro nesse período. Qual é o NNT?",
+   "options": [
+    "25 gestantes (1 ÷ 0,04)",
+    "33 gestantes (1 ÷ 0,03)",
+    "4 gestantes (1 ÷ 0,25)",
+    "3 gestantes (1 ÷ 0,333)"
+   ],
+   "correctIndex": 0,
+   "explanation": "A redução absoluta do risco é 12% menos 8%, ou 4 pontos percentuais (0,04), e o NNT é 1 dividido por 0,04, que dá 25. A redução relativa de 33% (RR de 0,67) soa mais impressionante, mas não responde à pergunta e não mostra o benefício real; por isso a decisão compartilhada usa números absolutos. O NNT vale para o risco basal e o tempo do estudo, e muda se a gestante tiver risco diferente."
+  }
+ ]
+}

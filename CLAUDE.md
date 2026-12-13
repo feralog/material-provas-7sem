@@ -331,7 +331,8 @@ PYTHONIOENCODING=utf-8 "$PY" _scripts/montar_plano.py           # só o plano.ht
 ```
 
 `plano.html` é a linha do tempo dia a dia até a última prova (feita em 23/11/2026 para a
-AVG 2026.2: SAI 30/11, PED 03/12, GO 08/12, MFC 10/12; 3 h por dia). O plano em si — dias,
+AVG 2026.2: SAI 30/11, PED 03/12, GO 08/12, MFC 10/12; 3 h por dia; depois a Avaliação
+Integrada (AVI) em 14/12, que mistura os quatro módulos em 30 casos clínicos). O plano em si — dias,
 itens, tempos, pegadinhas — está escrito em `DIAS`, `SOBRAR` e `PEGADINHAS` dentro do
 script; mudou a prova ou chegou material, edite ali e rode de novo. O script avisa se
 algum material das pastas de uma prova ficou sem lugar no plano.

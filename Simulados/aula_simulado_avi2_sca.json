@@ -1,0 +1,173 @@
+{
+ "titulo": "Simulado AVI 2 · SCA",
+ "eyebrow": "Avaliação Integrada · simulado 2 (difícil) · foco em SCA",
+ "subtitulo": "Quinze casos difíceis de SCA que puxam outros módulos",
+ "intro": "Parte do simulado 2 da Avaliação Integrada, de nível difícil: 15 casos clínicos inéditos com a pergunta central em Saúde da Criança e do Adolescente III (pediatria e hebiatria). O diagnóstico não vem no enunciado e um dado de outro módulo muda a conduta.",
+ "questoes": [
+  {
+   "question": "Lactente de 2 meses, nascido a termo, chega à Unidade Básica de Saúde para as vacinas do calendário. O prontuário da maternidade registra convulsão por hipocalcemia no 3º dia de vida e ecocardiograma com tronco arterial comum; ao exame, micrognatia, fendas palpebrais curtas e orelhas de implantação baixa. O hemograma mostra 5.900 leucócitos/mm³ com 700 linfócitos/mm³, e a imunofenotipagem revela CD3+ de 40 células/mm³ (referência para a idade acima de 2.500). Recebeu BCG ao nascer. Qual esquema de vacinação está indicado hoje?",
+   "options": [
+    "Pentavalente, VIP e pneumocócica, suspendendo rotavírus e pedindo avaliação imunológica",
+    "Pentavalente, VIP, pneumocócica e rotavírus, pois ainda está dentro da idade máxima da primeira dose",
+    "Apenas pentavalente e VIP, suspendendo a pneumocócica até a reconstituição da imunidade celular",
+    "Nenhuma vacina até a avaliação imunológica completa, inclusive as de agente inativado"
+   ],
+   "correctIndex": 0,
+   "explanation": "O conjunto hipocalcemia neonatal, cardiopatia conotruncal, dismorfismo facial e CD3 muito baixo indica síndrome de DiGeorge completa (ausência de timo), imunodeficiência combinada. Sem imunidade celular, vacinas de agente vivo (rotavírus, BCG, poliomielite oral, tríplice viral, varicela) são contraindicadas, pois a cepa atenuada pode causar doença disseminada. Vacinas inativadas e toxoides não oferecem esse risco e continuam indicadas, ainda que com resposta incerta; por isso suspender tudo é excessivo. A idade dentro da janela do rotavírus é o detalhe que seduz, mas perde para a imunodeficiência celular. A BCG já aplicada ao nascer é um risco à parte (BCG disseminada): precisa de vigilância e entra na avaliação do imunologista, que é urgente nesse caso."
+  },
+  {
+   "question": "Adolescente de 15 anos, previamente hígido, é internado pela terceira vez com meningite bacteriana. Na segunda internação, há 2 anos, foi isolada Neisseria meningitidis de sorogrupo Y; após o primeiro episódio ficou com perda auditiva neurossensorial profunda à direita, confirmada por audiometria. Está com a vacinação meningocócica em dia. Hemograma, contagem de linfócitos T e B, dosagens de IgG, IgA e IgM e resposta a antígenos vacinais são normais, sem infecções oportunistas ou por outros germes. Qual exame investiga a causa de base?",
+   "options": [
+    "Atividade hemolítica total do complemento (CH50), com dosagem de C5 a C9",
+    "Teste de di-hidrorrodamina para avaliar o burst oxidativo dos neutrófilos",
+    "Dosagem de subclasses de IgG e resposta a polissacarídeos vacinais",
+    "Imunofenotipagem de linfócitos T e B por citometria de fluxo"
+   ],
+   "correctIndex": 0,
+   "explanation": "Meningite meningocócica recorrente, inclusive por sorogrupo incomum, é a marca da deficiência dos componentes terminais do complemento (C5 a C9), que formam o complexo de ataque à membrana; o exame inicial é o CH50 com dosagem das frações. Imunoglobulinas, resposta vacinal e linfócitos normais afastam a deficiência humoral e a celular, que são as alternativas mais tentadoras para infecção bacteriana de repetição. Defeito de fagócitos (di-hidrorrodamina) causaria abscessos e fungos, não Neisseria isolada. A surdez é sequela das meningites, e não a causa."
+  },
+  {
+   "question": "Lactente de 6 semanas, em aleitamento materno exclusivo, apresenta há 2 semanas fezes com muco e raias de sangue. Está ativo, sem vômitos, diarreia ou eczema, e o ganho de peso é adequado. O ânus está íntegro, sem fissuras, e a hemoglobina é normal. A mãe, em puerpério, pergunta se deve parar de amamentar. Qual a conduta?",
+   "options": [
+    "Manter o aleitamento e tirar o leite de vaca da dieta da mãe, repondo cálcio",
+    "Suspender o aleitamento e iniciar fórmula de aminoácidos livres por seis meses",
+    "Manter o aleitamento sem restrição materna e pedir IgE específica para leite de vaca",
+    "Substituir o aleitamento por fórmula de soja e manter a dieta materna livre"
+   ],
+   "correctIndex": 0,
+   "explanation": "O quadro é de proctocolite alérgica induzida por proteína alimentar no lactente em aleitamento exclusivo: sangue nas fezes em criança saudável, sem fissura e com crescimento normal. A conduta é preservar o aleitamento e retirar o leite de vaca da dieta da mãe, repondo cálcio, com reavaliação e provocação depois. Fórmula de aminoácidos é reservada para formas graves ou com falha de crescimento, e a doença não é mediada por IgE, o que torna o teste inútil. Interromper o aleitamento sem necessidade é o erro que o enunciado tenta induzir."
+  },
+  {
+   "question": "Menina de 3 anos e 8 meses é levada à Unidade Básica de Saúde porque a mãe notou o joelho esquerdo inchado há 8 semanas, com rigidez matinal e claudicação leve; não há febre nem dor intensa. Ao exame, derrame articular no joelho esquerdo e demais articulações normais; os olhos estão brancos e a criança não relata queixas visuais. Hemograma e VHS são normais, fator reumatoide negativo e fator antinúcleo positivo em 1:320. Além de iniciar o tratamento da artrite, qual a conduta oftalmológica?",
+   "options": [
+    "Exame com lâmpada de fenda já e repetido a cada 3 meses, mesmo com olhos assintomáticos",
+    "Avaliação oftalmológica somente se surgirem dor, fotofobia ou olho vermelho",
+    "Lâmpada de fenda anual, pois o risco de uveíte depende do fator reumatoide",
+    "Tonometria semestral, para rastrear o glaucoma esperado pelo uso do corticoide intra-articular"
+   ],
+   "correctIndex": 0,
+   "explanation": "Artrite em até 4 articulações com início precoce em menina de 3 anos e FAN positivo corresponde à artrite idiopática juvenil oligoarticular de alto risco para uveíte anterior crônica. Essa uveíte é insidiosa, com olho branco e sem sintomas, e pode levar a catarata, glaucoma e cegueira; por isso a triagem com lâmpada de fenda é periódica, a cada 3 meses nos de maior risco. Esperar sintomas, como na uveíte aguda da forma com entesite, deixa passar o diagnóstico. O fator reumatoide é negativo nesse subtipo e não define o risco ocular."
+  },
+  {
+   "question": "Menino de 6 anos, com dor no joelho esquerdo e no tornozelo há 5 semanas, que piora à noite e o acorda, claudica e tem febre baixa vespertina. Está pálido, com fígado palpável a 2 cm do rebordo costal. Hb 9,1 g/dL; leucócitos 4.200/mm³ (neutrófilos 1.100), plaquetas 82.000/mm³, VHS 78 mm/h, DHL 1.350 U/L (referência até 400); esfregaço sem blastos; FAN e fator reumatoide negativos. O plantonista, pensando em artrite idiopática juvenil, quer iniciar prednisolona. Qual a conduta?",
+   "options": [
+    "Mielograma antes de qualquer corticoide, pois citopenia com DHL alto sugere leucemia",
+    "Prednisolona 1 mg/kg/dia por 2 semanas, pois a artrite idiopática juvenil é clínica",
+    "Naproxeno e metotrexato semanal, com biópsia sinovial se não houver resposta",
+    "Artrocentese do joelho com cultura e início empírico de oxacilina intravenosa"
+   ],
+   "correctIndex": 0,
+   "explanation": "Dor óssea noturna, febre, palidez, hepatomegalia, plaquetas baixas com VHS alto e DHL elevado sugerem leucemia linfoblástica aguda, que mais imita artrite idiopática juvenil; na artrite ativa as plaquetas sobem, não caem. Esfregaço sem blastos não afasta a doença, e o mielograma deve preceder qualquer corticoide, que pode mascarar o diagnóstico, comprometer a classificação e induzir lise tumoral. A artrite idiopática juvenil é diagnóstico de exclusão, e iniciar prednisolona pelo caráter clínico seria o erro."
+  },
+  {
+   "question": "Menino de 5 anos e 6 meses, com pelos pubianos, odor axilar, acne e crescimento de 9 cm no último ano. O pênis está aumentado (estágio G3) e os testículos medem 2 mL bilateralmente. A idade óssea é de 9 anos; o LH basal ultrassensível é menor que 0,1 UI/L, a testosterona está elevada, assim como o DHEAS e a 17-hidroxiprogesterona; a ressonância de sela túrcica é normal. A irmã de 12 anos tem hirsutismo e ciclos irregulares. Qual a conduta?",
+   "options": [
+    "Hidrocortisona para a hiperplasia adrenal, reavaliando o eixo central depois",
+    "Leuprorrelina 3,75 mg intramuscular a cada 28 dias, pelo avanço da idade óssea",
+    "Cetoconazol e investigação de tumor adrenal virilizante por tomografia",
+    "Letrozol com espironolactona, esquema usado na testotoxicose familiar"
+   ],
+   "correctIndex": 0,
+   "explanation": "Virilização com testículos pré-púberes (2 mL) e LH suprimido indica precocidade GnRH-independente de origem adrenal; DHEAS e 17-hidroxiprogesterona elevados apontam hiperplasia adrenal congênita (deficiência de 21-hidroxilase), com hirsutismo da irmã reforçando o caráter familiar. O tratamento é o glicocorticoide, que suprime o ACTH. Análogo de GnRH, indicado na puberdade precoce central e tentador pela idade óssea avançada, não atua em quadro independente de GnRH, embora a precocidade central secundária possa surgir depois. A testotoxicose teria testículos aumentados, e tumor adrenal não elevaria a 17-hidroxiprogesterona de modo típico."
+  },
+  {
+   "question": "Recém-nascido a termo, com 11 dias de vida, retorna após triagem neonatal com TSH alterado. TSH sérico de 96 mU/L e T4 livre de 0,4 ng/dL (referência 0,9 a 2,3). Tem icterícia prolongada, hérnia umbilical, fontanela posterior ampla, hipotonia leve e língua grande. A mãe tem tireoidite de Hashimoto, está em uso de levotiroxina e com TSH normal; o pediatra cogita quadro transitório por anticorpos maternos e propõe repetir o exame em 4 semanas. Qual a conduta?",
+   "options": [
+    "Iniciar levotiroxina 10 a 15 mcg/kg/dia agora e reavaliar o diagnóstico aos 3 anos",
+    "Aguardar 4 semanas e repetir o TSH, pois anticorpos maternos costumam causar quadro transitório",
+    "Iniciar levotiroxina 2 a 3 mcg/kg/dia, aumentando a dose conforme o TSH em 4 semanas",
+    "Fazer cintilografia de tireoide e iniciar o tratamento só após definir a etiologia"
+   ],
+   "correctIndex": 0,
+   "explanation": "O hipotireoidismo congênito confirmado (TSH muito alto e T4 livre baixo, com sinais clínicos) é emergência neurológica: o hormônio tireoidiano é essencial para o desenvolvimento cerebral até os 2 anos, e a reposição tardia não corrige a lesão instalada. Trata-se de imediato, de preferência nos primeiros 10 dias, com 10 a 15 mcg/kg/dia, sem aguardar exame de imagem. A possibilidade de forma transitória por anticorpos maternos, comum na Hashimoto materna, só se esclarece depois, suspendendo a medicação aos 3 anos. Dose baixa ou espera atrasam o neurodesenvolvimento."
+  },
+  {
+   "question": "Adolescente de 15 anos, 112 kg, IMC de 38 kg/m² e acantose nigricans, usa olanzapina 20 mg/dia há 6 meses, prescrita após primeiro episódio psicótico. Há 5 dias com poliúria, polidipsia e sonolência progressiva. No pronto-socorro: desidratação grave, Glasgow 13, glicemia 880 mg/dL, pH 7,36, bicarbonato 22 mEq/L, cetonemia de 0,6 mmol/L, osmolalidade efetiva de 365 mOsm/kg e sódio corrigido de 150 mEq/L. Qual a conduta inicial?",
+   "options": [
+    "Salina isotônica e reposição lenta do déficit, com insulina só se a glicemia não cair",
+    "Insulina regular intravenosa 0,1 UI/kg/h desde o início, meta de queda de 200 mg/dL/h",
+    "Salina a 0,45% em bolus de 20 mL/kg para corrigir rapidamente a hiperosmolaridade",
+    "Bicarbonato de sódio intravenoso e insulina NPH subcutânea, mantendo a olanzapina"
+   ],
+   "correctIndex": 0,
+   "explanation": "Glicemia muito alta, osmolalidade acima de 320, pH maior que 7,3 e cetose mínima configuram estado hiperglicêmico hiperosmolar, em obeso com diabetes tipo 2 provavelmente precipitado pelo antipsicótico atípico, que causa resistência à insulina. O pilar é a reposição volêmica cuidadosa com salina isotônica; a glicemia já cai com a hidratação, e insulina precoce em dose de cetoacidose agrava a depleção de volume e a queda abrupta da osmolalidade, com risco de edema cerebral. A insulina entra depois, se a glicemia deixar de cair. O bicarbonato não tem indicação com pH 7,36."
+  },
+  {
+   "question": "Adolescente de 15 anos, sexualmente ativa, é levada à Unidade Básica de Saúde pela mãe com 3 meses de humor deprimido, anedonia, hipersonia e lentificação. Aos 11 anos foi diagnosticada com TDAH, sem resposta ao metilfenidato, que aumentou a irritabilidade. Há 8 meses teve 5 dias de euforia, fala acelerada, sono reduzido sem cansaço, gastos excessivos no cartão da mãe e relações sexuais sem proteção. Um tio materno usa lítio há anos. Qual a conduta medicamentosa mais adequada?",
+   "options": [
+    "Lítio, após beta-HCG negativo e contracepção eficaz, sem antidepressivo isolado",
+    "Fluoxetina em monoterapia, com reavaliação do risco de suicídio na primeira semana",
+    "Aumento do metilfenidato associado à sertralina, pois a desatenção explica o quadro",
+    "Imipramina em dose baixa, por se tratar de episódio depressivo e não de mania"
+   ],
+   "correctIndex": 0,
+   "explanation": "O episódio de 5 dias de euforia, redução da necessidade de sono, grandiosidade e comportamento de risco, com história familiar de bipolaridade e falha de TDAH ao estimulante (o TDAH refratário é a pegadinha clássica), caracteriza transtorno bipolar, e o quadro atual é depressão bipolar. Antidepressivo isolado, tentador pela fase depressiva, pode precipitar mania ou ciclagem rápida; o tratamento é com estabilizador de humor, como o lítio. Como a paciente é sexualmente ativa e o lítio é teratogênico, exige teste de gravidez negativo e contracepção."
+  },
+  {
+   "question": "Menina de 14 anos e 3 meses, 133 cm (abaixo do percentil 3), é levada à Unidade Básica de Saúde por ausência de desenvolvimento mamário e de menarca. Tem pescoço curto com pterígio, implantação baixa dos cabelos na nuca e pelos pubianos esparsos (P2); M1. A ginecologista da equipe pede exames: FSH 62 UI/L, LH 30 UI/L, estradiol indetectável, e a ultrassonografia mostra útero pequeno e ovários não visualizados. O cariótipo mostra mosaico 45,X/46,XY. O pai pergunta o que mudará na conduta por causa do resultado. Qual a conduta mais adequada?",
+   "options": [
+    "Gonadectomia profilática pelo risco de gonadoblastoma, com reposição estrogênica gradual",
+    "Reposição estrogênica gradual com ovários mantidos e ultrassonografia pélvica anual",
+    "Teste de estímulo com GnRH e observação até os 16 anos para definir se há atraso constitucional",
+    "Hormônio do crescimento isolado, adiando o estrogênio até atingir a estatura-alvo"
+   ],
+   "correctIndex": 0,
+   "explanation": "Ausência de puberdade com baixa estatura, estigmas somáticos e gonadotrofinas muito elevadas indica hipogonadismo hipergonadotrófico, e o cariótipo com mosaico 45,X/46,XY define síndrome de Turner com material do cromossomo Y. A presença de Y eleva o risco de gonadoblastoma nas gônadas disgenéticas, de modo que a gonadectomia profilática é indicada, seguida de reposição estrogênica gradual para induzir a puberdade e proteger o osso. Manter os ovários com ultrassonografia seria a conduta correta no Turner 45,X puro, e esse é o detalhe que a elimina. O atraso constitucional cursa com gonadotrofinas baixas, não com FSH de 62, e não se adia o estrogênio só pelo hormônio do crescimento."
+  },
+  {
+   "question": "Menino de 7 anos, em indução de leucemia linfoblástica aguda, com cateter venoso central totalmente implantado, chega ao pronto atendimento com febre de 38,6 °C aferida uma vez. Está ativo, com PA 100/60 mmHg, FC 112 bpm e perfusão normal, sem foco evidente e com o local do cateter sem sinais flogísticos. O hemograma mostra neutrófilos de 180/mm³. Qual a conduta inicial?",
+   "options": [
+    "Coletar hemoculturas e iniciar cefepima intravenosa em até 60 minutos",
+    "Cefepima associada à vancomicina intravenosa em todos os casos, por causa do cateter",
+    "Aguardar as hemoculturas antes de antibiótico, pois está hemodinamicamente estável",
+    "Amoxicilina-clavulanato por via oral e retorno em 24 horas, já que está estável"
+   ],
+   "correctIndex": 0,
+   "explanation": "Febre de 38,5 °C com neutrófilos abaixo de 500/mm³ em quimioterapia define neutropenia febril de alto risco (indução de leucemia aguda e neutropenia profunda), e o ponto central é o tempo: betalactâmico antipseudomonas em monoterapia, em até 60 minutos, após coletar culturas e sem esperar resultados. A estabilidade hemodinâmica não autoriza esperar nem tratar por via oral, porque neutrófilo baixo apaga os sinais. Vancomicina não é rotina e entra apenas com instabilidade, infecção do cateter ou outra indicação específica, o que não ocorre aqui."
+  },
+  {
+   "question": "Menino de 3 anos, com aniridia bilateral, atraso do desenvolvimento neuropsicomotor e criptorquidia à direita, é levado à Unidade Básica de Saúde porque a mãe sentiu uma massa no flanco direito ao dar banho. Pressão arterial 128/84 mmHg (acima do percentil 95) e hematúria microscópica. A ultrassonografia mostra massa sólida de 9 cm no rim direito. Qual a conduta?",
+   "options": [
+    "Referenciar ao centro oncológico para estadiamento e nefrectomia, sem biópsia",
+    "Biópsia percutânea guiada por ultrassonografia para definir a histologia antes de tratar",
+    "Repetir o ultrassom em 4 semanas e palpar o abdome a cada consulta para ver o crescimento",
+    "Cintilografia com MIBG e catecolaminas urinárias antes de definir a conduta"
+   ],
+   "correctIndex": 0,
+   "explanation": "Aniridia, atraso do desenvolvimento e anomalia geniturinária compõem a síndrome WAGR (deleção 11p13, gene WT1), com risco elevado de tumor de Wilms; massa renal sólida com hipertensão e hematúria confirma a suspeita. A cápsula do Wilms é frágil, e biópsia percutânea ou palpação repetida podem romper o tumor e elevar o estadiamento; por isso o paciente vai ao centro de referência, onde se estadia e opera. Esperar quatro semanas num tumor de crescimento rápido é inaceitável, e a pesquisa de catecolaminas serve ao neuroblastoma, que não explicaria a aniridia."
+  },
+  {
+   "question": "Menino de 8 anos, 1,20 m e 24 kg, nasceu de gestação com oligodrâmnio e hidronefrose bilateral na ultrassonografia obstétrica; teve válvula de uretra posterior tratada no primeiro mês de vida. Na consulta de seguimento, PA de 112/72 mmHg e proteinúria discreta. A creatinina sérica é de 0,95 mg/dL. Pela equação de Schwartz à beira do leito (k = 0,413), qual a taxa de filtração glomerular estimada e a classificação?",
+   "options": [
+    "Cerca de 52 mL/min/1,73 m², estágio G3a da DRC",
+    "Cerca de 69 mL/min/1,73 m², estágio G2 da DRC",
+    "Cerca de 105 mL/min/1,73 m², estágio G1 da DRC",
+    "Cerca de 10 mL/min/1,73 m², estágio G5 da DRC"
+   ],
+   "correctIndex": 0,
+   "explanation": "A equação é TFG = 0,413 x estatura (cm) / creatinina (mg/dL): 0,413 x 120 / 0,95, o que dá cerca de 52 mL/min/1,73 m², faixa G3a (45 a 59), compatível com doença renal crônica secundária à uropatia obstrutiva, cuja história pré-natal de oligodrâmnio é típica. Usar k = 0,55 (valor da equação antiga) daria cerca de 69, estágio G2, o erro mais tentador. Trocar a estatura pelo peso ou ignorar a conversão de unidade leva a valores absurdos, como os dos outros distratores."
+  },
+  {
+   "question": "Adolescente de 14 anos, com edema periorbital e de membros inferiores há 3 semanas, artralgias, queda de cabelo e eritema malar. PA 142/92 mmHg. Urina com proteína 4+ e hemácias dismórficas; relação proteína/creatinina de 5,8; albumina de 1,9 g/dL; creatinina de 1,3 mg/dL (elevada para a idade); C3 e C4 baixos; FAN 1:1280 e anti-dsDNA positivo. O médico da Unidade Básica de Saúde, pensando em síndrome nefrótica idiopática, planeja prednisolona 60 mg/m²/dia. Qual a conduta?",
+   "options": [
+    "Biópsia renal antes da imunossupressão, pois há marcadores atípicos de nefrite lúpica",
+    "Prednisolona 60 mg/m²/dia por 4 a 6 semanas e biópsia somente se houver corticorresistência",
+    "Ciclofosfamida e pulsos de metilprednisolona imediatos, sem biópsia, pelo anti-dsDNA positivo",
+    "Albumina com furosemida e IECA, adiando o corticoide até a normalização do C3"
+   ],
+   "correctIndex": 0,
+   "explanation": "A criança com síndrome nefrótica típica, sem atipias, recebe prednisolona sem biópsia. Aqui há fatores atípicos: adolescente, hipertensão, hematúria, creatinina elevada e C3 baixo, além de FAN e anti-dsDNA positivos com manifestações extrarrenais, o que indica nefrite lúpica com quadro nefrótico-nefrítico. A classe histológica orienta a intensidade da imunossupressão, de modo que a biópsia precede o tratamento. O corticoide empírico seria correto sem as atipias, e esperar o C3 normalizar apenas atrasa o tratamento."
+  },
+  {
+   "question": "Menina de 6 anos é levada à Unidade Básica de Saúde pela avó com corrimento vaginal purulento há 5 dias e disúria. A avó pede que o caso não seja 'espalhado', porque o padrasto, que cuida da menina à tarde, é muito querido. A menina não relata nenhum abuso. Há hiperemia vulvar e secreção purulenta, e a cultura isola Neisseria gonorrhoeae. Qual a conduta?",
+   "options": [
+    "Tratar, testar HIV e sífilis, notificar e comunicar o Conselho Tutelar sem aguardar relato",
+    "Tratar e aguardar relato espontâneo da criança nas consultas antes de qualquer comunicação",
+    "Tratar e orientar a avó a registrar boletim de ocorrência, pois a notificação depende da família",
+    "Tratar e interrogar a criança sobre o padrasto para confirmar o abuso antes de notificar"
+   ],
+   "correctIndex": 0,
+   "explanation": "Gonorreia em criança pré-púbere sem outra via de transmissão é, por si só, suspeita de violência sexual, e a suspeita já obriga à notificação compulsória e à comunicação ao Conselho Tutelar, independentemente de relato, de boletim de ocorrência e de autorização da família. O tratamento e a testagem de HIV, sífilis e hepatites acontecem em paralelo. Aguardar relato ou confirmar o abuso por interrogatório é revitimizante e atrasa a proteção; a conduta de maior peso é proteger, não provar."
+  }
+ ]
+}

@@ -54,10 +54,11 @@ PROVAS = {
     "mfc": {"sigla": "MC VII", "nome": "Medicina e Comunidade VII", "data": "2026-12-10",
             "pastas": ["MFC"], "simulados": "Simulados/aula_simulado_mfc.json", "detalhe": "Medicina de Família e Comunidade — todo o material é de referência"},
     "avi": {"sigla": "AVI", "nome": "Avaliação Integrada", "data": "2026-12-14",
-            "pastas": [], "simulados": "Simulados/aula_simulado_avi_*.json",
+            "pastas": [], "simulados": "Simulados/aula_simulado_avi*.json",   # AVI 1 e AVI 2
             "detalhe": "SAI · SCA · SM · MC — 30 questões, todas em caso clínico"},
 }
 AVI = ["simulado_avi_sai", "simulado_avi_sca", "simulado_avi_sm", "simulado_avi_mc"]
+AVI2 = ["simulado_avi_2_sai", "simulado_avi_2_sca", "simulado_avi_2_sm", "simulado_avi_2_mc"]   # nível difícil
 
 # Temas que vieram DEPOIS da AVC 2 (aula dada, nunca cobrada em prova)
 NOVAS = {
@@ -248,8 +249,11 @@ DIAS = [
           quiz="simulado_avi_completo"),
         F(30, "avi"),
     ]),
-    ("2026-12-14", "Manhã da AVI: só a fila de erros", "Avaliação Integrada às 13:30", [
-        F(40, "avi", nota="o que você errou no simulado AVI, até acertar 2 vezes seguidas"),
+    ("2026-12-14", "Manhã da AVI: AVI 2 (difícil) e a fila de erros", "Avaliação Integrada às 13:30", [
+        S(AVI2, 60, 120, 130, "avi", "Simulado AVI 2 — 60 casos difíceis",
+          nota="mais difícil que o AVI 1: o diagnóstico não vem no enunciado e o detalhe do outro módulo muda a conduta",
+          quiz="simulado_avi_2_completo"),
+        F(30, "avi", nota="o que você errou nos dois simulados AVI, até acertar 2 vezes seguidas"),
         P(15, "avi"),
     ]),
 ]

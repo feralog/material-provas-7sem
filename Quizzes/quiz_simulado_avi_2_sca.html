@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado AVI 2 · SCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#f5f3ef;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  button{font:inherit;color:inherit;font-family:'IBM Plex Sans',system-ui,sans-serif}
+  a{color:#2b57cc;text-decoration:none}
+  a:hover{color:#1e3f9c;text-decoration:underline}
+  @keyframes qFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes qDrawer{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  /* hovers — no canvas eram style-hover, aqui viram CSS de verdade */
+  .h-dark:hover{background:#2b57cc!important;transform:translateY(-1px)}
+  .h-darkflat:hover{background:#2b57cc!important}
+  .h-line:hover{border-color:#121a2b!important}
+  .h-ink:hover{color:#121a2b!important}
+  .h-opt:not(.locked):hover{border-color:var(--hbd)!important;transform:translateY(-1px)}
+  .h-card:hover{border-color:#121a2b!important;transform:translateY(-2px)}
+
+  /* tipografia do resumo */
+  .rsm{font-size:16.5px;line-height:1.72;color:#2a3141;max-width:64ch}
+  .rsm h2{font-family:'Newsreader',Georgia,serif;font-size:27px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:42px 0 14px;padding-top:20px;border-top:1px solid #e4e0d8;text-wrap:pretty}
+  .rsm h2:first-child{margin-top:0;padding-top:0;border-top:0}
+  .rsm h3{font-family:'Newsreader',Georgia,serif;font-size:20px;font-weight:600;letter-spacing:-.01em;margin:28px 0 10px;text-wrap:pretty}
+  .rsm h4{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2b57cc;margin:24px 0 8px}
+  .rsm p{margin:0 0 15px;text-wrap:pretty}
+  .rsm ul,.rsm ol{margin:0 0 15px;padding-left:22px}
+  .rsm li{margin-bottom:7px;text-wrap:pretty}
+  .rsm li>ul,.rsm li>ol{margin:7px 0 0}
+  .rsm strong{font-weight:600;color:#121a2b}
+  .rsm em{font-style:italic}
+  .rsm code{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:#efece5;border:1px solid #e4e0d8;border-radius:5px;padding:1px 5px}
+  .rsm hr{border:0;border-top:1px solid #e4e0d8;margin:32px 0}
+  .rsm blockquote{margin:0 0 18px;padding:15px 18px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 12px 12px 0;font-size:15px;line-height:1.65;color:#39404f}
+  .rsm blockquote p:last-child{margin-bottom:0}
+  .rsm .tbl{overflow-x:auto;margin:0 0 20px;border:1px solid #e4e0d8;border-radius:12px;background:#fff}
+  .rsm table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+  .rsm th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a8578;font-weight:600;padding:11px 14px;background:#faf9f6;border-bottom:1px solid #e4e0d8;white-space:nowrap}
+  .rsm td{padding:11px 14px;border-bottom:1px solid #efece5;vertical-align:top;text-wrap:pretty}
+  .rsm tr:last-child td{border-bottom:0}
+  .rsm .key{background:#f2f6fb;border:1px solid #d6e2f4;border-radius:12px;padding:16px 18px;margin:0 0 18px}
+  .rsm .key>*:last-child{margin-bottom:0}
+
+  /* figuras — no resumo e na questao */
+  .fig{margin:0 0 20px;background:#fff;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden}
+  .fig img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .fig figcaption{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#8a8578;padding:9px 13px;border-top:1px solid #efece5;background:#faf9f6;text-wrap:pretty}
+  .qfig{margin:0 0 20px}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;z-index:90;background:rgba(18,26,43,.86);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  #lb.on{display:flex;animation:qFade .16s ease}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+
+  @media(max-width:560px){
+    .rsm{font-size:16px}
+    .rsm h2{font-size:24px}
+    .home-grid{grid-template-columns:1fr!important}
+  }
+</style>
+</head>
+<body>
+
+<div style="min-height:100vh;background:#f5f3ef;color:#121a2b;font-family:'IBM Plex Sans',system-ui,sans-serif">
+  <header style="position:sticky;top:0;z-index:30;background:rgba(245,243,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e4e0d8">
+    <div style="max-width:720px;margin:0 auto;padding:12px 16px 10px" id="hdr"></div>
+  </header>
+  <main style="max-width:720px;margin:0 auto;padding:0 16px 80px" id="stage"></main>
+</div>
+<div id="lb"><img alt=""></div>
+
+<script type="text/html" id="resumoSrc"><h2>Sobre este bloco</h2>
+<p>Quinze casos clínicos inéditos e difíceis com a pergunta central em <strong>Saúde da Criança e do Adolescente III</strong> (pediatria e hebiatria). O enunciado não nomeia o diagnóstico, as quatro alternativas são condutas plausíveis e o que decide é um detalhe do caso, muitas vezes vindo de outro módulo do semestre.</p>
+<blockquote><p>Antes de responder, ache o detalhe que muda a conduta: idade, tempo de evolução, valor de exame, gestação, droga em uso.</p></blockquote>
+<h2>Como usar</h2>
+<p>O simulado completo junta os quatro blocos (SAI, SCA, SM, MC), 60 questões em 120 minutos. Errou? Leia a explicação inteira: ela diz qual detalhe elimina o distrator mais tentador.</p></script>
+<!-- Tutor local: define window.DEEPSEEK_KEY. O arquivo NAO vai para o repositorio,
+     entao online ele da 404 e o chat simplesmente nao aparece. -->
+<script src="../deepseek_key.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTRATO DE DADOS — para adaptar a outro tema, troque apenas QUIZ e o resumo.
+   Cada item: { question, options[2..6], correctIndex, explanation }
+   ──────────────────────────────────────────────────────────────────────────── */
+var TITLE      = "Simulado AVI 2 · SCA";
+var EYEBROW    = "Avaliação Integrada · simulado 2 (difícil) · foco em SCA";
+var DISCIPLINA = "Simulados";   // pasta de origem (PED, GO...) — usada pelo índice
+var SUBTITLE = "Quinze casos difíceis de SCA que puxam outros módulos";
+var INTRO    = "Parte do simulado 2 da Avaliação Integrada, de nível difícil: 15 casos clínicos inéditos com a pergunta central em Saúde da Criança e do Adolescente III (pediatria e hebiatria). O diagnóstico não vem no enunciado e um dado de outro módulo muda a conduta.";
+
+var QUIZ = [
+  {
+    "question": "Lactente de 2 meses, nascido a termo, chega à Unidade Básica de Saúde para as vacinas do calendário. O prontuário da maternidade registra convulsão por hipocalcemia no 3º dia de vida e ecocardiograma com tronco arterial comum; ao exame, micrognatia, fendas palpebrais curtas e orelhas de implantação baixa. O hemograma mostra 5.900 leucócitos/mm³ com 700 linfócitos/mm³, e a imunofenotipagem revela CD3+ de 40 células/mm³ (referência para a idade acima de 2.500). Recebeu BCG ao nascer. Qual esquema de vacinação está indicado hoje?",
+    "options": [
+      "Pentavalente, VIP e pneumocócica, suspendendo rotavírus e pedindo avaliação imunológica",
+      "Pentavalente, VIP, pneumocócica e rotavírus, pois ainda está dentro da idade máxima da primeira dose",
+      "Apenas pentavalente e VIP, suspendendo a pneumocócica até a reconstituição da imunidade celular",
+      "Nenhuma vacina até a avaliação imunológica completa, inclusive as de agente inativado"
+    ],
+    "correctIndex": 0,
+    "explanation": "O conjunto hipocalcemia neonatal, cardiopatia conotruncal, dismorfismo facial e CD3 muito baixo indica síndrome de DiGeorge completa (ausência de timo), imunodeficiência combinada. Sem imunidade celular, vacinas de agente vivo (rotavírus, BCG, poliomielite oral, tríplice viral, varicela) são contraindicadas, pois a cepa atenuada pode causar doença disseminada. Vacinas inativadas e toxoides não oferecem esse risco e continuam indicadas, ainda que com resposta incerta; por isso suspender tudo é excessivo. A idade dentro da janela do rotavírus é o detalhe que seduz, mas perde para a imunodeficiência celular. A BCG já aplicada ao nascer é um risco à parte (BCG disseminada): precisa de vigilância e entra na avaliação do imunologista, que é urgente nesse caso."
+  },
+  {
+    "question": "Adolescente de 15 anos, previamente hígido, é internado pela terceira vez com meningite bacteriana. Na segunda internação, há 2 anos, foi isolada Neisseria meningitidis de sorogrupo Y; após o primeiro episódio ficou com perda auditiva neurossensorial profunda à direita, confirmada por audiometria. Está com a vacinação meningocócica em dia. Hemograma, contagem de linfócitos T e B, dosagens de IgG, IgA e IgM e resposta a antígenos vacinais são normais, sem infecções oportunistas ou por outros germes. Qual exame investiga a causa de base?",
+    "options": [
+      "Atividade hemolítica total do complemento (CH50), com dosagem de C5 a C9",
+      "Teste de di-hidrorrodamina para avaliar o burst oxidativo dos neutrófilos",
+      "Dosagem de subclasses de IgG e resposta a polissacarídeos vacinais",
+      "Imunofenotipagem de linfócitos T e B por citometria de fluxo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Meningite meningocócica recorrente, inclusive por sorogrupo incomum, é a marca da deficiência dos componentes terminais do complemento (C5 a C9), que formam o complexo de ataque à membrana; o exame inicial é o CH50 com dosagem das frações. Imunoglobulinas, resposta vacinal e linfócitos normais afastam a deficiência humoral e a celular, que são as alternativas mais tentadoras para infecção bacteriana de repetição. Defeito de fagócitos (di-hidrorrodamina) causaria abscessos e fungos, não Neisseria isolada. A surdez é sequela das meningites, e não a causa."
+  },
+  {
+    "question": "Lactente de 6 semanas, em aleitamento materno exclusivo, apresenta há 2 semanas fezes com muco e raias de sangue. Está ativo, sem vômitos, diarreia ou eczema, e o ganho de peso é adequado. O ânus está íntegro, sem fissuras, e a hemoglobina é normal. A mãe, em puerpério, pergunta se deve parar de amamentar. Qual a conduta?",
+    "options": [
+      "Manter o aleitamento e tirar o leite de vaca da dieta da mãe, repondo cálcio",
+      "Suspender o aleitamento e iniciar fórmula de aminoácidos livres por seis meses",
+      "Manter o aleitamento sem restrição materna e pedir IgE específica para leite de vaca",
+      "Substituir o aleitamento por fórmula de soja e manter a dieta materna livre"
+    ],
+    "correctIndex": 0,
+    "explanation": "O quadro é de proctocolite alérgica induzida por proteína alimentar no lactente em aleitamento exclusivo: sangue nas fezes em criança saudável, sem fissura e com crescimento normal. A conduta é preservar o aleitamento e retirar o leite de vaca da dieta da mãe, repondo cálcio, com reavaliação e provocação depois. Fórmula de aminoácidos é reservada para formas graves ou com falha de crescimento, e a doença não é mediada por IgE, o que torna o teste inútil. Interromper o aleitamento sem necessidade é o erro que o enunciado tenta induzir."
+  },
+  {
+    "question": "Menina de 3 anos e 8 meses é levada à Unidade Básica de Saúde porque a mãe notou o joelho esquerdo inchado há 8 semanas, com rigidez matinal e claudicação leve; não há febre nem dor intensa. Ao exame, derrame articular no joelho esquerdo e demais articulações normais; os olhos estão brancos e a criança não relata queixas visuais. Hemograma e VHS são normais, fator reumatoide negativo e fator antinúcleo positivo em 1:320. Além de iniciar o tratamento da artrite, qual a conduta oftalmológica?",
+    "options": [
+      "Exame com lâmpada de fenda já e repetido a cada 3 meses, mesmo com olhos assintomáticos",
+      "Avaliação oftalmológica somente se surgirem dor, fotofobia ou olho vermelho",
+      "Lâmpada de fenda anual, pois o risco de uveíte depende do fator reumatoide",
+      "Tonometria semestral, para rastrear o glaucoma esperado pelo uso do corticoide intra-articular"
+    ],
+    "correctIndex": 0,
+    "explanation": "Artrite em até 4 articulações com início precoce em menina de 3 anos e FAN positivo corresponde à artrite idiopática juvenil oligoarticular de alto risco para uveíte anterior crônica. Essa uveíte é insidiosa, com olho branco e sem sintomas, e pode levar a catarata, glaucoma e cegueira; por isso a triagem com lâmpada de fenda é periódica, a cada 3 meses nos de maior risco. Esperar sintomas, como na uveíte aguda da forma com entesite, deixa passar o diagnóstico. O fator reumatoide é negativo nesse subtipo e não define o risco ocular."
+  },
+  {
+    "question": "Menino de 6 anos, com dor no joelho esquerdo e no tornozelo há 5 semanas, que piora à noite e o acorda, claudica e tem febre baixa vespertina. Está pálido, com fígado palpável a 2 cm do rebordo costal. Hb 9,1 g/dL; leucócitos 4.200/mm³ (neutrófilos 1.100), plaquetas 82.000/mm³, VHS 78 mm/h, DHL 1.350 U/L (referência até 400); esfregaço sem blastos; FAN e fator reumatoide negativos. O plantonista, pensando em artrite idiopática juvenil, quer iniciar prednisolona. Qual a conduta?",
+    "options": [
+      "Mielograma antes de qualquer corticoide, pois citopenia com DHL alto sugere leucemia",
+      "Prednisolona 1 mg/kg/dia por 2 semanas, pois a artrite idiopática juvenil é clínica",
+      "Naproxeno e metotrexato semanal, com biópsia sinovial se não houver resposta",
+      "Artrocentese do joelho com cultura e início empírico de oxacilina intravenosa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dor óssea noturna, febre, palidez, hepatomegalia, plaquetas baixas com VHS alto e DHL elevado sugerem leucemia linfoblástica aguda, que mais imita artrite idiopática juvenil; na artrite ativa as plaquetas sobem, não caem. Esfregaço sem blastos não afasta a doença, e o mielograma deve preceder qualquer corticoide, que pode mascarar o diagnóstico, comprometer a classificação e induzir lise tumoral. A artrite idiopática juvenil é diagnóstico de exclusão, e iniciar prednisolona pelo caráter clínico seria o erro."
+  },
+  {
+    "question": "Menino de 5 anos e 6 meses, com pelos pubianos, odor axilar, acne e crescimento de 9 cm no último ano. O pênis está aumentado (estágio G3) e os testículos medem 2 mL bilateralmente. A idade óssea é de 9 anos; o LH basal ultrassensível é menor que 0,1 UI/L, a testosterona está elevada, assim como o DHEAS e a 17-hidroxiprogesterona; a ressonância de sela túrcica é normal. A irmã de 12 anos tem hirsutismo e ciclos irregulares. Qual a conduta?",
+    "options": [
+      "Hidrocortisona para a hiperplasia adrenal, reavaliando o eixo central depois",
+      "Leuprorrelina 3,75 mg intramuscular a cada 28 dias, pelo avanço da idade óssea",
+      "Cetoconazol e investigação de tumor adrenal virilizante por tomografia",
+      "Letrozol com espironolactona, esquema usado na testotoxicose familiar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Virilização com testículos pré-púberes (2 mL) e LH suprimido indica precocidade GnRH-independente de origem adrenal; DHEAS e 17-hidroxiprogesterona elevados apontam hiperplasia adrenal congênita (deficiência de 21-hidroxilase), com hirsutismo da irmã reforçando o caráter familiar. O tratamento é o glicocorticoide, que suprime o ACTH. Análogo de GnRH, indicado na puberdade precoce central e tentador pela idade óssea avançada, não atua em quadro independente de GnRH, embora a precocidade central secundária possa surgir depois. A testotoxicose teria testículos aumentados, e tumor adrenal não elevaria a 17-hidroxiprogesterona de modo típico."
+  },
+  {
+    "question": "Recém-nascido a termo, com 11 dias de vida, retorna após triagem neonatal com TSH alterado. TSH sérico de 96 mU/L e T4 livre de 0,4 ng/dL (referência 0,9 a 2,3). Tem icterícia prolongada, hérnia umbilical, fontanela posterior ampla, hipotonia leve e língua grande. A mãe tem tireoidite de Hashimoto, está em uso de levotiroxina e com TSH normal; o pediatra cogita quadro transitório por anticorpos maternos e propõe repetir o exame em 4 semanas. Qual a conduta?",
+    "options": [
+      "Iniciar levotiroxina 10 a 15 mcg/kg/dia agora e reavaliar o diagnóstico aos 3 anos",
+      "Aguardar 4 semanas e repetir o TSH, pois anticorpos maternos costumam causar quadro transitório",
+      "Iniciar levotiroxina 2 a 3 mcg/kg/dia, aumentando a dose conforme o TSH em 4 semanas",
+      "Fazer cintilografia de tireoide e iniciar o tratamento só após definir a etiologia"
+    ],
+    "correctIndex": 0,
+    "explanation": "O hipotireoidismo congênito confirmado (TSH muito alto e T4 livre baixo, com sinais clínicos) é emergência neurológica: o hormônio tireoidiano é essencial para o desenvolvimento cerebral até os 2 anos, e a reposição tardia não corrige a lesão instalada. Trata-se de imediato, de preferência nos primeiros 10 dias, com 10 a 15 mcg/kg/dia, sem aguardar exame de imagem. A possibilidade de forma transitória por anticorpos maternos, comum na Hashimoto materna, só se esclarece depois, suspendendo a medicação aos 3 anos. Dose baixa ou espera atrasam o neurodesenvolvimento."
+  },
+  {
+    "question": "Adolescente de 15 anos, 112 kg, IMC de 38 kg/m² e acantose nigricans, usa olanzapina 20 mg/dia há 6 meses, prescrita após primeiro episódio psicótico. Há 5 dias com poliúria, polidipsia e sonolência progressiva. No pronto-socorro: desidratação grave, Glasgow 13, glicemia 880 mg/dL, pH 7,36, bicarbonato 22 mEq/L, cetonemia de 0,6 mmol/L, osmolalidade efetiva de 365 mOsm/kg e sódio corrigido de 150 mEq/L. Qual a conduta inicial?",
+    "options": [
+      "Salina isotônica e reposição lenta do déficit, com insulina só se a glicemia não cair",
+      "Insulina regular intravenosa 0,1 UI/kg/h desde o início, meta de queda de 200 mg/dL/h",
+      "Salina a 0,45% em bolus de 20 mL/kg para corrigir rapidamente a hiperosmolaridade",
+      "Bicarbonato de sódio intravenoso e insulina NPH subcutânea, mantendo a olanzapina"
+    ],
+    "correctIndex": 0,
+    "explanation": "Glicemia muito alta, osmolalidade acima de 320, pH maior que 7,3 e cetose mínima configuram estado hiperglicêmico hiperosmolar, em obeso com diabetes tipo 2 provavelmente precipitado pelo antipsicótico atípico, que causa resistência à insulina. O pilar é a reposição volêmica cuidadosa com salina isotônica; a glicemia já cai com a hidratação, e insulina precoce em dose de cetoacidose agrava a depleção de volume e a queda abrupta da osmolalidade, com risco de edema cerebral. A insulina entra depois, se a glicemia deixar de cair. O bicarbonato não tem indicação com pH 7,36."
+  },
+  {
+    "question": "Adolescente de 15 anos, sexualmente ativa, é levada à Unidade Básica de Saúde pela mãe com 3 meses de humor deprimido, anedonia, hipersonia e lentificação. Aos 11 anos foi diagnosticada com TDAH, sem resposta ao metilfenidato, que aumentou a irritabilidade. Há 8 meses teve 5 dias de euforia, fala acelerada, sono reduzido sem cansaço, gastos excessivos no cartão da mãe e relações sexuais sem proteção. Um tio materno usa lítio há anos. Qual a conduta medicamentosa mais adequada?",
+    "options": [
+      "Lítio, após beta-HCG negativo e contracepção eficaz, sem antidepressivo isolado",
+      "Fluoxetina em monoterapia, com reavaliação do risco de suicídio na primeira semana",
+      "Aumento do metilfenidato associado à sertralina, pois a desatenção explica o quadro",
+      "Imipramina em dose baixa, por se tratar de episódio depressivo e não de mania"
+    ],
+    "correctIndex": 0,
+    "explanation": "O episódio de 5 dias de euforia, redução da necessidade de sono, grandiosidade e comportamento de risco, com história familiar de bipolaridade e falha de TDAH ao estimulante (o TDAH refratário é a pegadinha clássica), caracteriza transtorno bipolar, e o quadro atual é depressão bipolar. Antidepressivo isolado, tentador pela fase depressiva, pode precipitar mania ou ciclagem rápida; o tratamento é com estabilizador de humor, como o lítio. Como a paciente é sexualmente ativa e o lítio é teratogênico, exige teste de gravidez negativo e contracepção."
+  },
+  {
+    "question": "Menina de 14 anos e 3 meses, 133 cm (abaixo do percentil 3), é levada à Unidade Básica de Saúde por ausência de desenvolvimento mamário e de menarca. Tem pescoço curto com pterígio, implantação baixa dos cabelos na nuca e pelos pubianos esparsos (P2); M1. A ginecologista da equipe pede exames: FSH 62 UI/L, LH 30 UI/L, estradiol indetectável, e a ultrassonografia mostra útero pequeno e ovários não visualizados. O cariótipo mostra mosaico 45,X/46,XY. O pai pergunta o que mudará na conduta por causa do resultado. Qual a conduta mais adequada?",
+    "options": [
+      "Gonadectomia profilática pelo risco de gonadoblastoma, com reposição estrogênica gradual",
+      "Reposição estrogênica gradual com ovários mantidos e ultrassonografia pélvica anual",
+      "Teste de estímulo com GnRH e observação até os 16 anos para definir se há atraso constitucional",
+      "Hormônio do crescimento isolado, adiando o estrogênio até atingir a estatura-alvo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ausência de puberdade com baixa estatura, estigmas somáticos e gonadotrofinas muito elevadas indica hipogonadismo hipergonadotrófico, e o cariótipo com mosaico 45,X/46,XY define síndrome de Turner com material do cromossomo Y. A presença de Y eleva o risco de gonadoblastoma nas gônadas disgenéticas, de modo que a gonadectomia profilática é indicada, seguida de reposição estrogênica gradual para induzir a puberdade e proteger o osso. Manter os ovários com ultrassonografia seria a conduta correta no Turner 45,X puro, e esse é o detalhe que a elimina. O atraso constitucional cursa com gonadotrofinas baixas, não com FSH de 62, e não se adia o estrogênio só pelo hormônio do crescimento."
+  },
+  {
+    "question": "Menino de 7 anos, em indução de leucemia linfoblástica aguda, com cateter venoso central totalmente implantado, chega ao pronto atendimento com febre de 38,6 °C aferida uma vez. Está ativo, com PA 100/60 mmHg, FC 112 bpm e perfusão normal, sem foco evidente e com o local do cateter sem sinais flogísticos. O hemograma mostra neutrófilos de 180/mm³. Qual a conduta inicial?",
+    "options": [
+      "Coletar hemoculturas e iniciar cefepima intravenosa em até 60 minutos",
+      "Cefepima associada à vancomicina intravenosa em todos os casos, por causa do cateter",
+      "Aguardar as hemoculturas antes de antibiótico, pois está hemodinamicamente estável",
+      "Amoxicilina-clavulanato por via oral e retorno em 24 horas, já que está estável"
+    ],
+    "correctIndex": 0,
+    "explanation": "Febre de 38,5 °C com neutrófilos abaixo de 500/mm³ em quimioterapia define neutropenia febril de alto risco (indução de leucemia aguda e neutropenia profunda), e o ponto central é o tempo: betalactâmico antipseudomonas em monoterapia, em até 60 minutos, após coletar culturas e sem esperar resultados. A estabilidade hemodinâmica não autoriza esperar nem tratar por via oral, porque neutrófilo baixo apaga os sinais. Vancomicina não é rotina e entra apenas com instabilidade, infecção do cateter ou outra indicação específica, o que não ocorre aqui."
+  },
+  {
+    "question": "Menino de 3 anos, com aniridia bilateral, atraso do desenvolvimento neuropsicomotor e criptorquidia à direita, é levado à Unidade Básica de Saúde porque a mãe sentiu uma massa no flanco direito ao dar banho. Pressão arterial 128/84 mmHg (acima do percentil 95) e hematúria microscópica. A ultrassonografia mostra massa sólida de 9 cm no rim direito. Qual a conduta?",
+    "options": [
+      "Referenciar ao centro oncológico para estadiamento e nefrectomia, sem biópsia",
+      "Biópsia percutânea guiada por ultrassonografia para definir a histologia antes de tratar",
+      "Repetir o ultrassom em 4 semanas e palpar o abdome a cada consulta para ver o crescimento",
+      "Cintilografia com MIBG e catecolaminas urinárias antes de definir a conduta"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aniridia, atraso do desenvolvimento e anomalia geniturinária compõem a síndrome WAGR (deleção 11p13, gene WT1), com risco elevado de tumor de Wilms; massa renal sólida com hipertensão e hematúria confirma a suspeita. A cápsula do Wilms é frágil, e biópsia percutânea ou palpação repetida podem romper o tumor e elevar o estadiamento; por isso o paciente vai ao centro de referência, onde se estadia e opera. Esperar quatro semanas num tumor de crescimento rápido é inaceitável, e a pesquisa de catecolaminas serve ao neuroblastoma, que não explicaria a aniridia."
+  },
+  {
+    "question": "Menino de 8 anos, 1,20 m e 24 kg, nasceu de gestação com oligodrâmnio e hidronefrose bilateral na ultrassonografia obstétrica; teve válvula de uretra posterior tratada no primeiro mês de vida. Na consulta de seguimento, PA de 112/72 mmHg e proteinúria discreta. A creatinina sérica é de 0,95 mg/dL. Pela equação de Schwartz à beira do leito (k = 0,413), qual a taxa de filtração glomerular estimada e a classificação?",
+    "options": [
+      "Cerca de 52 mL/min/1,73 m², estágio G3a da DRC",
+      "Cerca de 69 mL/min/1,73 m², estágio G2 da DRC",
+      "Cerca de 105 mL/min/1,73 m², estágio G1 da DRC",
+      "Cerca de 10 mL/min/1,73 m², estágio G5 da DRC"
+    ],
+    "correctIndex": 0,
+    "explanation": "A equação é TFG = 0,413 x estatura (cm) / creatinina (mg/dL): 0,413 x 120 / 0,95, o que dá cerca de 52 mL/min/1,73 m², faixa G3a (45 a 59), compatível com doença renal crônica secundária à uropatia obstrutiva, cuja história pré-natal de oligodrâmnio é típica. Usar k = 0,55 (valor da equação antiga) daria cerca de 69, estágio G2, o erro mais tentador. Trocar a estatura pelo peso ou ignorar a conversão de unidade leva a valores absurdos, como os dos outros distratores."
+  },
+  {
+    "question": "Adolescente de 14 anos, com edema periorbital e de membros inferiores há 3 semanas, artralgias, queda de cabelo e eritema malar. PA 142/92 mmHg. Urina com proteína 4+ e hemácias dismórficas; relação proteína/creatinina de 5,8; albumina de 1,9 g/dL; creatinina de 1,3 mg/dL (elevada para a idade); C3 e C4 baixos; FAN 1:1280 e anti-dsDNA positivo. O médico da Unidade Básica de Saúde, pensando em síndrome nefrótica idiopática, planeja prednisolona 60 mg/m²/dia. Qual a conduta?",
+    "options": [
+      "Biópsia renal antes da imunossupressão, pois há marcadores atípicos de nefrite lúpica",
+      "Prednisolona 60 mg/m²/dia por 4 a 6 semanas e biópsia somente se houver corticorresistência",
+      "Ciclofosfamida e pulsos de metilprednisolona imediatos, sem biópsia, pelo anti-dsDNA positivo",
+      "Albumina com furosemida e IECA, adiando o corticoide até a normalização do C3"
+    ],
+    "correctIndex": 0,
+    "explanation": "A criança com síndrome nefrótica típica, sem atipias, recebe prednisolona sem biópsia. Aqui há fatores atípicos: adolescente, hipertensão, hematúria, creatinina elevada e C3 baixo, além de FAN e anti-dsDNA positivos com manifestações extrarrenais, o que indica nefrite lúpica com quadro nefrótico-nefrítico. A classe histológica orienta a intensidade da imunossupressão, de modo que a biópsia precede o tratamento. O corticoide empírico seria correto sem as atipias, e esperar o C3 normalizar apenas atrasa o tratamento."
+  },
+  {
+    "question": "Menina de 6 anos é levada à Unidade Básica de Saúde pela avó com corrimento vaginal purulento há 5 dias e disúria. A avó pede que o caso não seja 'espalhado', porque o padrasto, que cuida da menina à tarde, é muito querido. A menina não relata nenhum abuso. Há hiperemia vulvar e secreção purulenta, e a cultura isola Neisseria gonorrhoeae. Qual a conduta?",
+    "options": [
+      "Tratar, testar HIV e sífilis, notificar e comunicar o Conselho Tutelar sem aguardar relato",
+      "Tratar e aguardar relato espontâneo da criança nas consultas antes de qualquer comunicação",
+      "Tratar e orientar a avó a registrar boletim de ocorrência, pois a notificação depende da família",
+      "Tratar e interrogar a criança sobre o padrasto para confirmar o abuso antes de notificar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gonorreia em criança pré-púbere sem outra via de transmissão é, por si só, suspeita de violência sexual, e a suspeita já obriga à notificação compulsória e à comunicação ao Conselho Tutelar, independentemente de relato, de boletim de ocorrência e de autorização da família. O tratamento e a testagem de HIV, sífilis e hepatites acontecem em paralelo. Aguardar relato ou confirmar o abuso por interrogatório é revitimizante e atrasa a proteção; a conduta de maior peso é proteger, não provar."
+  }
+];
+
+var LETTERS = ['A','B','C','D','E','F'];
+var SHUFFLE = true, LOCK = true;
+
+var S = { view:'home', started:false, finished:false, i:0, order:[], answers:[], open:{}, filter:'all', warn:false, chat:{} };
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function build(){
+  var qs = QUIZ.map(function(q,id){ return { question:q.question, options:q.options.slice(), correctIndex:q.correctIndex, explanation:q.explanation, image:q.image, imageCaption:q.imageCaption, id:id }; });
+  if (!SHUFFLE) return qs;
+  for (var i=qs.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=qs[i]; qs[i]=qs[j]; qs[j]=t; }
+  return qs.map(function(q){
+    var correct = q.options[q.correctIndex], o = q.options.slice();
+    for (var i=o.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=o[i]; o[i]=o[j]; o[j]=t; }
+    q.options = o; q.correctIndex = o.indexOf(correct); return q;
+  });
+}
+
+/* ── ações ─────────────────────────────────────────────────────────────────── */
+var A = {
+  home:      function(){ S.view='home'; S.started=false; S.finished=false; up(0); },
+  resumo:    function(){ S.view='resumo'; up(0); },
+  start:     function(){ var o=build(); S.view='quiz'; S.started=true; S.finished=false; S.i=0; S.order=o;
+                         S.answers=new Array(o.length).fill(null); S.open={}; S.filter='all'; S.warn=false; up(0); },
+  restart:   function(){ A.start(); },
+  sair:      function(){ S.view='home'; S.started=false; up(0); },   // guarda as respostas
+  retomar:   function(){ S.view='quiz'; S.started=true; S.finished=false; S.warn=false; up(0); },
+  go:        function(n){ if(n<0||n>S.order.length-1) return; S.i=n; S.warn=false; render(); },
+  jump:      function(n){ if(S.finished){ S.finished=false; S.i=n; S.warn=false; } else { if(n<0||n>S.order.length-1) return; S.i=n; S.warn=false; } up(0,'smooth'); },
+  pick:      function(n){ if(LOCK && S.answers[S.i]!==null) return; S.answers[S.i]=n; render(); },
+  prev:      function(){ A.go(S.i-1); },
+  next:      function(){ if(S.i<S.order.length-1) A.go(S.i+1); else A.finish(); },
+  finish:    function(){ var b=S.answers.filter(function(a){return a===null}).length;
+                         if(b>0 && !S.warn){ S.warn=true; render(); return; } S.finished=true; S.warn=false; up(0); },
+  force:     function(){ S.finished=true; S.warn=false; up(0); },
+  gotoBlank: function(){ var n=S.answers.findIndex(function(a){return a===null}); if(n>=0) A.go(n); },
+  back:      function(){ S.finished=false; S.warn=false; up(0); },
+  filter:    function(k){ S.filter=k; render(); },
+  toggle:    function(n){ S.open[n]=!S.open[n]; render(); },
+  toggleAll: function(){ var r=reviewList(), all=r.length>0 && r.every(function(x){return S.open[x.idx]});
+                         S.open={}; if(!all) r.forEach(function(x){ S.open[x.idx]=true; }); render(); }
+};
+function up(top, beh){ render(); window.scrollTo({ top: top||0, behavior: beh||'auto' }); }
+
+/* Aberto por duplo clique (file://) volta para o indice local; servido pela web,
+   volta para o publicado. Os dois listam os mesmos materiais. */
+function idxHref(){
+  var local = (typeof location !== 'undefined' && location.protocol === 'file:');
+  return local ? '../index_local.html' : '../index.html';
+}
+function emAndamento(){
+  return S.order.length > 0 && !S.finished &&
+         S.answers.some(function(a){ return a !== null; });
+}
+
+/* ── header ────────────────────────────────────────────────────────────────── */
+function renderHeader(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var left =
+    '<div style="min-width:0">' +
+      '<div style="display:flex;align-items:center;gap:8px;'+mono+';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8578">' +
+        '<a href="'+idxHref()+'" class="h-ink" style="color:#2b57cc;text-decoration:none;white-space:nowrap">\u2190 Materiais</a>' +
+        '<span style="color:#d3cec4">/</span>' +
+        '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(EYEBROW)+'</span>' +
+      '</div>' +
+      '<h1 style="margin:1px 0 0;font-family:\'Newsreader\',Georgia,serif;font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.15">'+esc(TITLE)+'</h1>' +
+    '</div>';
+
+  var right = '';
+  if (S.view === 'quiz' && S.started) {
+    var hit = counts().hit;
+    right = '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0">' +
+              '<button type="button" data-act="sair" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:9px;padding:6px 11px;'+mono+';font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;transition:border-color .15s ease">Sair</button>' +
+              '<div style="display:flex;align-items:center;gap:6px">' +
+                '<span style="'+mono+';font-size:15px;font-weight:600;letter-spacing:-.02em">'+hit+'</span>' +
+                '<span style="'+mono+';font-size:11px;color:#8a8578">/ '+S.order.length+'</span>' +
+              '</div></div>';
+  } else if (S.view !== 'home') {
+    right = '<button type="button" data-act="home" class="h-line" style="flex-shrink:0;background:none;border:1px solid #ddd8ce;border-radius:9px;padding:7px 13px;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;transition:border-color .15s ease">← Início</button>';
+  }
+
+  var html = '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:'+(S.view==='quiz'&&S.started?'10px':'2px')+'">'+left+right+'</div>';
+
+  if (S.view === 'quiz' && S.started) {
+    var c = counts();
+    var rail = S.order.map(function(q,n){
+      var a = S.answers[n], cur = n===S.i && !S.finished, bg = '#d3cec4';
+      if (a!==null) bg = (a===q.correctIndex) ? '#2e7d55' : '#c04437';
+      if (cur && a===null) bg = '#121a2b';
+      var st = a===null ? 'em branco' : (a===q.correctIndex ? 'correta' : 'incorreta');
+      return '<button type="button" data-act="jump" data-n="'+n+'" title="Questão '+(n+1)+' — '+st+'" aria-label="Questão '+(n+1)+' — '+st+'" style="flex:1 1 0;min-width:0;background:none;border:0;padding:13px 0;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center">' +
+             '<span style="display:block;width:100%;border-radius:99px;transition:height .18s ease,background .18s ease,box-shadow .18s ease;height:'+(cur?'17px':'9px')+';background:'+bg+';box-shadow:'+(cur?'0 0 0 3px rgba(18,26,43,.13)':'none')+'"></span></button>';
+    }).join('');
+    html += '<div><div style="display:flex;align-items:center;gap:3px">'+rail+'</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-2px">' +
+              '<div style="'+mono+';font-size:11px;letter-spacing:.04em;color:#5b6478">Questão '+pad(S.i+1)+' / '+S.order.length+'</div>' +
+              '<div style="display:flex;align-items:center;gap:12px;'+mono+';font-size:10.5px;color:#8a8578">' +
+                dot('#2e7d55',c.hit)+dot('#c04437',c.miss)+dot('#d3cec4',c.blank) +
+              '</div></div></div>';
+  }
+  document.getElementById('hdr').innerHTML = html;
+}
+function dot(color,n){ return '<span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:99px;background:'+color+';display:block"></span>'+n+'</span>'; }
+
+function counts(){
+  var hit=0, miss=0, blank=0;
+  S.answers.forEach(function(a,n){
+    if (a===null) blank++;
+    else if (S.order[n] && a===S.order[n].correctIndex) hit++;
+    else miss++;
+  });
+  return { hit:hit, miss:miss, blank:blank, total:S.order.length };
+}
+
+/* ── tela inicial ──────────────────────────────────────────────────────────── */
+function renderHome(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var secoes = (document.getElementById('resumoSrc').textContent.match(/<h2/g)||[]).length;
+  var cell = function(v,l){
+    return '<div style="background:#faf9f6;padding:16px 14px">' +
+      '<div style="'+mono+';font-size:22px;font-weight:500;letter-spacing:-.03em">'+v+'</div>' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a8578;margin-top:3px">'+l+'</div></div>';
+  };
+  var card = function(act,tag,titulo,desc,cta){
+    return '<button type="button" data-act="'+act+'" class="h-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;background:#fff;border:1px solid #e4e0d8;border-radius:18px;padding:24px 22px;cursor:pointer;transition:border-color .16s ease,transform .14s ease;box-shadow:0 1px 2px rgba(18,26,43,.04),0 12px 28px -20px rgba(18,26,43,.18)">' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:12px">'+tag+'</div>' +
+      '<div style="font-family:\'Newsreader\',Georgia,serif;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px">'+titulo+'</div>' +
+      '<div style="font-size:14px;line-height:1.6;color:#5b6478;margin-bottom:18px;text-wrap:pretty">'+desc+'</div>' +
+      '<div style="'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#121a2b">'+cta+'</div></button>';
+  };
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:56px 0 0;animation:qFade .3s ease">' +
+      '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:16px">Material de revisão</div>' +
+      '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:40px;line-height:1.08;font-weight:400;letter-spacing:-.025em;margin:0 0 18px;text-wrap:pretty">'+esc(SUBTITLE)+'</h2>' +
+      '<p style="font-size:15.5px;line-height:1.65;color:#5b6478;margin:0 0 30px;max-width:52ch;text-wrap:pretty">'+esc(INTRO)+'</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:1px;background:#e4e0d8;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden;margin-bottom:32px">' +
+        cell(QUIZ.length,'Questões') + cell(secoes,'Seções') + cell('~'+Math.round(QUIZ.length*0.75),'Minutos') +
+      '</div>' +
+      '<div class="home-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+        (emAndamento()
+          ? card('retomar','Em andamento','Quiz',
+                 'Você parou na questão '+pad(S.i+1)+' de '+S.order.length+', com '+
+                 (S.order.length-counts().blank)+' respondida'+((S.order.length-counts().blank)===1?'':'s')+
+                 '. Suas respostas continuam guardadas.','Retomar →')
+          : card('start','Praticar','Quiz', QUIZ.length+' questões de múltipla escolha, com explicação assim que você responde e gabarito comentado no fim.','Começar →')) +
+        card('resumo','Estudar','Resumo','O conteúdo da aula em texto corrido, organizado em '+secoes+' seções para leitura antes da prova.','Ler →') +
+      '</div>' +
+      '<div style="margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;'+mono+';font-size:11px;color:#8a8578">' +
+        '<span>← →&nbsp; navegar</span><span>1–'+maxOpts()+'&nbsp; responder</span><span>Enter&nbsp; avançar</span>' +
+        (emAndamento() ? '<button type="button" data-act="start" class="h-ink" style="background:none;border:0;padding:0;'+mono+';font-size:11px;color:#8a8578;cursor:pointer;text-decoration:underline;text-underline-offset:3px">recomeçar do zero</button>' : '') +
+        '</div>' +
+    '</section>';
+}
+function maxOpts(){ return QUIZ.reduce(function(m,q){ return Math.max(m,q.options.length); },0); }
+
+/* ── resumo ────────────────────────────────────────────────────────────────── */
+function renderResumo(){
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:34px 0 0;animation:qFade .3s ease">' +
+      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:14px">Resumo</div>' +
+      '<div class="rsm">' + document.getElementById('resumoSrc').textContent + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:38px;padding-top:24px;border-top:1px solid #e4e0d8">' +
+        '<button type="button" data-act="start" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">Fazer o quiz →</button>' +
+        '<button type="button" data-act="home" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Voltar ao início</button>' +
+      '</div></section>';
+}
+
+/* imagem da questao — data URI ja resolvida pelo montar_quiz.py */
+function figura(q, cls){
+  if (!q.image) return '';
+  return '<figure class="fig'+(cls?' '+cls:'')+'"><img src="'+q.image+'" alt="'+esc(q.imageCaption||'Imagem da questão')+'">' +
+         (q.imageCaption ? '<figcaption>'+esc(q.imageCaption)+'</figcaption>' : '') + '</figure>';
+}
+
+/* ── questão ───────────────────────────────────────────────────────────────── */
+function renderQuestion(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var q = S.order[S.i], ans = S.answers[S.i], reveal = ans !== null;
+
+  var status = 'Não respondida', sColor = '#8a8578';
+  if (reveal) { var ok = ans===q.correctIndex; status = ok?'Você acertou':'Você errou'; sColor = ok?'#2e7d55':'#c04437'; }
+
+  var opts = q.options.map(function(text,n){
+    var isC = n===q.correctIndex, isMine = n===ans;
+    var bd='#e4e0d8', bg='#fff', fg='#121a2b', bBg='#f2efe9', bFg='#8a8578', mark='', mColor='', op='1', hbd='#2b57cc';
+    if (reveal) {
+      op = (isC||isMine) ? '1' : '.62';
+      if (isC)               { bd='#8fc7a7'; bg='#eef7f1'; fg='#1f5c3e'; bBg='#2e7d55'; bFg='#fff'; mark='✓'; mColor='#2e7d55'; }
+      if (isMine && !isC)    { bd='#e0a49a'; bg='#fdf0ee'; fg='#8f2f25'; bBg='#c04437'; bFg='#fff'; mark='✕'; mColor='#c04437'; }
+    } else if (isMine)       { bd='#121a2b'; bg='#f7f6f2'; bBg='#121a2b'; bFg='#f5f3ef'; }
+    var locked = reveal && LOCK;
+    return '<button type="button" data-act="pick" data-n="'+n+'" class="h-opt'+(locked?' locked':'')+'" style="--hbd:'+hbd+';display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;padding:14px 15px;border-radius:13px;font-size:15px;line-height:1.5;transition:border-color .15s ease,background .15s ease,transform .12s ease;border:1.5px solid '+bd+';background:'+bg+';color:'+fg+';cursor:'+(locked?'default':'pointer')+';opacity:'+op+'">' +
+      '<span style="flex-shrink:0;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:11.5px;font-weight:600;margin-top:1px;background:'+bBg+';color:'+bFg+'">'+LETTERS[n]+'</span>' +
+      '<span style="flex:1;min-width:0;text-wrap:pretty">'+esc(text)+'</span>' +
+      (mark ? '<span style="flex-shrink:0;'+mono+';font-size:14px;font-weight:600;margin-top:1px;color:'+mColor+'">'+mark+'</span>' : '') +
+      '</button>';
+  }).join('');
+
+  var expl = reveal ? '<div style="margin-top:20px;padding:16px 18px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 12px 12px 0;animation:qFade .26s ease">' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:8px">Por quê</div>' +
+      '<p style="margin:0;font-size:14.5px;line-height:1.68;color:#39404f;text-wrap:pretty">'+esc(q.explanation)+'</p></div>' : '';
+
+  var blank = counts().blank;
+  var warn = S.warn ? '<div style="margin-top:14px;padding:15px 17px;background:#fdf7e9;border:1px solid #e8d5a3;border-radius:14px;animation:qFade .22s ease">' +
+      '<p style="margin:0 0 12px;font-size:14px;line-height:1.55;color:#6b5620">'+blank+(blank===1?' questão ainda está em branco.':' questões ainda estão em branco.')+' Você pode voltar nelas ou finalizar assim mesmo.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+        '<button type="button" data-act="gotoBlank" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer">Ir para a 1ª em branco</button>' +
+        '<button type="button" data-act="force" style="background:none;color:#6b5620;border:1px solid #e8d5a3;border-radius:9px;padding:9px 16px;font-size:13px;cursor:pointer">Finalizar assim mesmo</button>' +
+      '</div></div>' : '';
+
+  var last = S.i === S.order.length-1;
+  var early = !last && (S.order.length - blank) > 0;
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:26px 0 0">' +
+      '<article style="background:#fff;border:1px solid #e4e0d8;border-radius:18px;padding:26px 22px 24px;box-shadow:0 1px 2px rgba(18,26,43,.04),0 12px 28px -18px rgba(18,26,43,.18)">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">' +
+          '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc">Questão '+pad(S.i+1)+'</div>' +
+          '<div style="'+mono+';font-size:10.5px;letter-spacing:.06em;color:'+sColor+'">'+status+'</div>' +
+        '</div>' +
+        '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:22px;line-height:1.42;font-weight:400;letter-spacing:-.012em;margin:0 0 22px;text-wrap:pretty">'+esc(q.question)+'</h2>' +
+        figura(q, 'qfig') +
+        '<div style="display:flex;flex-direction:column;gap:9px">'+opts+'</div>' + expl +
+        (reveal ? chatBox(q, ans===q.correctIndex) : '') +
+      '</article>' + warn +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px">' +
+        '<button type="button" data-act="prev" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:12px 18px;font-size:14px;cursor:pointer;transition:border-color .15s ease,color .15s ease;color:'+(S.i===0?'#c4bfb4':'#121a2b')+';pointer-events:'+(S.i===0?'none':'auto')+'">← Anterior</button>' +
+        '<div style="display:flex;align-items:center;gap:8px">' +
+          (early ? '<button type="button" data-act="finish" class="h-ink" style="background:none;border:0;padding:12px 6px;'+mono+';font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8578;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Finalizar</button>' : '') +
+          '<button type="button" data-act="next" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:12px 22px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">'+(last?'Finalizar':'Próxima →')+'</button>' +
+        '</div></div></section>';
+}
+
+/* ── resultado + gabarito comentado ────────────────────────────────────────── */
+function reviewList(){
+  return S.order.map(function(q,n){
+    var a = S.answers[n], ok = a!==null && a===q.correctIndex;
+    return { idx:n, ok:ok, blank:a===null, q:q, a:a };
+  }).filter(function(r){
+    return S.filter==='all' || (S.filter==='wrong'&&!r.ok&&!r.blank) || (S.filter==='right'&&r.ok) || (S.filter==='blank'&&r.blank);
+  });
+}
+
+function renderResult(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var c = counts(), pct = c.total ? Math.round(c.hit/c.total*100) : 0;
+
+  var title='Precisa revisar', msg='Releia o material com atenção e refaça o quiz — as explicações abaixo cobrem cada erro.';
+  if (pct>=90)      { title='Domínio sólido';   msg='Desempenho excelente. Confira as explicações das que escaparam e siga em frente.'; }
+  else if (pct>=70) { title='Bom desempenho';   msg='Base consistente. Revise os pontos errados abaixo para fechar as lacunas.'; }
+  else if (pct>=50) { title='Meio do caminho';  msg='Você acertou o essencial, mas há lacunas. Comece pelo filtro de erradas.'; }
+
+  var stat = function(v,l,color){
+    return '<div style="background:#faf9f6;padding:14px 10px">' +
+      '<div style="'+mono+';font-size:19px;font-weight:500;color:'+color+'">'+v+'</div>' +
+      '<div style="'+mono+';font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a8578;margin-top:2px">'+l+'</div></div>';
+  };
+
+  var fdefs = [['all','Todas',c.total],['wrong','Erradas',c.miss],['right','Certas',c.hit],['blank','Em branco',c.blank]];
+  var filters = fdefs.map(function(f){
+    var on = S.filter===f[0];
+    return '<button type="button" data-act="filter" data-k="'+f[0]+'" class="h-line" style="border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer;transition:all .15s ease;border:1px solid '+(on?'#121a2b':'#ddd8ce')+';background:'+(on?'#121a2b':'transparent')+';color:'+(on?'#f5f3ef':'#5b6478')+'">'+f[1]+' '+f[2]+'</button>';
+  }).join('');
+
+  var list = reviewList();
+  var allOpen = list.length>0 && list.every(function(r){ return S.open[r.idx]; });
+
+  var cards = list.map(function(r){
+    var numBg='#f0ede7', numFg='#8a8578';
+    if (!r.blank) { if (r.ok) { numBg='#e3f0e8'; numFg='#1f5c3e'; } else { numBg='#fbe6e2'; numFg='#8f2f25'; } }
+    var open = !!S.open[r.idx];
+    var body = '';
+    if (open) {
+      var opts = r.q.options.map(function(text,n){
+        var isC = n===r.q.correctIndex, isMine = n===r.a;
+        var bd='#eeebe4', bg='#fbfaf8', fg='#5b6478', bBg='#f0ede7', bFg='#8a8578', tag='', tBg='', tFg='';
+        if (isC)            { bd='#bcdcc9'; bg='#eef7f1'; fg='#1f5c3e'; bBg='#2e7d55'; bFg='#fff'; tag='Correta'; tBg='#d9ede1'; tFg='#1f5c3e'; }
+        if (isMine && !isC) { bd='#eec4bd'; bg='#fdf0ee'; fg='#8f2f25'; bBg='#c04437'; bFg='#fff'; tag='Sua resposta'; tBg='#f7ddd8'; tFg='#8f2f25'; }
+        if (isMine && isC)  { tag='Sua resposta ✓'; }
+        return '<div style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:11px;font-size:14px;line-height:1.5;border:1px solid '+bd+';background:'+bg+';color:'+fg+'">' +
+          '<span style="flex-shrink:0;width:21px;height:21px;border-radius:6px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:10.5px;font-weight:600;background:'+bBg+';color:'+bFg+'">'+LETTERS[n]+'</span>' +
+          '<span style="flex:1;min-width:0;text-wrap:pretty">'+esc(text)+'</span>' +
+          (tag ? '<span style="flex-shrink:0;'+mono+';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;margin-top:1px;background:'+tBg+';color:'+tFg+'">'+tag+'</span>' : '') +
+          '</div>';
+      }).join('');
+      body = '<div style="padding:2px 15px 18px;animation:qDrawer .2s ease">' +
+        '<div style="height:1px;background:#eeebe4;margin:0 0 16px"></div>' +
+        '<p style="font-family:\'Newsreader\',Georgia,serif;font-size:18px;line-height:1.5;margin:0 0 16px;text-wrap:pretty">'+esc(r.q.question)+'</p>' +
+        figura(r.q) +
+        '<div style="display:flex;flex-direction:column;gap:7px">'+opts+'</div>' +
+        '<div style="margin-top:16px;padding:14px 16px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 11px 11px 0">' +
+          '<div style="'+mono+';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:7px">Por quê</div>' +
+          '<p style="margin:0;font-size:14px;line-height:1.65;color:#39404f;text-wrap:pretty">'+esc(r.q.explanation)+'</p></div>' +
+        '<button type="button" data-act="jump" data-n="'+r.idx+'" style="margin-top:14px;background:none;border:0;padding:0;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#2b57cc;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Abrir no quiz →</button></div>';
+    }
+    return '<div style="background:#fff;border:1px solid '+(open?'#c9c3b6':'#e4e0d8')+';border-radius:14px;overflow:hidden;transition:border-color .15s ease">' +
+      '<button type="button" data-act="toggle" data-n="'+r.idx+'" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:14px 15px;cursor:pointer">' +
+        '<span style="flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:12px;font-weight:600;background:'+numBg+';color:'+numFg+'">'+pad(r.idx+1)+'</span>' +
+        '<span style="flex:1;min-width:0;font-size:14px;line-height:1.45;color:#39404f;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">'+esc(r.q.question)+'</span>' +
+        '<span style="flex-shrink:0;'+mono+';font-size:16px;color:#8a8578;width:16px;text-align:center">'+(open?'−':'+')+'</span>' +
+      '</button>' + body + '</div>';
+  }).join('');
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:34px 0 0;animation:qFade .3s ease">' +
+      '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:14px">Resultado</div>' +
+      '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:36px;line-height:1.12;font-weight:400;letter-spacing:-.025em;margin:0 0 8px">'+title+'</h2>' +
+      '<p style="font-size:15px;line-height:1.6;color:#5b6478;margin:0 0 24px;max-width:48ch;text-wrap:pretty">'+msg+'</p>' +
+      '<div style="height:8px;border-radius:99px;background:#e4e0d8;overflow:hidden;margin-bottom:10px">' +
+        '<div style="height:100%;border-radius:99px;background:#121a2b;transition:width .7s cubic-bezier(.22,1,.36,1);width:'+pct+'%"></div></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e4e0d8;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden;margin-bottom:34px">' +
+        stat(c.hit,'Certas','#2e7d55')+stat(c.miss,'Erradas','#c04437')+stat(c.blank,'Branco','#8a8578')+stat(pct+'%','Aproveit.','#2b57cc') +
+      '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">' +
+        '<h3 style="font-family:\'Newsreader\',Georgia,serif;font-size:22px;font-weight:500;letter-spacing:-.015em;margin:0">Gabarito comentado</h3>' +
+        '<button type="button" data-act="toggleAll" class="h-ink" style="background:none;border:0;padding:6px 0;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;text-decoration:underline;text-underline-offset:3px">'+(allOpen?'Recolher tudo':'Expandir tudo')+'</button>' +
+      '</div>' +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px">'+filters+'</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">'+cards+'</div>' +
+      (list.length===0 ? '<div style="padding:38px 16px;text-align:center;color:#8a8578;font-size:14px;border:1px dashed #ddd8ce;border-radius:14px">Nenhuma questão neste filtro.</div>' : '') +
+      '<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:28px;padding-top:24px;border-top:1px solid #e4e0d8">' +
+        '<button type="button" data-act="restart" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">Refazer o quiz</button>' +
+        '<button type="button" data-act="back" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Voltar às questões</button>' +
+        '<button type="button" data-act="resumo" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Ler o resumo</button>' +
+      '</div></section>';
+}
+
+/* ── render + eventos ──────────────────────────────────────────────────────── */
+
+/* ─── Tutor DeepSeek — só local, só quando a questão foi errada ──────────────
+   A chave vem de ../deepseek_key.js, que não existe na versão publicada: online
+   o arquivo dá 404, dsOn() vira false e o chat simplesmente não é renderizado.
+   O histórico fica em S.chat[idDaQuestao] e sobrevive ao re-render do stage. */
+var DS_MODEL = 'deepseek-flash';
+var DS_URL   = 'https://api.deepseek.com/chat/completions';
+var NLJS     = String.fromCharCode(10);
+var DS_MONO  = "font-family:'IBM Plex Mono',monospace";
+var DS_SANS  = "font-family:'IBM Plex Sans',system-ui,sans-serif";
+
+function dsOn(){ return typeof window.DEEPSEEK_KEY === 'string' && window.DEEPSEEK_KEY.length > 10; }
+
+
+/* ─── markdown do chat ───────────────────────────────────────────────────────
+   O modelo responde em markdown (**negrito**, listas, `codigo`, tabelas). O texto
+   vem de fora, entao a ordem importa: ESCAPA TUDO primeiro com esc() e so depois
+   aplica formatacao — assim nenhuma tag vinda da resposta vira HTML de verdade.
+   Como esc() ja trocou > por &gt;, a citacao casa com &gt; e nao com >.
+   Trechos de codigo saem de cena por um marcador NUL, que nao pode existir
+   no texto escapado, e voltam no fim — assim ` ` protege o que esta dentro. */
+function mdIn(t){
+  var Z = String.fromCharCode(0), codes = [];
+  t = t.replace(/`([^`]+)`/g, function(_, c){
+    codes.push(c);
+    return Z + 'c' + (codes.length - 1) + Z;
+  });
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  t = t.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  t = t.replace(/(^|[\s(])_([^_\n]+)_/g, '$1<em>$2</em>');
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener" style="color:#2b57cc">$1</a>');
+  return t.replace(new RegExp(Z + 'c([0-9]+)' + Z, 'g'), function(_, i){
+    return '<code style="' + DS_MONO + ';font-size:12px;background:#f2efe9;' +
+           'border-radius:4px;padding:1px 5px">' + codes[i] + '</code>';
+  });
+}
+
+function mdChat(txt){
+  var Z = String.fromCharCode(0);
+  var t = esc(String(txt == null ? '' : txt));
+  var blocos = [];
+  t = t.replace(/```[a-zA-Z]*\n?([\s\S]*?)```/g, function(_, c){
+    blocos.push(c.replace(/\n+$/, ''));
+    return Z + 'b' + (blocos.length - 1) + Z;
+  });
+
+  var linhas = t.split('\n'), out = [], lista = null, par = [];
+  function fechaLista(){ if (lista) { out.push('</' + lista + '>'); lista = null; } }
+  function fechaPar(){
+    if (par.length) { out.push('<p style="margin:0 0 9px">' + mdIn(par.join(' ')) + '</p>'); par = []; }
+  }
+  function fecha(){ fechaPar(); fechaLista(); }
+
+  for (var i = 0; i < linhas.length; i++){
+    var l = linhas[i], t2 = l.trim();
+    if (!t2) { fecha(); continue; }
+
+    var bl = t2.match(new RegExp('^' + Z + 'b([0-9]+)' + Z + '$'));
+    if (bl) {
+      fecha();
+      out.push('<pre style="margin:0 0 9px;padding:9px 11px;background:#f7f6f2;border-radius:9px;' +
+               'overflow-x:auto;' + DS_MONO + ';font-size:12px;line-height:1.5">' + blocos[bl[1]] + '</pre>');
+      continue;
+    }
+
+    // tabela: linha com | ... | seguida da separadora | --- | --- |
+    if (t2.charAt(0) === '|' && i + 1 < linhas.length && /^\|[\s:|-]+\|$/.test(linhas[i+1].trim())) {
+      fecha();
+      var celulas = function(linha){
+        return linha.trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return mdIn(c.trim()); });
+      };
+      var cab = celulas(t2), corpo = [];
+      i += 2;
+      while (i < linhas.length && linhas[i].trim().charAt(0) === '|') { corpo.push(celulas(linhas[i].trim())); i++; }
+      i--;
+      var cel = 'padding:5px 9px;border-bottom:1px solid #eae6de;text-align:left;vertical-align:top';
+      out.push('<div style="overflow-x:auto;margin:0 0 9px">' +
+        '<table style="border-collapse:collapse;font-size:12.5px;width:100%">' +
+        '<thead><tr>' + cab.map(function(c){ return '<th style="' + cel + ';font-weight:600">' + c + '</th>'; }).join('') + '</tr></thead>' +
+        '<tbody>' + corpo.map(function(r){
+          return '<tr>' + r.map(function(c){ return '<td style="' + cel + '">' + c + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>');
+      continue;
+    }
+
+    var h = t2.match(/^#{1,6}\s+(.*)$/);
+    if (h) {
+      fecha();
+      out.push('<div style="font-weight:600;color:#121a2b;margin:11px 0 5px">' + mdIn(h[1]) + '</div>');
+      continue;
+    }
+
+    if (/^(---+|\*\*\*+)$/.test(t2)) {
+      fecha();
+      out.push('<hr style="border:0;border-top:1px solid #eae6de;margin:11px 0">');
+      continue;
+    }
+
+    var cit = t2.match(/^&gt;\s?(.*)$/);
+    if (cit) {
+      fecha();
+      out.push('<div style="margin:0 0 9px;padding:7px 11px;border-left:2.5px solid #c9d6f7;' +
+               'background:#f7f9fe;border-radius:0 7px 7px 0">' + mdIn(cit[1]) + '</div>');
+      continue;
+    }
+
+    var mUl = t2.match(/^[-*•]\s+(.*)$/);
+    var mOl = t2.match(/^\d+[.)]\s+(.*)$/);
+    if (mUl || mOl) {
+      var tipo = mUl ? 'ul' : 'ol';
+      fechaPar();
+      if (lista !== tipo) {
+        fechaLista();
+        out.push('<' + tipo + ' style="margin:0 0 9px;padding-left:19px">');
+        lista = tipo;
+      }
+      out.push('<li style="margin:3px 0">' + mdIn((mUl || mOl)[1]) + '</li>');
+      continue;
+    }
+
+    fechaLista();
+    par.push(t2);
+  }
+  fecha();
+  return out.join('');
+}
+
+function msgHTML(m){
+  if (m.role === 'user')
+    return '<div style="margin:0 0 10px;text-align:right">' +
+      '<span style="display:inline-block;max-width:88%;text-align:left;background:#f2efe9;' +
+      'border-radius:12px 12px 3px 12px;padding:9px 12px;font-size:13.5px;line-height:1.6;' +
+      'color:#39404f;text-wrap:pretty">' + esc(m.content) + '</span></div>';
+  return '<div style="margin:0 0 12px">' +
+    '<div style="' + DS_MONO + ';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;' +
+    'color:#2b57cc;margin-bottom:4px">DeepSeek</div>' +
+    '<div style="font-size:13.5px;line-height:1.65;color:#39404f;text-wrap:pretty">' +
+    mdChat(m.content) + '</div></div>';
+}
+
+function chatBox(q, acertou){
+  if (!dsOn()) return '';
+  var chamada = acertou ? 'Quer ir mais fundo?' : 'Ainda com dúvida?';
+  var dica = acertou ? 'Por que as outras estão erradas?' : 'Por que a que eu marquei está errada?';
+  var hist = (S.chat[q.id] || []).map(msgHTML).join('');
+  return '<div id="ds" data-qid="' + q.id + '" style="margin-top:14px;border:1px solid #e4e0d8;' +
+      'border-radius:14px;background:#fff;overflow:hidden;animation:qFade .26s ease">' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:11px 15px;' +
+        'border-bottom:1px solid #f0ede6;background:#faf9f6">' +
+        '<span style="' + DS_MONO + ';font-size:10px;letter-spacing:.16em;text-transform:uppercase;' +
+        'color:#2b57cc">' + chamada + '</span>' +
+        '<span style="font-size:12px;color:#8a8578">pergunte ao DeepSeek</span></div>' +
+      '<div id="dsLog" style="max-height:280px;overflow-y:auto;padding:' + (hist ? '12px 15px' : '0') + '">' +
+        hist + '</div>' +
+      '<div style="display:flex;gap:8px;padding:11px 12px;border-top:1px solid #f0ede6">' +
+        '<input id="dsIn" type="text" autocomplete="off" ' +
+          'placeholder="' + dica + '" ' +
+          'style="flex:1;min-width:0;border:1px solid #e4e0d8;border-radius:10px;padding:10px 12px;' +
+          'font-size:13.5px;' + DS_SANS + ';color:#121a2b;background:#fff;outline:none">' +
+        '<button type="button" data-act="dsSend" class="h-darkflat" style="flex-shrink:0;' +
+          'background:#121a2b;color:#f5f3ef;border:0;border-radius:10px;padding:10px 16px;' +
+          'font-size:13px;font-weight:500;cursor:pointer;transition:background .16s ease">Enviar</button>' +
+      '</div></div>';
+}
+
+function dsContexto(q, ans){
+  var alts = q.options.map(function(o, n){ return LETTERS[n] + ') ' + o; }).join(NLJS);
+  return 'Questao: ' + q.question + NLJS + alts + NLJS +
+    'Resposta correta: ' + LETTERS[q.correctIndex] + ') ' + q.options[q.correctIndex] + NLJS +
+    'O estudante marcou: ' + (ans === null ? 'nada' : LETTERS[ans] + ') ' + q.options[ans]) + NLJS +
+    'Explicacao que ele ja tem: ' + q.explanation;
+}
+
+A.dsSend = function(){
+  var box = document.getElementById('ds');
+  if (!box || !dsOn() || box.getAttribute('data-busy')) return;
+  var input = document.getElementById('dsIn'), log = document.getElementById('dsLog');
+  var texto = (input.value || '').trim();
+  if (!texto) return;
+
+  var qid = parseInt(box.getAttribute('data-qid'), 10), q = null, ans = null;
+  for (var i = 0; i < S.order.length; i++)
+    if (S.order[i].id === qid) { q = S.order[i]; ans = S.answers[i]; }
+  if (!q) return;
+
+  S.chat[qid] = S.chat[qid] || [];
+  S.chat[qid].push({ role:'user', content:texto });
+  input.value = '';
+  log.style.padding = '12px 15px';
+  log.insertAdjacentHTML('beforeend', msgHTML({ role:'user', content:texto }));
+  log.insertAdjacentHTML('beforeend',
+    '<div><div style="' + DS_MONO + ';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;' +
+    'color:#2b57cc;margin-bottom:4px">DeepSeek</div>' +
+    '<div id="dsTxt" style="font-size:13.5px;line-height:1.65;color:#8a8578;' +
+    'text-wrap:pretty">pensando…</div></div>');
+  log.scrollTop = log.scrollHeight;
+  box.setAttribute('data-busy', '1');
+
+  var acertou = (ans === q.correctIndex);
+  var situacao = acertou
+    ? 'Voce e um tutor de medicina. O estudante do 7o semestre ACERTOU esta questao, mas ficou com uma duvida. '
+    : 'Voce e um tutor de medicina. O estudante do 7o semestre ERROU esta questao. ';
+  var msgs = [
+    { role:'system', content: situacao +
+      'Responda em portugues do Brasil, direto ao ponto, no maximo 150 palavras. ' +
+      'Traga o dado concreto (valor, criterio, mecanismo) em vez de generalidade. ' +
+      'Nao repita a explicacao que ele ja tem; foque na duvida que ele trouxe.' },
+    { role:'user', content: dsContexto(q, ans) }
+  ];
+  var h = S.chat[qid];
+  for (var j = 0; j < h.length; j++) msgs.push({ role:h[j].role, content:h[j].content });
+
+  dsStream(msgs, function(txt, fim, erro){
+    var el = document.getElementById('dsTxt');
+    if (!el) { box.removeAttribute('data-busy'); return; }
+    if (erro) { el.style.color = '#c04437'; el.textContent = erro; box.removeAttribute('data-busy'); return; }
+    el.style.color = '#39404f';
+    el.innerHTML = mdChat(txt);
+    var lg = document.getElementById('dsLog'); if (lg) lg.scrollTop = lg.scrollHeight;
+    if (fim) { el.removeAttribute('id'); S.chat[qid].push({ role:'assistant', content:txt }); box.removeAttribute('data-busy'); }
+  });
+};
+
+function dsStream(messages, cb){
+  var acc = '';
+  fetch(DS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + window.DEEPSEEK_KEY },
+    body: JSON.stringify({ model:DS_MODEL, messages:messages, stream:true, max_tokens:1200, temperature:0.3 })
+  }).then(function(r){
+    if (!r.ok) return r.text().then(function(t){
+      throw new Error(
+        r.status === 401 ? 'Chave recusada (401). Confira o deepseek_key.js.' :
+        r.status === 402 ? 'Sem saldo na conta DeepSeek (402).' :
+        r.status === 429 ? 'Limite de uso atingido (429). Tente daqui a pouco.' :
+        'Erro ' + r.status + ': ' + String(t).slice(0, 120));
+    });
+    var reader = r.body.getReader(), dec = new TextDecoder(), buf = '';
+    (function pump(){
+      return reader.read().then(function(res){
+        if (res.done) { cb(acc || '(resposta vazia)', true); return; }
+        buf += dec.decode(res.value, { stream:true });
+        var linhas = buf.split(NLJS);
+        buf = linhas.pop();
+        for (var i = 0; i < linhas.length; i++){
+          var l = linhas[i].trim();
+          if (l.indexOf('data:') !== 0) continue;
+          var carga = l.slice(5).trim();
+          if (carga === '[DONE]') continue;
+          try {
+            var d = JSON.parse(carga).choices[0].delta;
+            if (d && d.content) { acc += d.content; cb(acc, false); }
+          } catch (_){}
+        }
+        return pump();
+      });
+    })();
+  }).catch(function(e){
+    cb('', true, 'Nao consegui falar com o DeepSeek: ' + (e && e.message ? e.message : e));
+  });
+}
+
+function render(){
+  renderHeader();
+  if (S.view === 'home')        renderHome();
+  else if (S.view === 'resumo') renderResumo();
+  else if (S.finished)          renderResult();
+  else                          renderQuestion();
+}
+
+/* lightbox: clique em qualquer figura amplia */
+document.addEventListener('click', function(e){
+  var lb = document.getElementById('lb');
+  if (e.target.closest('#lb')) { lb.className = ''; return; }
+  var img = e.target.closest('.fig img');
+  if (img) { lb.firstElementChild.src = img.src; lb.className = 'on'; }
+});
+window.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') document.getElementById('lb').className = '';
+});
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if (!b) return;
+  var act = b.getAttribute('data-act'), n = parseInt(b.getAttribute('data-n'),10), k = b.getAttribute('data-k');
+  if (act==='pick'||act==='jump'||act==='toggle') A[act](n);
+  else if (act==='filter') A.filter(k);
+  else if (A[act]) A[act]();
+});
+
+window.addEventListener('keydown', function(e){
+  if (S.view!=='quiz' || !S.started || S.finished) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag==='INPUT' || tag==='TEXTAREA' || (t && t.isContentEditable)) return;
+  if (e.metaKey||e.ctrlKey||e.altKey) return;
+  if (e.key==='ArrowRight')     { e.preventDefault(); A.go(S.i+1); }
+  else if (e.key==='ArrowLeft') { e.preventDefault(); A.go(S.i-1); }
+  else if (e.key==='Enter')     { e.preventDefault(); A.next(); }
+  else if (/^[1-6]$/.test(e.key)) {
+    var n = parseInt(e.key,10)-1;
+    if (n < S.order[S.i].options.length) A.pick(n);
+  }
+});
+
+/* "#quiz" no endereço abre direto nas questões, sem a tela Quiz/Resumo
+   (o plano usa isso no simulado AVI em formato de quiz) */
+if (typeof location !== 'undefined' && location.hash === '#quiz') A.start(); else render();
+</script>
+</body>
+</html>

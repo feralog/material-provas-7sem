@@ -1,0 +1,668 @@
+{
+ "titulo": "Simulado AVI 2 completo",
+ "eyebrow": "Avaliação Integrada · simulado 2 (difícil) em formato de quiz",
+ "subtitulo": "Sessenta casos clínicos difíceis, com a correção na hora",
+ "intro": "As mesmas 60 questões do Simulado AVI 2 (15 de SAI, 15 de SCA, 15 de SM e 15 de MC), misturadas, sem cronômetro e com a explicação logo depois de cada resposta.",
+ "questoes": [
+  {
+   "question": "Homem de 76 anos, em uso de anti-hipertensivos, é levado à unidade de pronto atendimento de um município pequeno após síncope. Está torporoso, pálido e sudoreico, com PA de 70 x 40 mmHg e frequência cardíaca de 32 bpm. O monitor mostra ondas P regulares sem relação com os QRS, que são largos, com frequência de 32 bpm. Já tem acesso venoso e oxigênio. Qual a conduta imediata mais adequada?",
+   "options": [
+    "Marca-passo transcutâneo, com dopamina ou adrenalina em infusão até a estimulação",
+    "Atropina 1 mg EV a cada 3 a 5 minutos até 3 mg, e só então o marca-passo",
+    "Dobutamina em infusão contínua, com reavaliação do ritmo em 30 minutos",
+    "Amiodarona 300 mg EV em bolus, com monitorização contínua em leito crítico"
+   ],
+   "correctIndex": 0,
+   "explanation": "O traçado é de bloqueio atrioventricular total com escape ventricular largo, e o paciente está instável (hipotensão e rebaixamento). Nesse bloqueio baixo a atropina tende a falhar, porque o problema está abaixo do nó AV, onde o vago não atua; por isso não se perde tempo com doses repetidas e se providencia o marca-passo transcutâneo, usando droga vasoativa como ponte. A atropina seria a primeira escolha numa bradicardia sinusal ou num bloqueio nodal (Mobitz I), e é essa a pegadinha. Amiodarona é antiarrítmico e agravaria a bradicardia."
+  },
+  {
+   "question": "Gestante de 30 semanas, sem comorbidades, acorda com o lado direito do rosto caído. Há 24 horas notou dificuldade para fechar o olho direito, desvio da boca e lacrimejamento. Ao exame, PA de 110 x 70 mmHg, paralisia de toda a hemiface direita, inclusive da testa, sem vesículas no pavilhão, otoscopia normal e força e sensibilidade preservadas nos membros. Qual a conduta mais adequada?",
+   "options": [
+    "Corticoide oral em dose alta por cerca de 10 dias, com lubrificação e oclusão noturna do olho",
+    "Aciclovir oral isolado por sete dias, com lubrificação ocular durante o dia e retorno em uma semana",
+    "Apenas lubrificação ocular e fisioterapia facial, evitando corticoide durante a gestação",
+    "Encaminhamento para descompressão cirúrgica do nervo facial na primeira semana"
+   ],
+   "correctIndex": 0,
+   "explanation": "O acometimento de toda a hemiface, com a testa, de instalação em menos de 72 horas e sem vesículas ou otite, caracteriza paralisia de Bell, mais frequente no fim da gestação. O tratamento é corticoide oral nas primeiras 72 horas, com proteção ocular para evitar a ceratite de exposição; a gestação não contraindica o corticoide nessa situação. Antiviral isolado não é recomendado, e seria cogitado junto ao corticoide apenas se houvesse vesículas (Ramsay Hunt). A descompressão cirúrgica não faz parte da conduta inicial."
+  },
+  {
+   "question": "Homem de 77 anos, acompanhado pela equipe de Saúde da Família, tem há dois anos oscilações do nível de atenção ao longo do dia, vê crianças e animais dentro de casa com nitidez e a esposa relata que ele grita e se debate dormindo, como se encenasse os sonhos. Há seis meses surgiu lentidão da marcha. Nas últimas semanas está agitado, com delírio de que a casa foi invadida. A unidade dispõe de haloperidol, risperidona, olanzapina e quetiapina. Qual antipsicótico é o mais adequado?",
+   "options": [
+    "Quetiapina em dose baixa",
+    "Risperidona em dose baixa",
+    "Olanzapina em dose baixa",
+    "Haloperidol em dose baixa"
+   ],
+   "correctIndex": 0,
+   "explanation": "As flutuações, as alucinações visuais bem formadas, o transtorno comportamental do sono REM e o parkinsonismo configuram demência com corpos de Lewy. Nesses pacientes os antipsicóticos de alta afinidade por D2 (haloperidol e, em menor grau, risperidona e olanzapina) causam piora motora e reações de sensibilidade graves; o indicado é um neuroléptico de baixa afinidade por D2, como a quetiapina ou a clozapina. Haloperidol é o erro clássico, mesmo em dose baixa e mesmo sendo o mais disponível na unidade."
+  },
+  {
+   "question": "Mulher de 72 anos, atendida na Unidade Básica de Saúde, queixa-se de lentidão, dificuldade para levantar da cadeira e tremor nas duas mãos há dois meses. Há quatro meses iniciou flunarizina contínua por 'labirintite' prescrita em outro serviço. Ao exame, rigidez em roda denteada simétrica, bradicinesia e marcha em passos curtos, sem tremor assimétrico nem alteração cognitiva. Qual a conduta mais adequada?",
+   "options": [
+    "Suspender a flunarizina e reavaliar o quadro motor em algumas semanas",
+    "Iniciar levodopa com benserazida em dose crescente e manter a flunarizina",
+    "Associar biperideno e manter a flunarizina até o término do tratamento",
+    "Solicitar ressonância de crânio e iniciar pramipexol enquanto aguarda o laudo"
+   ],
+   "correctIndex": 0,
+   "explanation": "Os bloqueadores de canais de cálcio como flunarizina e cinarizina, assim como os neurolépticos e a metoclopramida, causam parkinsonismo secundário, em geral simétrico e de início subagudo após a introdução do fármaco. A conduta é retirar a droga e reavaliar, pois o quadro costuma regredir; iniciar levodopa trataria o efeito de um medicamento com outro (cascata iatrogênica) e expõe a idosa a mais efeitos adversos. Manter a causa e acrescentar antiparkinsoniano não resolve o problema de base."
+  },
+  {
+   "question": "Adolescente de 17 anos, com IMC de 21 kg/m², relata há um ano episódios semanais de ingestão de grande quantidade de comida com sensação de perda de controle, seguidos de vômito autoinduzido, e humor deprimido persistente. A mãe, que acompanha a consulta, pede um antidepressivo que 'não engorde'. O eletrocardiograma e o potássio são normais. Qual a prescrição mais adequada?",
+   "options": [
+    "Fluoxetina em dose de até 60 mg por dia, com acompanhamento psicoterápico",
+    "Sertralina em dose habitual de 50 mg por dia, com aumento gradual até 200 mg",
+    "Bupropiona 150 mg por dia, por não causar ganho de peso nem sedação",
+    "Lisdexanfetamina em dose crescente, com monitorização semanal do peso"
+   ],
+   "correctIndex": 0,
+   "explanation": "O quadro é de bulimia nervosa com depressão associada, e o fármaco com maior evidência é a fluoxetina, usada em dose maior que a antidepressiva habitual (até 60 mg por dia). A bupropiona é a tentação por não engordar, mas é contraindicada porque reduz o limiar convulsivo, e em quem purga ou está desnutrido isso causa convulsões de difícil controle. A lisdexanfetamina é a escolha do transtorno da compulsão alimentar, que não tem comportamento compensatório como o vômito."
+  },
+  {
+   "question": "Gestante de 22 semanas, com história de uso diário de grande quantidade de destilado, interrompeu o álcool há 48 horas ao descobrir a gravidez. Chega à emergência desorientada, com tremor grosseiro, sudorese, taquicardia, febre baixa e alucinações visuais de animais. O hemograma e os eletrólitos estão sem alterações graves e a glicemia capilar é de 70 mg/dL. Qual a conduta mais adequada?",
+   "options": [
+    "Tiamina parenteral antes da glicose e benzodiazepínico guiado pela escala CIWA-Ar",
+    "Haloperidol intramuscular isolado, evitando benzodiazepínicos pelo risco para o feto",
+    "Glicose hipertônica imediata e observação, sem sedativos pela gestação",
+    "Fenitoína de ataque e hidratação, reservando o benzodiazepínico ao parto"
+   ],
+   "correctIndex": 0,
+   "explanation": "O quadro de desorientação, alucinações visuais e hiperatividade autonômica 48 horas após a parada do álcool é delirium tremens, emergência em que o benzodiazepínico é o tratamento de escolha, com a dose ajustada pela CIWA-Ar. A tiamina vem antes da glicose, porque glicose sem tiamina pode precipitar a encefalopatia de Wernicke. A gestação não justifica negar o benzodiazepínico, já que o risco materno e fetal do delirium tremens não tratado é maior; o antipsicótico isolado não previne as convulsões da abstinência."
+  },
+  {
+   "question": "Mulher de 71 anos procura a Unidade Básica de Saúde com cefaleia temporal à direita há três semanas, dor ao mastigar e hoje perda súbita e indolor da visão do olho direito. Há apenas percepção de vultos. A fundoscopia (feita por colega) mostra disco óptico pálido e edemaciado, sem mancha vermelho-cereja, e o VHS é de 96 mm na primeira hora. Qual a conduta mais adequada?",
+   "options": [
+    "Corticoide sistêmico em dose alta imediato, sem aguardar a biópsia da artéria temporal",
+    "Massagem ocular e avaliação imediata de trombólise, como na oclusão da artéria central",
+    "Aguardar o resultado da biópsia da artéria temporal para só então iniciar corticoide",
+    "Antiagregante plaquetário e investigação de fonte embólica com ecocardiograma"
+   ],
+   "correctIndex": 0,
+   "explanation": "Idosa com cefaleia temporal nova, claudicação de mandíbula, VHS muito elevado e perda visual súbita tem arterite de células gigantes com neuropatia óptica isquêmica arterítica (disco pálido e edemaciado, e não mancha vermelho-cereja). Nessa suspeita o corticoide sistêmico é iniciado imediatamente, sem esperar a biópsia, para proteger o outro olho, pois o risco de cegueira bilateral é real. Tratar como oclusão da artéria central ignoraria o achado do disco, e a massagem ocular não tem benefício comprovado."
+  },
+  {
+   "question": "Menino de 6 anos é levado à Unidade Básica de Saúde com coriza purulenta e tosse há nove dias, febre persistente e, desde ontem, edema e hiperemia da pálpebra superior esquerda. A mãe nota que o olho está 'saltado'. Ao exame, proptose discreta, dor e limitação ao movimentar o olho esquerdo, com acuidade conservada. Qual a conduta mais adequada?",
+   "options": [
+    "Encaminhar para internação, com antibiótico endovenoso e tomografia de órbitas e seios da face",
+    "Amoxicilina com clavulanato por via oral por 14 dias, retorno em 48 horas e sinais de alarme",
+    "Corticoide nasal e lavagem com solução salina, com retorno em 7 dias se persistir",
+    "Compressas mornas e colírio antibiótico, com encaminhamento ambulatorial ao oftalmologista"
+   ],
+   "correctIndex": 0,
+   "explanation": "Rinossinusite com edema e hiperemia palpebral, proptose, dor e limitação da motilidade ocular configura complicação orbitária (celulite orbitária), que obriga a internação, antibiótico endovenoso e tomografia para afastar abscesso subperiosteal ou orbitário, com avaliação cirúrgica se houver piora. A rinossinusite bacteriana não complicada poderia ser tratada com antibiótico oral, e é por isso que amoxicilina com clavulanato tenta o examinador. Corticoide nasal isolado trata rinite, e não a complicação, e compressa e colírio tratam apenas a doença palpebral externa."
+  },
+  {
+   "question": "Homem de 72 anos, diabético tipo 2 com glicemia de 380 mg/dL, tem otalgia noturna intensa e otorreia purulenta à direita há três semanas. Usou gotas de ciprofloxacino com corticoide por 10 dias sem melhora. Ao exame, dor desproporcional à manipulação, edema do meato e tecido de granulação no assoalho do conduto, sem paralisia facial. Qual a conduta mais adequada?",
+   "options": [
+    "Internação com antibiótico endovenoso antipseudomonas, controle glicêmico e tomografia",
+    "Manter o tratamento tópico por mais 10 dias e acrescentar amoxicilina oral",
+    "Trocar por antifúngico tópico, pelo uso prolongado de corticoide e antibiótico no conduto",
+    "Limpeza do conduto, aspiração e retorno em 72 horas para nova reavaliação"
+   ],
+   "correctIndex": 0,
+   "explanation": "Diabético idoso com otalgia desproporcional ao exame, otorreia refratária ao tratamento tópico e granulação no assoalho do meato tem otite externa maligna (necrotizante) até prova em contrário, causada por Pseudomonas aeruginosa. É emergência: antibiótico endovenoso, debridamento, analgesia, controle do diabetes e imagem para pesquisar osteomielite da base do crânio, e o diagnóstico deve ser feito antes da paralisia facial, pois a mortalidade chega a 20 a 25%. Manter o tratamento de uma otite externa simples atrasaria a conduta, e a amoxicilina não cobre Pseudomonas."
+  },
+  {
+   "question": "Mulher de 28 anos, com 24 semanas de gestação, queixa-se de perda auditiva bilateral lenta há dois anos, com zumbido e sensação de ouvido 'tapado', que piorou na gravidez. Refere ouvir melhor a conversa em ambiente barulhento. A mãe e a avó ficaram surdas cedo. A otoscopia é normal, o Rinne é negativo bilateralmente e o Weber é indiferente. Qual o diagnóstico e o fator que precisa ser orientado?",
+   "options": [
+    "Otosclerose; a gravidez e o contraceptivo oral combinado tendem a agravar a perda",
+    "Presbiacusia precoce; a exposição prolongada ao ruído ambiental é o fator agravante",
+    "Doença de Ménière; a restrição de sal e a gestação não alteram a evolução",
+    "Schwannoma vestibular; o crescimento tumoral é acelerado pela gestação"
+   ],
+   "correctIndex": 0,
+   "explanation": "Perda condutiva lenta e progressiva (Rinne negativo com otoscopia normal) em mulher jovem, com zumbido, história familiar e paracusia de Willis (ouve melhor no ruído) é otosclerose. Gravidez e contraceptivo oral combinado pioram o quadro, e a perda costuma ser percebida durante a gestação, o que deve ser lembrado na escolha do método contraceptivo no puerpério. Presbiacusia e schwannoma são perdas neurossensoriais, com Rinne positivo, e a doença de Ménière cursa com vertigem em crises."
+  },
+  {
+   "question": "Mulher de 26 anos, com diabetes mellitus tipo 1 há 12 anos, chega à primeira consulta de pré-natal com 8 semanas de gestação. Nunca fez avaliação oftalmológica após a adolescência e não tem queixas visuais. Qual a orientação mais adequada quanto ao seguimento ocular?",
+   "options": [
+    "Fundo de olho já agora e repetido a cada trimestre, estendendo-se ao primeiro ano após o parto",
+    "Fundo de olho anual, como em qualquer diabética, adiando o primeiro exame para depois do parto",
+    "Fundo de olho apenas se surgir queixa visual ou se a hemoglobina glicada ficar acima de 8% no trimestre",
+    "Fundo de olho único no terceiro trimestre, pela maior chance de retinopatia no fim da gestação"
+   ],
+   "correctIndex": 0,
+   "explanation": "A gravidez pode acelerar a progressão da retinopatia diabética, por isso a gestante com diabetes prévio é examinada já no planejamento ou no primeiro trimestre e depois a cada trimestre, com seguimento estendido ao primeiro ano pós-parto. A retinopatia é assintomática até fases avançadas, de modo que esperar queixa visual é erro. O diabetes gestacional isolado, sem diabetes prévio, não exige esse rastreamento ocular trimestral, e essa diferença é a pegadinha da questão."
+  },
+  {
+   "question": "Homem de 61 anos, hipertenso sem tratamento, é levado ao pronto atendimento 90 minutos após hemiparesia direita súbita e cefaleia intensa. A tomografia sem contraste mostra hematoma intraparenquimatoso nos núcleos da base, sem outras alterações. A PA é de 205 x 115 mmHg e a glicemia capilar é normal. Pela orientação atual da American Heart Association, qual a conduta no controle clínico?",
+   "options": [
+    "Reduzir a pressão sistólica para cerca de 140 mmHg, sem corticoide nem anticonvulsivante profilático",
+    "Tolerar a pressão até 220 x 120 mmHg, como no AVC isquêmico sem trombólise, sem outros fármacos",
+    "Administrar dexametasona e fenitoína profilática, com pressão sistólica abaixo de 185 mmHg",
+    "Normalizar a pressão para valores abaixo de 120 x 80 mmHg em uma hora, com nitroprussiato"
+   ],
+   "correctIndex": 0,
+   "explanation": "A tomografia afasta o AVC isquêmico e mostra hemorragia intraparenquimatosa, em que a diretriz atual recomenda reduzir a pressão sistólica para cerca de 140 mmHg e não usar corticoide nem anticonvulsivante profilático. A tolerância de até 220 x 120 mmHg é regra do AVC isquêmico sem trombólise, e o corte de 185 x 110 mmHg é do paciente que será trombolisado; aplicá-los aqui é a armadilha. Reduções muito agressivas para a faixa de normalidade não são recomendadas."
+  },
+  {
+   "question": "Mulher de 80 anos, hipertensa, tem fratura vertebral por fragilidade recente e densitometria com T-score de -3,2 no colo do fêmur. Está há 30 anos na menopausa, sem reposição hormonal, tem clearance de creatinina de 24 mL/min, cálcio normal e consegue ficar em pé por tempo prolongado. Qual o tratamento mais adequado?",
+   "options": [
+    "Denosumabe 60 mg por via subcutânea a cada seis meses, sem atrasar as doses",
+    "Alendronato 70 mg por via oral uma vez por semana, com orientações posturais",
+    "Ácido zoledrônico 5 mg por via endovenosa uma vez ao ano, com hidratação",
+    "Terapia de reposição estrogênica transdérmica, com associação de cálcio e vitamina D"
+   ],
+   "correctIndex": 0,
+   "explanation": "Em fratura vertebral com T-score muito baixo, os bisfosfonatos são a primeira linha, mas estão contraindicados quando a depuração de creatinina é inferior a 30 a 35 mL/min, o que elimina tanto o alendronato quanto o zoledronato. O denosumabe não depende do rim e é a escolha, lembrando que não se suspende sem transição para um bisfosfonato, por causa do efeito rebote com fraturas vertebrais múltiplas. A reposição estrogênica a essa idade não é estratégia de tratamento da osteoporose."
+  },
+  {
+   "question": "Puérpera de 19 anos, no 12º dia após parto vaginal sem intercorrências, é levada ao pronto atendimento pela mãe. Há cinco dias apresenta ideias de que querem levar o bebê, ouve vozes que a criticam e tem fala desorganizada. Está orientada, com atenção preservada, humor sem elevação nem tristeza, sem uso de substâncias e sem febre. Hemograma, glicemia, função tireoidiana e eletrólitos são normais. Antes do parto era funcional e não tinha história psiquiátrica. Qual o diagnóstico mais adequado?",
+   "options": [
+    "Transtorno psicótico breve com início no periparto",
+    "Transtorno esquizofreniforme com início no periparto",
+    "Depressão maior com sintomas psicóticos e início no periparto",
+    "Delirium puerperal por distúrbio metabólico não identificado"
+   ],
+   "correctIndex": 0,
+   "explanation": "Sintomas psicóticos com duração de um dia a menos de um mês, em quem retorna ao funcionamento prévio, caracterizam o transtorno psicótico breve, cujo especificador com início no periparto vale para a gestação e até quatro semanas após o parto. O esquizofreniforme exige duração de um a menos de seis meses. Não há humor deprimido ou elevado que justifique transtorno do humor com psicose, e a consciência e a atenção preservadas, com exames normais, afastam o delirium."
+  },
+  {
+   "question": "Puérpera de 31 anos, no 14º dia após parto vaginal, chega ao pronto atendimento com cefaleia holocraniana progressiva há cinco dias, que piora ao deitar e com a tosse, e uma crise tônico-clônica generalizada há 1 hora. Está sem anestesia neuroaxial recente, PA de 118 x 76 mmHg, sem proteinúria, e tem papiledema discreto, sem outros déficits. Qual o exame que mais provavelmente elucida o quadro?",
+   "options": [
+    "Ressonância magnética de encéfalo com sequência venográfica",
+    "Tomografia de crânio sem contraste, com alta se normal",
+    "Punção lombar com análise do líquor, antes de qualquer imagem",
+    "Eletroencefalograma de rotina, com início de sulfato de magnésio"
+   ],
+   "correctIndex": 0,
+   "explanation": "Cefaleia progressiva com piora ao deitar e à manobra de Valsalva, crise convulsiva e papiledema numa puérpera caracterizam trombose venosa cerebral, que se investiga com ressonância com venografia. A pressão normal e a ausência de proteinúria afastam a eclâmpsia, o que torna o sulfato de magnésio um distrator, e a cefaleia pós-punção seria posicional, com melhora ao deitar. A tomografia sem contraste pode ser normal e atrasaria o diagnóstico, e a punção lombar com hipertensão intracraniana é arriscada."
+  },
+  {
+   "question": "Lactente de 2 meses, nascido a termo, chega à Unidade Básica de Saúde para as vacinas do calendário. O prontuário da maternidade registra convulsão por hipocalcemia no 3º dia de vida e ecocardiograma com tronco arterial comum; ao exame, micrognatia, fendas palpebrais curtas e orelhas de implantação baixa. O hemograma mostra 5.900 leucócitos/mm³ com 700 linfócitos/mm³, e a imunofenotipagem revela CD3+ de 40 células/mm³ (referência para a idade acima de 2.500). Recebeu BCG ao nascer. Qual esquema de vacinação está indicado hoje?",
+   "options": [
+    "Pentavalente, VIP e pneumocócica, suspendendo rotavírus e pedindo avaliação imunológica",
+    "Pentavalente, VIP, pneumocócica e rotavírus, pois ainda está dentro da idade máxima da primeira dose",
+    "Apenas pentavalente e VIP, suspendendo a pneumocócica até a reconstituição da imunidade celular",
+    "Nenhuma vacina até a avaliação imunológica completa, inclusive as de agente inativado"
+   ],
+   "correctIndex": 0,
+   "explanation": "O conjunto hipocalcemia neonatal, cardiopatia conotruncal, dismorfismo facial e CD3 muito baixo indica síndrome de DiGeorge completa (ausência de timo), imunodeficiência combinada. Sem imunidade celular, vacinas de agente vivo (rotavírus, BCG, poliomielite oral, tríplice viral, varicela) são contraindicadas, pois a cepa atenuada pode causar doença disseminada. Vacinas inativadas e toxoides não oferecem esse risco e continuam indicadas, ainda que com resposta incerta; por isso suspender tudo é excessivo. A idade dentro da janela do rotavírus é o detalhe que seduz, mas perde para a imunodeficiência celular. A BCG já aplicada ao nascer é um risco à parte (BCG disseminada): precisa de vigilância e entra na avaliação do imunologista, que é urgente nesse caso."
+  },
+  {
+   "question": "Adolescente de 15 anos, previamente hígido, é internado pela terceira vez com meningite bacteriana. Na segunda internação, há 2 anos, foi isolada Neisseria meningitidis de sorogrupo Y; após o primeiro episódio ficou com perda auditiva neurossensorial profunda à direita, confirmada por audiometria. Está com a vacinação meningocócica em dia. Hemograma, contagem de linfócitos T e B, dosagens de IgG, IgA e IgM e resposta a antígenos vacinais são normais, sem infecções oportunistas ou por outros germes. Qual exame investiga a causa de base?",
+   "options": [
+    "Atividade hemolítica total do complemento (CH50), com dosagem de C5 a C9",
+    "Teste de di-hidrorrodamina para avaliar o burst oxidativo dos neutrófilos",
+    "Dosagem de subclasses de IgG e resposta a polissacarídeos vacinais",
+    "Imunofenotipagem de linfócitos T e B por citometria de fluxo"
+   ],
+   "correctIndex": 0,
+   "explanation": "Meningite meningocócica recorrente, inclusive por sorogrupo incomum, é a marca da deficiência dos componentes terminais do complemento (C5 a C9), que formam o complexo de ataque à membrana; o exame inicial é o CH50 com dosagem das frações. Imunoglobulinas, resposta vacinal e linfócitos normais afastam a deficiência humoral e a celular, que são as alternativas mais tentadoras para infecção bacteriana de repetição. Defeito de fagócitos (di-hidrorrodamina) causaria abscessos e fungos, não Neisseria isolada. A surdez é sequela das meningites, e não a causa."
+  },
+  {
+   "question": "Lactente de 6 semanas, em aleitamento materno exclusivo, apresenta há 2 semanas fezes com muco e raias de sangue. Está ativo, sem vômitos, diarreia ou eczema, e o ganho de peso é adequado. O ânus está íntegro, sem fissuras, e a hemoglobina é normal. A mãe, em puerpério, pergunta se deve parar de amamentar. Qual a conduta?",
+   "options": [
+    "Manter o aleitamento e tirar o leite de vaca da dieta da mãe, repondo cálcio",
+    "Suspender o aleitamento e iniciar fórmula de aminoácidos livres por seis meses",
+    "Manter o aleitamento sem restrição materna e pedir IgE específica para leite de vaca",
+    "Substituir o aleitamento por fórmula de soja e manter a dieta materna livre"
+   ],
+   "correctIndex": 0,
+   "explanation": "O quadro é de proctocolite alérgica induzida por proteína alimentar no lactente em aleitamento exclusivo: sangue nas fezes em criança saudável, sem fissura e com crescimento normal. A conduta é preservar o aleitamento e retirar o leite de vaca da dieta da mãe, repondo cálcio, com reavaliação e provocação depois. Fórmula de aminoácidos é reservada para formas graves ou com falha de crescimento, e a doença não é mediada por IgE, o que torna o teste inútil. Interromper o aleitamento sem necessidade é o erro que o enunciado tenta induzir."
+  },
+  {
+   "question": "Menina de 3 anos e 8 meses é levada à Unidade Básica de Saúde porque a mãe notou o joelho esquerdo inchado há 8 semanas, com rigidez matinal e claudicação leve; não há febre nem dor intensa. Ao exame, derrame articular no joelho esquerdo e demais articulações normais; os olhos estão brancos e a criança não relata queixas visuais. Hemograma e VHS são normais, fator reumatoide negativo e fator antinúcleo positivo em 1:320. Além de iniciar o tratamento da artrite, qual a conduta oftalmológica?",
+   "options": [
+    "Exame com lâmpada de fenda já e repetido a cada 3 meses, mesmo com olhos assintomáticos",
+    "Avaliação oftalmológica somente se surgirem dor, fotofobia ou olho vermelho",
+    "Lâmpada de fenda anual, pois o risco de uveíte depende do fator reumatoide",
+    "Tonometria semestral, para rastrear o glaucoma esperado pelo uso do corticoide intra-articular"
+   ],
+   "correctIndex": 0,
+   "explanation": "Artrite em até 4 articulações com início precoce em menina de 3 anos e FAN positivo corresponde à artrite idiopática juvenil oligoarticular de alto risco para uveíte anterior crônica. Essa uveíte é insidiosa, com olho branco e sem sintomas, e pode levar a catarata, glaucoma e cegueira; por isso a triagem com lâmpada de fenda é periódica, a cada 3 meses nos de maior risco. Esperar sintomas, como na uveíte aguda da forma com entesite, deixa passar o diagnóstico. O fator reumatoide é negativo nesse subtipo e não define o risco ocular."
+  },
+  {
+   "question": "Menino de 6 anos, com dor no joelho esquerdo e no tornozelo há 5 semanas, que piora à noite e o acorda, claudica e tem febre baixa vespertina. Está pálido, com fígado palpável a 2 cm do rebordo costal. Hb 9,1 g/dL; leucócitos 4.200/mm³ (neutrófilos 1.100), plaquetas 82.000/mm³, VHS 78 mm/h, DHL 1.350 U/L (referência até 400); esfregaço sem blastos; FAN e fator reumatoide negativos. O plantonista, pensando em artrite idiopática juvenil, quer iniciar prednisolona. Qual a conduta?",
+   "options": [
+    "Mielograma antes de qualquer corticoide, pois citopenia com DHL alto sugere leucemia",
+    "Prednisolona 1 mg/kg/dia por 2 semanas, pois a artrite idiopática juvenil é clínica",
+    "Naproxeno e metotrexato semanal, com biópsia sinovial se não houver resposta",
+    "Artrocentese do joelho com cultura e início empírico de oxacilina intravenosa"
+   ],
+   "correctIndex": 0,
+   "explanation": "Dor óssea noturna, febre, palidez, hepatomegalia, plaquetas baixas com VHS alto e DHL elevado sugerem leucemia linfoblástica aguda, que mais imita artrite idiopática juvenil; na artrite ativa as plaquetas sobem, não caem. Esfregaço sem blastos não afasta a doença, e o mielograma deve preceder qualquer corticoide, que pode mascarar o diagnóstico, comprometer a classificação e induzir lise tumoral. A artrite idiopática juvenil é diagnóstico de exclusão, e iniciar prednisolona pelo caráter clínico seria o erro."
+  },
+  {
+   "question": "Menino de 5 anos e 6 meses, com pelos pubianos, odor axilar, acne e crescimento de 9 cm no último ano. O pênis está aumentado (estágio G3) e os testículos medem 2 mL bilateralmente. A idade óssea é de 9 anos; o LH basal ultrassensível é menor que 0,1 UI/L, a testosterona está elevada, assim como o DHEAS e a 17-hidroxiprogesterona; a ressonância de sela túrcica é normal. A irmã de 12 anos tem hirsutismo e ciclos irregulares. Qual a conduta?",
+   "options": [
+    "Hidrocortisona para a hiperplasia adrenal, reavaliando o eixo central depois",
+    "Leuprorrelina 3,75 mg intramuscular a cada 28 dias, pelo avanço da idade óssea",
+    "Cetoconazol e investigação de tumor adrenal virilizante por tomografia",
+    "Letrozol com espironolactona, esquema usado na testotoxicose familiar"
+   ],
+   "correctIndex": 0,
+   "explanation": "Virilização com testículos pré-púberes (2 mL) e LH suprimido indica precocidade GnRH-independente de origem adrenal; DHEAS e 17-hidroxiprogesterona elevados apontam hiperplasia adrenal congênita (deficiência de 21-hidroxilase), com hirsutismo da irmã reforçando o caráter familiar. O tratamento é o glicocorticoide, que suprime o ACTH. Análogo de GnRH, indicado na puberdade precoce central e tentador pela idade óssea avançada, não atua em quadro independente de GnRH, embora a precocidade central secundária possa surgir depois. A testotoxicose teria testículos aumentados, e tumor adrenal não elevaria a 17-hidroxiprogesterona de modo típico."
+  },
+  {
+   "question": "Recém-nascido a termo, com 11 dias de vida, retorna após triagem neonatal com TSH alterado. TSH sérico de 96 mU/L e T4 livre de 0,4 ng/dL (referência 0,9 a 2,3). Tem icterícia prolongada, hérnia umbilical, fontanela posterior ampla, hipotonia leve e língua grande. A mãe tem tireoidite de Hashimoto, está em uso de levotiroxina e com TSH normal; o pediatra cogita quadro transitório por anticorpos maternos e propõe repetir o exame em 4 semanas. Qual a conduta?",
+   "options": [
+    "Iniciar levotiroxina 10 a 15 mcg/kg/dia agora e reavaliar o diagnóstico aos 3 anos",
+    "Aguardar 4 semanas e repetir o TSH, pois anticorpos maternos costumam causar quadro transitório",
+    "Iniciar levotiroxina 2 a 3 mcg/kg/dia, aumentando a dose conforme o TSH em 4 semanas",
+    "Fazer cintilografia de tireoide e iniciar o tratamento só após definir a etiologia"
+   ],
+   "correctIndex": 0,
+   "explanation": "O hipotireoidismo congênito confirmado (TSH muito alto e T4 livre baixo, com sinais clínicos) é emergência neurológica: o hormônio tireoidiano é essencial para o desenvolvimento cerebral até os 2 anos, e a reposição tardia não corrige a lesão instalada. Trata-se de imediato, de preferência nos primeiros 10 dias, com 10 a 15 mcg/kg/dia, sem aguardar exame de imagem. A possibilidade de forma transitória por anticorpos maternos, comum na Hashimoto materna, só se esclarece depois, suspendendo a medicação aos 3 anos. Dose baixa ou espera atrasam o neurodesenvolvimento."
+  },
+  {
+   "question": "Adolescente de 15 anos, 112 kg, IMC de 38 kg/m² e acantose nigricans, usa olanzapina 20 mg/dia há 6 meses, prescrita após primeiro episódio psicótico. Há 5 dias com poliúria, polidipsia e sonolência progressiva. No pronto-socorro: desidratação grave, Glasgow 13, glicemia 880 mg/dL, pH 7,36, bicarbonato 22 mEq/L, cetonemia de 0,6 mmol/L, osmolalidade efetiva de 365 mOsm/kg e sódio corrigido de 150 mEq/L. Qual a conduta inicial?",
+   "options": [
+    "Salina isotônica e reposição lenta do déficit, com insulina só se a glicemia não cair",
+    "Insulina regular intravenosa 0,1 UI/kg/h desde o início, meta de queda de 200 mg/dL/h",
+    "Salina a 0,45% em bolus de 20 mL/kg para corrigir rapidamente a hiperosmolaridade",
+    "Bicarbonato de sódio intravenoso e insulina NPH subcutânea, mantendo a olanzapina"
+   ],
+   "correctIndex": 0,
+   "explanation": "Glicemia muito alta, osmolalidade acima de 320, pH maior que 7,3 e cetose mínima configuram estado hiperglicêmico hiperosmolar, em obeso com diabetes tipo 2 provavelmente precipitado pelo antipsicótico atípico, que causa resistência à insulina. O pilar é a reposição volêmica cuidadosa com salina isotônica; a glicemia já cai com a hidratação, e insulina precoce em dose de cetoacidose agrava a depleção de volume e a queda abrupta da osmolalidade, com risco de edema cerebral. A insulina entra depois, se a glicemia deixar de cair. O bicarbonato não tem indicação com pH 7,36."
+  },
+  {
+   "question": "Adolescente de 15 anos, sexualmente ativa, é levada à Unidade Básica de Saúde pela mãe com 3 meses de humor deprimido, anedonia, hipersonia e lentificação. Aos 11 anos foi diagnosticada com TDAH, sem resposta ao metilfenidato, que aumentou a irritabilidade. Há 8 meses teve 5 dias de euforia, fala acelerada, sono reduzido sem cansaço, gastos excessivos no cartão da mãe e relações sexuais sem proteção. Um tio materno usa lítio há anos. Qual a conduta medicamentosa mais adequada?",
+   "options": [
+    "Lítio, após beta-HCG negativo e contracepção eficaz, sem antidepressivo isolado",
+    "Fluoxetina em monoterapia, com reavaliação do risco de suicídio na primeira semana",
+    "Aumento do metilfenidato associado à sertralina, pois a desatenção explica o quadro",
+    "Imipramina em dose baixa, por se tratar de episódio depressivo e não de mania"
+   ],
+   "correctIndex": 0,
+   "explanation": "O episódio de 5 dias de euforia, redução da necessidade de sono, grandiosidade e comportamento de risco, com história familiar de bipolaridade e falha de TDAH ao estimulante (o TDAH refratário é a pegadinha clássica), caracteriza transtorno bipolar, e o quadro atual é depressão bipolar. Antidepressivo isolado, tentador pela fase depressiva, pode precipitar mania ou ciclagem rápida; o tratamento é com estabilizador de humor, como o lítio. Como a paciente é sexualmente ativa e o lítio é teratogênico, exige teste de gravidez negativo e contracepção."
+  },
+  {
+   "question": "Menina de 14 anos e 3 meses, 133 cm (abaixo do percentil 3), é levada à Unidade Básica de Saúde por ausência de desenvolvimento mamário e de menarca. Tem pescoço curto com pterígio, implantação baixa dos cabelos na nuca e pelos pubianos esparsos (P2); M1. A ginecologista da equipe pede exames: FSH 62 UI/L, LH 30 UI/L, estradiol indetectável, e a ultrassonografia mostra útero pequeno e ovários não visualizados. O cariótipo mostra mosaico 45,X/46,XY. O pai pergunta o que mudará na conduta por causa do resultado. Qual a conduta mais adequada?",
+   "options": [
+    "Gonadectomia profilática pelo risco de gonadoblastoma, com reposição estrogênica gradual",
+    "Reposição estrogênica gradual com ovários mantidos e ultrassonografia pélvica anual",
+    "Teste de estímulo com GnRH e observação até os 16 anos para definir se há atraso constitucional",
+    "Hormônio do crescimento isolado, adiando o estrogênio até atingir a estatura-alvo"
+   ],
+   "correctIndex": 0,
+   "explanation": "Ausência de puberdade com baixa estatura, estigmas somáticos e gonadotrofinas muito elevadas indica hipogonadismo hipergonadotrófico, e o cariótipo com mosaico 45,X/46,XY define síndrome de Turner com material do cromossomo Y. A presença de Y eleva o risco de gonadoblastoma nas gônadas disgenéticas, de modo que a gonadectomia profilática é indicada, seguida de reposição estrogênica gradual para induzir a puberdade e proteger o osso. Manter os ovários com ultrassonografia seria a conduta correta no Turner 45,X puro, e esse é o detalhe que a elimina. O atraso constitucional cursa com gonadotrofinas baixas, não com FSH de 62, e não se adia o estrogênio só pelo hormônio do crescimento."
+  },
+  {
+   "question": "Menino de 7 anos, em indução de leucemia linfoblástica aguda, com cateter venoso central totalmente implantado, chega ao pronto atendimento com febre de 38,6 °C aferida uma vez. Está ativo, com PA 100/60 mmHg, FC 112 bpm e perfusão normal, sem foco evidente e com o local do cateter sem sinais flogísticos. O hemograma mostra neutrófilos de 180/mm³. Qual a conduta inicial?",
+   "options": [
+    "Coletar hemoculturas e iniciar cefepima intravenosa em até 60 minutos",
+    "Cefepima associada à vancomicina intravenosa em todos os casos, por causa do cateter",
+    "Aguardar as hemoculturas antes de antibiótico, pois está hemodinamicamente estável",
+    "Amoxicilina-clavulanato por via oral e retorno em 24 horas, já que está estável"
+   ],
+   "correctIndex": 0,
+   "explanation": "Febre de 38,5 °C com neutrófilos abaixo de 500/mm³ em quimioterapia define neutropenia febril de alto risco (indução de leucemia aguda e neutropenia profunda), e o ponto central é o tempo: betalactâmico antipseudomonas em monoterapia, em até 60 minutos, após coletar culturas e sem esperar resultados. A estabilidade hemodinâmica não autoriza esperar nem tratar por via oral, porque neutrófilo baixo apaga os sinais. Vancomicina não é rotina e entra apenas com instabilidade, infecção do cateter ou outra indicação específica, o que não ocorre aqui."
+  },
+  {
+   "question": "Menino de 3 anos, com aniridia bilateral, atraso do desenvolvimento neuropsicomotor e criptorquidia à direita, é levado à Unidade Básica de Saúde porque a mãe sentiu uma massa no flanco direito ao dar banho. Pressão arterial 128/84 mmHg (acima do percentil 95) e hematúria microscópica. A ultrassonografia mostra massa sólida de 9 cm no rim direito. Qual a conduta?",
+   "options": [
+    "Referenciar ao centro oncológico para estadiamento e nefrectomia, sem biópsia",
+    "Biópsia percutânea guiada por ultrassonografia para definir a histologia antes de tratar",
+    "Repetir o ultrassom em 4 semanas e palpar o abdome a cada consulta para ver o crescimento",
+    "Cintilografia com MIBG e catecolaminas urinárias antes de definir a conduta"
+   ],
+   "correctIndex": 0,
+   "explanation": "Aniridia, atraso do desenvolvimento e anomalia geniturinária compõem a síndrome WAGR (deleção 11p13, gene WT1), com risco elevado de tumor de Wilms; massa renal sólida com hipertensão e hematúria confirma a suspeita. A cápsula do Wilms é frágil, e biópsia percutânea ou palpação repetida podem romper o tumor e elevar o estadiamento; por isso o paciente vai ao centro de referência, onde se estadia e opera. Esperar quatro semanas num tumor de crescimento rápido é inaceitável, e a pesquisa de catecolaminas serve ao neuroblastoma, que não explicaria a aniridia."
+  },
+  {
+   "question": "Menino de 8 anos, 1,20 m e 24 kg, nasceu de gestação com oligodrâmnio e hidronefrose bilateral na ultrassonografia obstétrica; teve válvula de uretra posterior tratada no primeiro mês de vida. Na consulta de seguimento, PA de 112/72 mmHg e proteinúria discreta. A creatinina sérica é de 0,95 mg/dL. Pela equação de Schwartz à beira do leito (k = 0,413), qual a taxa de filtração glomerular estimada e a classificação?",
+   "options": [
+    "Cerca de 52 mL/min/1,73 m², estágio G3a da DRC",
+    "Cerca de 69 mL/min/1,73 m², estágio G2 da DRC",
+    "Cerca de 105 mL/min/1,73 m², estágio G1 da DRC",
+    "Cerca de 10 mL/min/1,73 m², estágio G5 da DRC"
+   ],
+   "correctIndex": 0,
+   "explanation": "A equação é TFG = 0,413 x estatura (cm) / creatinina (mg/dL): 0,413 x 120 / 0,95, o que dá cerca de 52 mL/min/1,73 m², faixa G3a (45 a 59), compatível com doença renal crônica secundária à uropatia obstrutiva, cuja história pré-natal de oligodrâmnio é típica. Usar k = 0,55 (valor da equação antiga) daria cerca de 69, estágio G2, o erro mais tentador. Trocar a estatura pelo peso ou ignorar a conversão de unidade leva a valores absurdos, como os dos outros distratores."
+  },
+  {
+   "question": "Adolescente de 14 anos, com edema periorbital e de membros inferiores há 3 semanas, artralgias, queda de cabelo e eritema malar. PA 142/92 mmHg. Urina com proteína 4+ e hemácias dismórficas; relação proteína/creatinina de 5,8; albumina de 1,9 g/dL; creatinina de 1,3 mg/dL (elevada para a idade); C3 e C4 baixos; FAN 1:1280 e anti-dsDNA positivo. O médico da Unidade Básica de Saúde, pensando em síndrome nefrótica idiopática, planeja prednisolona 60 mg/m²/dia. Qual a conduta?",
+   "options": [
+    "Biópsia renal antes da imunossupressão, pois há marcadores atípicos de nefrite lúpica",
+    "Prednisolona 60 mg/m²/dia por 4 a 6 semanas e biópsia somente se houver corticorresistência",
+    "Ciclofosfamida e pulsos de metilprednisolona imediatos, sem biópsia, pelo anti-dsDNA positivo",
+    "Albumina com furosemida e IECA, adiando o corticoide até a normalização do C3"
+   ],
+   "correctIndex": 0,
+   "explanation": "A criança com síndrome nefrótica típica, sem atipias, recebe prednisolona sem biópsia. Aqui há fatores atípicos: adolescente, hipertensão, hematúria, creatinina elevada e C3 baixo, além de FAN e anti-dsDNA positivos com manifestações extrarrenais, o que indica nefrite lúpica com quadro nefrótico-nefrítico. A classe histológica orienta a intensidade da imunossupressão, de modo que a biópsia precede o tratamento. O corticoide empírico seria correto sem as atipias, e esperar o C3 normalizar apenas atrasa o tratamento."
+  },
+  {
+   "question": "Menina de 6 anos é levada à Unidade Básica de Saúde pela avó com corrimento vaginal purulento há 5 dias e disúria. A avó pede que o caso não seja 'espalhado', porque o padrasto, que cuida da menina à tarde, é muito querido. A menina não relata nenhum abuso. Há hiperemia vulvar e secreção purulenta, e a cultura isola Neisseria gonorrhoeae. Qual a conduta?",
+   "options": [
+    "Tratar, testar HIV e sífilis, notificar e comunicar o Conselho Tutelar sem aguardar relato",
+    "Tratar e aguardar relato espontâneo da criança nas consultas antes de qualquer comunicação",
+    "Tratar e orientar a avó a registrar boletim de ocorrência, pois a notificação depende da família",
+    "Tratar e interrogar a criança sobre o padrasto para confirmar o abuso antes de notificar"
+   ],
+   "correctIndex": 0,
+   "explanation": "Gonorreia em criança pré-púbere sem outra via de transmissão é, por si só, suspeita de violência sexual, e a suspeita já obriga à notificação compulsória e à comunicação ao Conselho Tutelar, independentemente de relato, de boletim de ocorrência e de autorização da família. O tratamento e a testagem de HIV, sífilis e hepatites acontecem em paralelo. Aguardar relato ou confirmar o abuso por interrogatório é revitimizante e atrasa a proteção; a conduta de maior peso é proteger, não provar."
+  },
+  {
+   "question": "Gestante de 28 anos, G1P0, com 29 semanas, é atendida em uma unidade básica de saúde de zona rural, a 4 horas da maternidade de referência. Está assintomática. A PA é 146 x 94 mmHg, confirmada após 4 horas (nova medida 144 x 96 mmHg), a fita urinária não mostra proteinúria e o hemograma do pré-natal, colhido hoje, revela plaquetas de 92.000/mm³, com creatinina de 0,7 mg/dL e TGO de 31 U/L. Qual é a conduta mais adequada neste momento?",
+   "options": [
+    "Iniciar sulfato de magnésio e transferir de imediato à maternidade de referência",
+    "Prescrever metildopa e repetir PA e hemograma na unidade em 48 horas",
+    "Aguardar proteinúria de 24 horas para fechar o diagnóstico antes de transferir",
+    "Transferir apenas se a PA atingir 160 x 110 mmHg ou surgirem sintomas"
+   ],
+   "correctIndex": 0,
+   "explanation": "Hipertensão após 20 semanas com plaquetas < 100.000/mm³ é pré-eclâmpsia com disfunção de órgão-alvo, mesmo sem proteinúria e sem sintomas. Qualquer pré-eclâmpsia com critério de gravidade recebe sulfato de magnésio independentemente da PA e da clínica de iminência de eclâmpsia, e a distância da maternidade obriga a iniciar o ataque antes de transferir. Reavaliar em 48 horas com metildopa seria a conduta de uma hipertensão gestacional sem gravidade, mas o valor de plaquetas já mudou a classificação. Esperar a proteinúria é erro porque ela deixou de ser obrigatória para o diagnóstico."
+  },
+  {
+   "question": "Puérpera de 30 anos, 12 horas após cesariana por pré-eclâmpsia com sinais de gravidade, recebe sulfato de magnésio em infusão contínua de 1 g/h após o ataque. A creatinina, que era 1,8 mg/dL, não foi reavaliada. Agora está sonolenta, com PA 150 x 100 mmHg, frequência respiratória de 11 ipm, diurese de 18 mL/h e reflexo patelar abolido bilateralmente. Qual é a conduta imediata?",
+   "options": [
+    "Suspender a infusão, aplicar gluconato de cálcio 10% EV lento e monitorar",
+    "Manter a infusão reduzida pela metade, pela creatinina, e reavaliar em 1 hora",
+    "Suspender a infusão e aguardar sem antídoto até a FR cair abaixo de 8 ipm",
+    "Manter a infusão e associar furosemida EV para recuperar a diurese"
+   ],
+   "correctIndex": 0,
+   "explanation": "Reflexo patelar abolido e frequência respiratória < 16 ipm indicam intoxicação por magnésio (reflexos somem com magnesemia de 9,6 a 12 mg/dL e a depressão respiratória vem com ≥ 14,4 mg/dL). A conduta é parar a infusão e aplicar uma ampola de gluconato de cálcio a 10% EV lento, com suporte ventilatório se necessário. A redução pela metade com creatinina ≥ 1,2 mg/dL é medida preventiva para quem ainda não tem sinais de toxicidade, e aqui o quadro já está instalado. Aguardar queda espontânea ou forçar diurese com a droga em curso expõe à parada respiratória."
+  },
+  {
+   "question": "Mulher de 29 anos, em amamentação exclusiva do filho de 5 meses, procura o pronto atendimento com 7 semanas de atraso menstrual e dor pélvica à esquerda. Há 3 anos fez salpingectomia direita por gestação ectópica e deseja engravidar novamente. Está estável, com abdome sem peritonismo. β-hCG de 2.800 mUI/mL, ultrassonografia transvaginal com útero vazio, massa anexial esquerda de 2,6 cm sem batimentos cardíacos e sem líquido livre significativo. Qual é a conduta mais adequada?",
+   "options": [
+    "Salpingostomia por laparoscopia, com β-hCG semanal no pós-operatório",
+    "Metotrexato 50 mg/m² IM em dose única, com β-hCG nos dias 4 e 7",
+    "Salpingectomia esquerda por laparoscopia, com β-hCG de controle",
+    "Conduta expectante, repetindo o β-hCG em 48 horas, sem intervenção"
+   ],
+   "correctIndex": 0,
+   "explanation": "Ectópica íntegra, massa < 3,5 cm, β-hCG < 5.000 e sem batimentos fariam dela candidata ao metotrexato, mas a amamentação é contraindicação ao fármaco. Como a paciente tem desejo reprodutivo e a tuba contralateral está ausente, a cirurgia deve ser conservadora: salpingostomia, que exige β-hCG semanal pelo risco de 5 a 10% de trofoblasto persistente. A salpingectomia deixaria a paciente sem nenhuma tuba, e a conduta expectante não se aplica com β-hCG de 2.800 e massa visível."
+  },
+  {
+   "question": "Mulher de 33 anos com epilepsia, em uso de ácido valproico, tem gestação planejada e desejada. Com 6 semanas de amenorreia, apresenta pequeno sangramento e está estável. O β-hCG é de 1.200 mUI/mL e, após 48 horas, de 1.800 mUI/mL. A ultrassonografia transvaginal mostra endométrio espessado, sem saco gestacional, sem massa anexial e sem líquido livre. Qual é a conduta mais adequada?",
+   "options": [
+    "Repetir β-hCG e ultrassonografia em 48 horas, sem esvaziar nem medicar",
+    "Administrar metotrexato, pois o β-hCG não duplicou em 48 horas",
+    "Aspiração manual intrauterina para diagnóstico de abortamento",
+    "Laparoscopia diagnóstica imediata para afastar gestação ectópica"
+   ],
+   "correctIndex": 0,
+   "explanation": "O aumento de 50% em 48 horas está dentro do mínimo esperado para gestação tópica evolutiva (cerca de 35 a 50%, conforme o valor inicial), e a regra de que o β-hCG deve duplicar superestima o incremento normal. Com valor abaixo da zona discriminatória, a ausência de saco gestacional é esperada, e útero vazio não equivale a ectópica. Metotrexato ou esvaziamento aplicados a uma gestação tópica desejada, nesse contexto de fármaco teratogênico já em uso, seriam iatrogenia grave. O correto é repetir a dosagem e a ultrassonografia em 48 horas."
+  },
+  {
+   "question": "Mulher de 22 anos, G1P0, sem uso regular de contracepção por esquecimento do anticoncepcional, foi submetida à aspiração a vácuo por mola hidatiforme completa. O β-hCG dosado nos dias 1, 7, 14 e 21 após o esvaziamento foi, respectivamente, 18.000, 17.200, 16.500 e 17.000 mUI/mL. A radiografia de tórax mostra um único nódulo pulmonar de 1,5 cm, e a ultrassonografia pélvica não mostra tumor uterino. Qual é a conduta mais adequada?",
+   "options": [
+    "Iniciar monoquimioterapia com metotrexato, por neoplasia de baixo risco",
+    "Manter o seguimento semanal por mais 3 semanas, aguardando regressão",
+    "Repetir a aspiração uterina, pois o platô indica restos molares",
+    "Indicar poliquimioterapia, pela presença de metástase pulmonar"
+   ],
+   "correctIndex": 0,
+   "explanation": "Quatro valores de β-hCG com variação < 10% ao longo de mais de 3 semanas (dias 1, 7, 14 e 21) configuram platô, critério FIGO de neoplasia trofoblástica gestacional pós-molar, sem necessidade de histologia. O escore soma 3 pontos (hCG entre 10⁴ e 10⁵ = 2; 1 a 4 metástases = 1; pulmão = 0), portanto baixo risco, e estádio III com escore ≤ 6 recebe metotrexato em agente único. Poliquimioterapia é reservada ao alto risco (escore ≥ 7). A curetagem repetida não é indicada porque o platô tem causa neoplásica, e esperar mais apenas atrasa o tratamento."
+  },
+  {
+   "question": "Gestante de 34 anos, G4P3C3, com 33 semanas, assintomática, é acompanhada em município sem maternidade de alto risco. A ultrassonografia revela placenta prévia total de inserção anterior, com perda do espaço claro retroplacentário e lacunas vasculares ao Doppler. Qual é a conduta mais adequada?",
+   "options": [
+    "Encaminhar a centro de referência para cesárea eletiva e histerectomia planejada, com hemocomponentes",
+    "Manter o pré-natal local e indicar cesárea na maternidade do município ao primeiro episódio de sangramento",
+    "Aguardar o trabalho de parto espontâneo e tentar dequitação manual se houver retenção placentária",
+    "Programar parto vaginal com monitorização contínua, já que a gestante não apresenta sangramento"
+   ],
+   "correctIndex": 0,
+   "explanation": "Placenta prévia sobre cicatrizes de múltiplas cesáreas, com perda do espaço claro e lacunas ao Doppler, define acretismo placentário até prova em contrário. A gestação segue sem dor e com vitalidade preservada, e a hemorragia maciça só aparece na dequitação, por isso o pré-natal é a única janela de planejamento: cesárea eletiva em centro de referência, equipe multiprofissional, reserva de hemocomponentes e histerectomia programada. Esperar o primeiro sangramento ou tentar dequitação manual expõe a paciente a hemorragia grave sem estrutura, e a placenta prévia total contraindica parto vaginal."
+  },
+  {
+   "question": "Primigesta de 24 anos, com 36 semanas e PA de 138 x 88 mmHg, chega com 3 dias de náuseas, vômitos e mal-estar, seguidos de icterícia e dor em epigástrio. Exames: glicemia de 46 mg/dL, TGO 310 U/L, TGP 280 U/L, bilirrubina total de 6 mg/dL (predomínio direto), amônia elevada, TP alargado, plaquetas de 140.000/mm³, sem esquistócitos e com haptoglobina normal. Qual é o diagnóstico e a conduta obstétrica mais adequada?",
+   "options": [
+    "Esteatose aguda da gravidez; corrigir a glicemia e interromper a gestação",
+    "Síndrome HELLP; sulfato de magnésio, corticoide e parto após 48 horas",
+    "Pré-eclâmpsia grave; anti-hipertensivo e conduta expectante até 37 semanas",
+    "Hepatite viral aguda; suporte clínico e manutenção da gestação até o termo"
+   ],
+   "correctIndex": 0,
+   "explanation": "Hipoglicemia, amônia elevada, coagulopatia e icterícia com PA pouco alterada, sem hemólise (haptoglobina normal, sem esquistócitos) e com plaquetas preservadas, apontam para esteatose hepática aguda da gravidez, em que hipoglicemia e amônia são usuais e ausentes na HELLP. A conduta é estabilizar (glicose, hemoderivados) e interromper a gestação, pois a doença só regride com o parto. Na HELLP há hemólise e plaquetopenia, e a corticoterapia jamais justifica adiar o parto. Hepatite viral não explica a coagulopatia com hipoglicemia na gestação a termo e manter a gestação seria perigoso."
+  },
+  {
+   "question": "Gestante de 38 anos, hipertensa crônica, com 37 semanas, é encaminhada por dor abdominal súbita e intensa, com sangramento vaginal escuro. PA 170 x 110 mmHg, útero hipertônico e batimentos cardíacos fetais ausentes, confirmados à ultrassonografia. Está hemodinamicamente estável, com FC 96 bpm e diurese preservada, dilatação de 7 cm e fibrinogênio de 160 mg/dL. Qual é a conduta obstétrica mais adequada, além de sulfato de magnésio e controle da PA?",
+   "options": [
+    "Conduzir o parto vaginal com amniotomia e hemocomponentes conforme o coagulograma",
+    "Realizar cesariana imediata, pois o descolamento exige a via mais rápida possível",
+    "Prescrever tocolítico para frear o trabalho de parto e corrigir a coagulopatia",
+    "Aguardar a correção completa do fibrinogênio antes de intervir no parto"
+   ],
+   "correctIndex": 0,
+   "explanation": "O quadro é de descolamento prematuro de placenta (hipertonia, sangramento escuro, dor súbita, hipertensão) com óbito fetal. Com feto morto e mãe estável, a via vaginal é a preferida, com amniotomia, vigilância hemodinâmica e reposição de plasma, crioprecipitado e plaquetas conforme o coagulograma, em paciente já com dilatação avançada. A cesariana imediata seria a escolha com feto vivo, situação em que vale a via mais rápida. A tocólise é formalmente contraindicada e esperar a correção completa da coagulopatia, sem esvaziar o útero, mantém o estímulo à coagulação de consumo."
+  },
+  {
+   "question": "Gestante de 21 anos, com 7 semanas confirmadas por ultrassonografia (gestação tópica com batimentos cardíacos), tem 4 dias de dor hipogástrica, febre de 38,0 °C, corrimento purulento e dor à mobilização do colo. Não tem alergias, o teste rápido de HIV é negativo e não há peritonismo. Qual é o tratamento mais adequado?",
+   "options": [
+    "Internar e iniciar clindamicina 900 mg IV 8/8 h associada a gentamicina IV",
+    "Internar e iniciar ceftriaxona 1 g IV, doxiciclina VO e metronidazol IV",
+    "Ceftriaxona 500 mg IM, doxiciclina e metronidazol por 14 dias, em ambulatório",
+    "Internar e iniciar ampicilina/sulbactam 3 g IV 6/6 h com doxiciclina VO"
+   ],
+   "correctIndex": 0,
+   "explanation": "Doença inflamatória pélvica na gestação confirmada tem internação obrigatória, pelo risco de abortamento, corioamnionite e prematuridade, com antibiótico parenteral. Doxiciclina e quinolonas são contraindicadas na gestação, o que elimina os esquemas padrão e a alternativa B com doxiciclina; sobra o esquema clindamicina com gentamicina. A ceftriaxona com doxiciclina e metronidazol é o esquema hospitalar habitual e, por isso, o distrator mais tentador, mas contém o fármaco contraindicado. O tratamento ambulatorial não se aplica a gestantes."
+  },
+  {
+   "question": "Gestante de 25 anos, com 22 semanas, relata que há 3 semanas teve uma pequena ferida indolor na vulva que desapareceu sozinha. Agora tem linfonodos inguinais esquerdos dolorosos, aderidos à pele, com fistulização por vários orifícios e febre baixa. O VDRL e o teste rápido de HIV são não reagentes. Qual é o tratamento mais adequado?",
+   "options": [
+    "Azitromicina 1 g VO uma vez por semana, durante 3 semanas",
+    "Doxiciclina 100 mg VO de 12/12 h por 21 dias consecutivos",
+    "Penicilina G benzatina 2,4 milhões UI IM em dose única",
+    "Azitromicina 1 g VO em dose única, repetida em 7 dias"
+   ],
+   "correctIndex": 0,
+   "explanation": "Lesão inicial indolor e fugaz seguida de bubão doloroso que fistuliza por múltiplos orifícios é o quadro do linfogranuloma venéreo (Chlamydia trachomatis L1 a L3); fistulização por um só orifício seria cancro mole. O tratamento padrão é doxiciclina por 21 dias, contraindicada na gestação, onde se usa azitromicina 1 g semanal por 3 semanas. Penicilina benzatina trata sífilis, que o VDRL não reagente torna improvável, e a azitromicina em dose única cobre cancro mole e clamídia não LGV, sem tempo suficiente para o LGV."
+  },
+  {
+   "question": "Gestante de 31 anos, G2P1, com 34 semanas e síndrome HELLP (plaquetas de 58.000/mm³, TGO 220 U/L, LDH 900 U/L, PA 160 x 108 mmHg), tem apresentação pélvica e indicação de cesariana. Está em uso de sulfato de magnésio e recebeu a primeira dose de corticoide antenatal há 6 horas. O anestesiologista sugere raquianestesia por ser a técnica habitual. Qual é a conduta mais adequada?",
+   "options": [
+    "Coagulograma, anestesia geral, plaquetas no ato, hemostasia cuidadosa e dreno sentinela",
+    "Raquianestesia, mantendo o sulfato de magnésio e repondo plaquetas só se houver sangramento",
+    "Adiar a cesariana por 48 horas para completar o corticoide e normalizar as plaquetas",
+    "Anestesia peridural com reposição de plaquetas apenas se o coagulograma estiver alterado"
+   ],
+   "correctIndex": 0,
+   "explanation": "Na HELLP, plaquetas < 70.000/mm³ com indicação de cesariana exigem coagulograma, anestesia geral (bloqueios neuroaxiais pelo risco de hematoma espinhal), reposição de plaquetas no ato, hemostasia cuidadosa e dreno sentinela; o alvo é manter plaquetas acima de 70.000 para cesárea. O sulfato de magnésio é mantido em toda HELLP, independentemente da clínica. A corticoterapia jamais é razão para aguardar o parto, e só em gestante estável entre 23 e 34 semanas admite-se retardar 48 horas, o que não cabe com PA de 160 x 108 e plaquetopenia grave. A raquianestesia é o distrator tentador por ser a técnica habitual, mas o valor de plaquetas a contraindica. Há diretrizes que só transfundem plaquetas abaixo de 50.000 na cesárea; o protocolo adotado aqui mantém acima de 70.000, e por isso repõe no ato com 58.000."
+  },
+  {
+   "question": "Mulher de 63 anos, 12 anos de pós-menopausa, assintomática, atendida na Estratégia Saúde da Família de um município sem serviço de oncologia ginecológica. A ultrassonografia transvaginal mostra lesão ovariana direita multilocular de 7 cm com componente sólido e fluxo moderado ao Doppler (color score 3), sem ascite. O CA-125 é de 112 U/mL. Qual é a classificação O-RADS e o encaminhamento mais adequado?",
+   "options": [
+    "O-RADS 5, com encaminhamento a centro de oncologia ginecológica",
+    "O-RADS 4, com encaminhamento a centro de oncologia ginecológica",
+    "O-RADS 3, com cirurgia em unidade de ginecologia geral",
+    "O-RADS 2, com seguimento ultrassonográfico em 3, 6 e 12 meses"
+   ],
+   "correctIndex": 0,
+   "explanation": "Lesão multilocular com componente sólido e color score 3 ou 4 é O-RADS 5, com risco de malignidade ≥ 50%, e a conduta é cirurgia em centro de oncologia ginecológica. Com color score 1 ou 2 seria O-RADS 4 (risco de 10 a < 50%), cujo destino é o mesmo, e é o detalhe do Doppler que define a categoria. O-RADS 3 (1 a < 10%) vai para ginecologia geral e O-RADS 2 (< 1%) para seguimento. Na pós-menopausa o CA-125 elevado reforça a suspeita, com valor preditivo positivo de 98%, mas não é usado isoladamente."
+  },
+  {
+   "question": "Mulher de 26 anos, com 7 semanas de atraso menstrual, chega ao pronto-socorro com dor abdominal súbita e intensa, síncope, palidez e sudorese. PA 78 x 48 mmHg, FC 132 bpm, hemoglobina 7,8 g/dL, descompressão brusca dolorosa e abaulamento do fundo de saco posterior. O β-hCG é de 850 mUI/mL e a ultrassonografia mostra útero vazio com grande quantidade de líquido livre na pelve. A tipagem é O negativo, com pesquisa de anticorpos irregulares negativa. Qual é a conduta imediata?",
+   "options": [
+    "Reposição volêmica, reserva de hemocomponentes e cirurgia imediata",
+    "Repetir o β-hCG em 48 horas, pois está abaixo da zona discriminatória",
+    "Metotrexato 50 mg/m² IM, dado o β-hCG inferior a 5.000 mUI/mL",
+    "Tomografia de abdome e pelve com contraste antes de qualquer cirurgia"
+   ],
+   "correctIndex": 0,
+   "explanation": "Choque hemorrágico com hemoperitônio, em mulher com atraso menstrual e teste positivo, é gestação ectópica rota até prova em contrário, e a conduta é estabilização e cirurgia imediata. O β-hCG baixo não afasta rotura e não deve orientar a conduta em paciente instável. Metotrexato exige estabilidade hemodinâmica e ectópica íntegra, repetir a dosagem em 48 horas e pedir tomografia retardam a intervenção em hemorragia ativa. A imunoglobulina anti-D, indicada por ser Rh negativa não sensibilizada, entra após o controle do quadro."
+  },
+  {
+   "question": "Mulher de 61 anos, com diabetes mellitus tipo 2 há 22 anos, mal controlado e com neuropatia periférica, queixa-se de perda contínua de pequenas quantidades de urina, jato fraco, necessidade de esforço para urinar e sensação de esvaziamento incompleto. Não há urgência precedendo a perda nem perda ao tossir. Urina tipo I e urocultura normais. O resíduo pós-miccional medido por ultrassonografia é de 320 mL. Qual é a conduta mais adequada?",
+   "options": [
+    "Cateterismo vesical intermitente, sem antimuscarínico",
+    "Oxibutinina, com reavaliação clínica em 4 semanas",
+    "Sling de uretra média, por via transobturadora",
+    "Fisioterapia do assoalho pélvico com treinamento vesical"
+   ],
+   "correctIndex": 0,
+   "explanation": "Gotejamento contínuo, jato hesitante e resíduo pós-miccional elevado em diabética com neuropatia definem incontinência por transbordamento, por hipoatividade do detrusor, e o tratamento é corrigir o esvaziamento incompleto, no caso com cateterismo intermitente e controle glicêmico. O antimuscarínico, tentador por haver perda urinária, reduz ainda mais a contratilidade e agrava a retenção. O sling trata incontinência de esforço, que a paciente não tem, e o treinamento vesical e a fisioterapia são primeira linha da incontinência de esforço e de urgência."
+  },
+  {
+   "question": "Gestante de 29 anos, G1P0, com 26 semanas, IMC de 31 kg/m², em uso de olanzapina para esquizofrenia estável, tem glicemia de jejum de 86 mg/dL na primeira consulta. O TOTG com 75 g mostra glicemia de jejum de 88 mg/dL, de 171 mg/dL na 1ª hora e de 158 mg/dL na 2ª hora. Qual é o diagnóstico e a conduta inicial mais adequada?",
+   "options": [
+    "DMG; dieta, exercício e automonitorização, com insulina se as metas falharem",
+    "DMG; insulina NPH 0,5 UI/kg/dia desde o diagnóstico, pelo risco do antipsicótico",
+    "Tolerância normal, pois só um valor está alterado; repetir o TOTG em 4 semanas",
+    "Diabetes diagnosticado na gestação; insulina e ecocardiografia fetal imediatas"
+   ],
+   "correctIndex": 0,
+   "explanation": "Com 75 g, um único valor alterado fecha o diagnóstico de diabetes gestacional (jejum 92 a 125, 1ª hora ≥ 180, 2ª hora 153 a 199 mg/dL), e aqui a 2ª hora é 158 mg/dL. A exigência de dois valores pertence aos critérios antigos de 100 g, e é o erro da alternativa de tolerância normal. O tratamento começa por dieta, exercício e automonitorização, e a insulina (0,5 UI/kg/dia) é reservada ao DMG que não atingiu as metas, nunca de rotina ao diagnóstico, mesmo com fator de risco como antipsicótico e obesidade. Diabetes diagnosticado na gestação exigiria jejum ≥ 126 ou 2ª hora ≥ 200 mg/dL."
+  },
+  {
+   "question": "Um ensaio clínico randomizado com mulheres de 65 a 75 anos mostrou que um fármaco reduziu fraturas de quadril em 3 anos: risco relativo de 0,60, com 5% de fraturas no grupo placebo e 3% no grupo tratado. Uma idosa de 86 anos, com duas quedas no último ano e osteoporose grave, tem risco basal estimado de fratura de quadril de 20% em 3 anos. Supondo que o risco relativo se mantenha, qual o NNT aproximado para ela em 3 anos?",
+   "options": [
+    "Cerca de 13, pois a RRA sobe de 2 para 8 pontos percentuais",
+    "Cerca de 50, pois o NNT é característica do fármaco e se mantém",
+    "Cerca de 8, pois a RRA seria de 12 pontos percentuais (20% × 0,60)",
+    "Cerca de 5, pois a RRA seria igual ao risco basal de 20%"
+   ],
+   "correctIndex": 0,
+   "explanation": "No ensaio, a RRA foi 5% − 3% = 2 pontos percentuais (NNT = 1 ÷ 0,02 = 50). O RR de 0,60 corresponde a RRR de 40%; para a idosa, RRA = 20% × 0,40 = 8 pontos percentuais e NNT = 1 ÷ 0,08 = 12,5, ou seja, cerca de 13. O NNT depende do risco basal, e por isso não pode ser transposto do ensaio (50) para uma paciente de risco 4 vezes maior. Multiplicar o risco por 0,60 dá o risco residual, não a redução absoluta."
+  },
+  {
+   "question": "Na rotina do pré-natal, uma equipe de Consultório na Rua e uma UBS de bairro de renda média usam o mesmo teste rápido para sífilis, com sensibilidade de 90% e especificidade de 95%. A prevalência de sífilis entre as pessoas em situação de rua atendidas é de 20%, e na população da UBS de bairro é de 2%. Entre 1.000 gestantes testadas no Consultório na Rua, qual o valor preditivo positivo aproximado e como ele se compara ao da UBS de bairro?",
+   "options": [
+    "Cerca de 82%, contra 27% na UBS de bairro, pois o VPP sobe com a prevalência",
+    "Cerca de 90%, igual nas duas populações, pois o VPP depende apenas da sensibilidade",
+    "Cerca de 95%, igual nas duas populações, pois o VPP depende apenas da especificidade",
+    "Cerca de 18%, contra cerca de 27% na UBS de bairro, pois o VPP cai com a prevalência"
+   ],
+   "correctIndex": 0,
+   "explanation": "Com prevalência de 20%: 200 doentes e 800 sadios; verdadeiros-positivos = 0,90 × 200 = 180; falsos-positivos = 0,05 × 800 = 40; VPP = 180 ÷ 220 ≈ 82%. Com prevalência de 2%: 20 doentes e 980 sadios; 18 verdadeiros-positivos e 49 falsos-positivos; VPP = 18 ÷ 67 ≈ 27%. Sensibilidade e especificidade são propriedades do teste, mas VPP e VPN mudam com a prevalência, e é por isso que o mesmo resultado reagente tem muito mais peso na população de rua. O 18% corresponde à proporção de falsos-positivos entre os positivos (1 − VPP), não ao VPP."
+  },
+  {
+   "question": "Uma coorte com 6.000 idosos acompanhados por 4 anos avaliou o uso contínuo de um hipnótico e a ocorrência de fratura de quadril, com risco relativo ajustado de 1,45 (IC 95%: 0,92 a 2,28). Uma colega conclui que 'o estudo prova que o hipnótico não aumenta o risco de fratura'. Qual a leitura mais adequada do resultado?",
+   "options": [
+    "Inconclusivo: o IC inclui 1, mas é compatível com mais que o dobro do risco",
+    "Houve aumento significativo de 45% no risco, pois o risco relativo é maior que 1",
+    "O IC que inclui o 1 demonstra ausência de associação, como concluiu a colega",
+    "O IC largo indica viés de seleção, e o estudo deve ser descartado como evidência"
+   ],
+   "correctIndex": 0,
+   "explanation": "Como o IC 95% (0,92 a 2,28) inclui o 1, a diferença não é estatisticamente significativa. Isso não prova ausência de efeito: o intervalo é amplo (imprecisão) e compatível tanto com redução discreta quanto com mais que o dobro do risco. Ausência de significância não é ausência de associação, e um IC largo indica pouca precisão, não viés de seleção. A decisão clínica deve usar o conjunto das evidências, a plausibilidade e o risco basal do idoso."
+  },
+  {
+   "question": "Para investigar a associação entre infecção por vírus Zika na gestação e microcefalia, pesquisadores selecionaram 100 recém-nascidos com microcefalia e 200 sem malformação, nascidos nas mesmas maternidades, e entrevistaram as mães sobre exantema febril durante a gestação. As mães dos bebês com microcefalia relataram exantema com frequência bem maior. Qual a combinação correta de desenho, medida de associação e viés mais provável?",
+   "options": [
+    "Caso-controle; odds ratio; viés de memória (recordação)",
+    "Coorte retrospectiva; risco relativo; viés de seleção",
+    "Transversal; razão de prevalência; causalidade reversa",
+    "Caso-controle; risco relativo; viés de aferição do avaliador"
+   ],
+   "correctIndex": 0,
+   "explanation": "O estudo parte do desfecho (microcefalia) e compara casos com controles quanto à exposição: é um caso-controle, desenho adequado para desfecho raro. Como não há incidência na população de origem, a medida é o odds ratio, e o risco relativo não pode ser calculado. Mães de bebês afetados tendem a recordar e relatar melhor a exposição (viés de memória), o que superestima a associação. Não há seguimento de coorte nem retrato de prevalência."
+  },
+  {
+   "question": "Homem de 23 anos, com doença falciforme (SS) acompanhado pela equipe de Saúde da Família e pelo hemocentro, chega à UBS com dor torácica pleurítica e febre de 38,6 °C há 1 dia, após 3 dias de dor lombar e em pernas tratada em casa com dipirona. Frequência respiratória de 30 irpm e saturação de 90% em ar ambiente; a radiografia disponível na unidade mostra infiltrado em lobo inferior direito. Qual a conduta mais adequada?",
+   "options": [
+    "Analgesia com opioide, oxigênio e transferência imediata por SAMU, por suspeita de síndrome torácica aguda",
+    "Hidratação e analgesia escalonada na UBS por 24 horas, com reavaliação, pois é crise vaso-oclusiva comum",
+    "Alta com amoxicilina e analgesia oral, pois o infiltrado indica pneumonia comunitária de baixa gravidade",
+    "Aguardar hemograma com reticulócitos antes de analgesia, pois a crise precisa ser confirmada por exame"
+   ],
+   "correctIndex": 0,
+   "explanation": "Dor torácica com febre, hipoxemia e infiltrado pulmonar em paciente falciforme configura síndrome torácica aguda, complicação grave que exige avaliação e manejo hospitalar imediatos, com analgesia (incluindo opioide), oxigênio e antibioticoterapia. Tratar como crise vaso-oclusiva simples subestima o risco; a crise vaso-oclusiva, aliás, não precisa de exame para ser tratada, e a analgesia não deve ser retardada. Rotular como pneumonia comum e dar alta ignora a asplenia funcional e o risco de piora rápida."
+  },
+  {
+   "question": "A equipe do Consultório na Rua encontra um homem de 49 anos, que vive na rua e bebe todos os dias, confuso, desorientado no tempo, com marcha atáxica e nistagmo; não sabe dizer quando bebeu pela última vez. A glicemia capilar é de 62 mg/dL. Ele aceita conversar, mas diz que 'só quer dormir'. Qual a conduta mais adequada?",
+   "options": [
+    "Tiamina parenteral antes ou junto da glicose, sem atrasar a correção da hipoglicemia, e transferência pelo SAMU",
+    "Alimentação, hidratação e diazepam oral, com retorno da equipe em 24 horas, em lógica de redução de danos",
+    "Glicose hipertônica endovenosa imediata e permanência no local, com reavaliação seriada pela equipe",
+    "Encaminhamento ao CAPS AD III, de porta aberta, com acolhimento noturno garantido para essa noite"
+   ],
+   "correctIndex": 0,
+   "explanation": "Confusão, ataxia e alteração ocular em etilista crônico sugerem encefalopatia de Wernicke, critério de encaminhamento urgente que não admite manejo na rua. A tiamina parenteral deve ser dada antes ou junto da glicose, sem atrasar a correção da hipoglicemia, porque glicose isolada pode precipitar ou agravar a encefalopatia; a transferência pelo SAMU é indispensável. A redução de danos orienta o vínculo e a ausência de condicionamento à abstinência, mas não substitui a urgência clínica. Ficar no local com glicose e reavaliação seriada é errado pela permanência no local, e o CAPS não atende esse quadro agudo."
+  },
+  {
+   "question": "Mulher de 41 anos, com paraplegia por lesão medular há 12 anos e usuária de cadeira de rodas, é acompanhada pela equipe de Saúde da Família. O último citopatológico foi há 5 anos (normal), pois a UBS não tem maca ginecológica acessível, e a enfermeira sugere 'dispensar o preventivo, já que ela não tem vida sexual'. Perguntada diretamente pelo médico, a paciente conta que tem parceiro e vida sexual ativa. Qual a conduta mais adequada?",
+   "options": [
+    "Realizar o rastreio na UBS com atendimento adaptado (maca regulável ou apoio da equipe na transferência)",
+    "Encaminhar ao ginecologista da atenção especializada, que dispõe de maca acessível, e aguardar a vaga",
+    "Manter a dispensa do rastreio até a UBS adquirir a maca acessível, priorizando outros cuidados",
+    "Coletar o material com ela sentada na cadeira de rodas, usando espéculo pediátrico para evitar a transferência"
+   ],
+   "correctIndex": 0,
+   "explanation": "A paciente está na faixa do rastreio (25 a 64 anos), tem vida sexual ativa e está em atraso: a dispensa por 'ausência de vida sexual' é capacitismo, e a falta de maca é barreira de acessibilidade a ser removida, não motivo para omitir o cuidado. O rastreio é ação da APS, e a equipe, que coordena o cuidado, deve adaptar o atendimento. Encaminhar ao especialista sem necessidade fragmenta o cuidado e atrasa o exame. Coletar na cadeira com espéculo pediátrico não garante técnica adequada nem é recomendado."
+  },
+  {
+   "question": "Homem de 27 anos, usuário de crack há 6 anos, vive com a mãe. Abandonou o acompanhamento no CAPS AD, na Unidade de Acolhimento e na UBS. Há 2 semanas está agitado, com delírios persecutórios e agressividade, ameaça a mãe e recusa qualquer atendimento. A mãe pede internação, e o médico da UBS conclui que os recursos extra-hospitalares são insuficientes. Qual a conduta correta?",
+   "options": [
+    "Internação involuntária pedida pela mãe, indicada por médico e comunicada ao MP e à Defensoria em 72 horas",
+    "Internação compulsória pedida pela mãe e determinada pelo médico da UBS, com comunicação ao juiz em 72 horas",
+    "Internação voluntária com assinatura da mãe como responsável, dispensando comunicação ao Ministério Público",
+    "Internação involuntária pedida pela mãe, com comunicação ao Ministério Público em até 7 dias e duração de até 6 meses"
+   ],
+   "correctIndex": 0,
+   "explanation": "Na internação involuntária de dependente de drogas (Lei 13.840/2019), o pedido parte de familiar ou responsável legal, a indicação é formalizada por médico, a internação dura só o tempo da desintoxicação (no máximo 90 dias) e é comunicada ao Ministério Público e à Defensoria em até 72 horas. Compulsória é a determinada pela Justiça, e não por médico ou família. Voluntária exige o consentimento do próprio paciente, que aqui recusa. Prazo de 7 dias e de 6 meses não existem na lei."
+  },
+  {
+   "question": "Homem de 38 anos, desempregado há 8 meses, volta pela quinta vez em 3 meses à UBS com dor torácica em pontada, palpitações e cansaço. Já fez ECG, ecocardiograma, teste ergométrico e exames laboratoriais, todos normais. A dor não se relaciona ao esforço, ele não tem fatores de risco cardiovascular e o SRQ-20 soma 13 pontos. Diz sentir 'algo no coração que ninguém acha' e pede nova bateria de exames. Qual a conduta mais adequada?",
+   "options": [
+    "Reconhecer o sintoma como real, devolver os exames normais e ligá-lo ao desemprego, com retorno agendado",
+    "Solicitar cintilografia miocárdica para tranquilizá-lo e encerrar de vez a investigação cardiológica",
+    "Iniciar sertralina de imediato, pois o SRQ-20 positivo confirma o diagnóstico de transtorno depressivo",
+    "Encaminhar ao cardiologista para segunda opinião, pois cinco consultas indicam doença ainda não detectada"
+   ],
+   "correctIndex": 0,
+   "explanation": "É o quadro típico de transtorno mental comum com queixas somáticas: o modelo de reatribuição pede que o paciente se sinta compreendido, que a agenda seja ampliada e que se faça a ligação entre o sintoma e o contexto de vida. Pedir mais exames 'para tranquilizar' reforça a crença de doença oculta e é o oposto da prevenção quaternária. O SRQ-20 é instrumento de rastreio, que indica sofrimento provável e não confirma depressão. Encaminhar sem indicação transfere o caso e dilui a longitudinalidade."
+  },
+  {
+   "question": "Mulher de 44 anos, assintomática, sem história familiar de câncer de mama e sem mutação conhecida, procura a UBS pedindo mamografia 'porque uma amiga teve câncer'. Está sem exame clínico alterado e o último Papanicolau foi normal. Segundo a recomendação do Ministério da Saúde, qual a conduta mais adequada?",
+   "options": [
+    "Explicar benefícios e danos em números absolutos e decidir junto, sem pedido automático nem recusa",
+    "Solicitar mamografia anual a partir dos 40 anos, pois quanto mais cedo o rastreio, menor a mortalidade",
+    "Recusar o exame e orientar retorno aos 50 anos, pois antes disso o rastreio é contraindicado",
+    "Solicitar ultrassonografia mamária no lugar da mamografia, por ter menos riscos nessa faixa etária"
+   ],
+   "correctIndex": 0,
+   "explanation": "O Ministério da Saúde indica o rastreamento bienal a partir dos 50 anos; de 40 a 49 anos não há rastreio de rotina e o exame só é feito após decisão individualizada, pesando benefício pequeno, falsos-positivos, biópsias e sobrediagnóstico. A conduta é a decisão compartilhada, com números absolutos, que é também prevenção quaternária. Pedir o exame anual por pressão ignora os danos; recusar de forma autoritária ignora a autonomia. Ultrassonografia não é método de rastreio populacional e também gera falsos-positivos."
+  },
+  {
+   "question": "Homem de 24 anos, com deficiência intelectual moderada e comunicação por poucas palavras, mora com a mãe e é acompanhado pela equipe de Saúde da Família. Há 5 dias está agitado, grita à noite, bate o rosto com a mão e recusa alimentos sólidos. Em teleconsulta, um colega sugeriu risperidona. Ao exame, mastiga só de um lado, com sialorreia, e protege a mandíbula quando tocada. Sem febre. Qual a conduta mais adequada?",
+   "options": [
+    "Investigar causa orgânica, como dor dentária, com exame bucal, sem iniciar antipsicótico",
+    "Iniciar risperidona em dose baixa e reavaliar a resposta comportamental em 2 semanas",
+    "Encaminhar ao CAPS para avaliar surto psicótico e ajustar o antipsicótico sugerido",
+    "Orientar manejo comportamental à mãe e reavaliar em 15 dias, pois é parte da deficiência"
+   ],
+   "correctIndex": 0,
+   "explanation": "Mudança de comportamento em quem comunica pouco costuma ser dor ou doença, como dor dentária, otite, constipação ou infecção urinária. Atribuir o sintoma novo à deficiência é ofuscamento diagnóstico, e o exame bucal aqui já aponta a causa provável. Prescrever antipsicótico ou encaminhar ao CAPS antes de investigar rotula e medica um problema que é físico. A equipe, como coordenadora do cuidado, deve tratar a causa e acionar a saúde bucal."
+  },
+  {
+   "question": "Menino de 6 anos, com doença falciforme (SS) diagnosticada no teste do pezinho, acompanhado pela equipe de Saúde da Família e pelo hemocentro, usa penicilina oral profilática desde os 3 meses. Está bem, com vacinas em dia, e a mãe pergunta se pode parar o remédio. Nunca fez Doppler transcraniano. Qual a conduta mais adequada?",
+   "options": [
+    "Suspender a penicilina, pois o prazo de 5 anos passou, e solicitar Doppler transcraniano, repetido anualmente",
+    "Manter a penicilina até os 10 anos, e solicitar o Doppler transcraniano só se surgir déficit neurológico",
+    "Suspender a penicilina e solicitar Doppler transcraniano apenas a partir dos 10 anos, quando o risco de AVC aumenta",
+    "Manter a penicilina por toda a vida e solicitar Doppler transcraniano uma única vez, aos 10 anos"
+   ],
+   "correctIndex": 0,
+   "explanation": "Na doença falciforme a penicilina profilática vai dos primeiros meses de vida até os 5 anos; aos 6 anos o prazo foi cumprido e ela é suspensa, mantendo vacinas e o seguimento. O Doppler transcraniano é anual dos 2 aos 16 anos para rastrear risco de AVC, e deve ser feito em quem está assintomático, de modo que esperar déficit neurológico perde a janela de prevenção. Como o exame nunca foi feito, deve ser solicitado agora, em articulação com o hemocentro."
+  },
+  {
+   "question": "Gestante de 24 anos, com 20 semanas, tem sífilis secundária (roséola e VDRL 1:128) e inicia penicilina benzatina na UBS. O parceiro, de 27 anos, assintomático e sem lesões, comparece ao pré-natal do parceiro com teste rápido treponêmico e VDRL não reagentes. O último contato sexual com a gestante foi há 3 semanas. Qual a conduta mais adequada para ele?",
+   "options": [
+    "Penicilina benzatina 2,4 milhões UI IM em dose única, como tratamento presuntivo por exposição em 90 dias",
+    "Repetir o VDRL em 30 dias e tratar apenas se ficar reagente, pois os testes atuais são não reagentes",
+    "Não tratar e reforçar o uso de preservativo, pois está assintomático e com testes não reagentes",
+    "Penicilina benzatina 2,4 milhões UI IM em 3 doses semanais, como esquema de sífilis tardia"
+   ],
+   "correctIndex": 0,
+   "explanation": "O parceiro de pessoa com sífilis recente que teve contato nos últimos 90 dias deve receber tratamento presuntivo mesmo com teste negativo, porque na infecção muito recente os testes ainda podem não ter positivado (janela). O esquema presuntivo é dose única de 2,4 milhões UI de penicilina benzatina. Esperar o teste positivar mantém o risco de reinfecção da gestante e de sífilis congênita. As 3 doses semanais são para sífilis tardia ou de duração indeterminada, o que não é o caso."
+  },
+  {
+   "question": "Homem de 42 anos, desempregado há 1 ano e separado há 2 meses, procura a UBS por insônia. O AUDIT soma 14. Perguntado diretamente, diz que 'tem pensado em acabar com tudo' e que decidiu fazê-lo no fim de semana com a arma do pai, guardada em casa. Está sozinho na consulta e rejeita ser 'tratado como louco'. Qual a conduta mais adequada?",
+   "options": [
+    "Não deixá-lo sozinho, retirar o acesso à arma com a família e pedir avaliação psiquiátrica de urgência",
+    "Encaminhar ao CAPS, que tem porta aberta, com consulta nos próximos dias, e reavaliar na UBS em 1 semana",
+    "Pactuar o compromisso de não se ferir até o retorno, iniciar ISRS e agendar reavaliação em 7 dias",
+    "Priorizar a intervenção breve para o álcool (AUDIT 14) e reavaliar o humor após 30 dias de abstinência"
+   ],
+   "correctIndex": 0,
+   "explanation": "Plano definido, data marcada e meio letal acessível configuram risco iminente de suicídio, que se trata em urgência, com o paciente acompanhado e restrição de meios (retirar a arma). O CAPS de porta aberta e o seguimento na UBS são adequados para risco não iminente, mas aqui o intervalo de dias é inseguro. Contratos de não suicídio e ISRS, sozinhos, não protegem a curto prazo, e o antidepressivo tem latência de semanas. O AUDIT de 14 indica zona II e não deve adiar a abordagem do risco."
+  },
+  {
+   "question": "Homem de 47 anos, hipertenso, com esteatose hepática, procura a UBS após ser demitido por faltas. As pontuações do AUDIT nas dez perguntas foram 3, 2, 2, 2, 2, 1, 2, 2, 2 e 2. Ele nega desejo de parar de beber, mas aceita conversar. Qual a conduta indicada pela pontuação?",
+   "options": [
+    "Avaliar dependência e vincular ao CAPS AD, mantendo o seguimento na UBS sem exigir abstinência",
+    "Intervenção breve com aconselhamento e monitoramento na UBS, pois a pontuação indica uso de risco",
+    "Intervenção breve com meta de redução e retorno em 30 dias, pois a pontuação indica zona II",
+    "Educação em saúde e reforço do baixo risco, mantendo o seguimento de rotina da hipertensão"
+   ],
+   "correctIndex": 0,
+   "explanation": "A soma é 3 + 2 + 2 + 2 + 2 + 1 + 2 + 2 + 2 + 2 = 20, que corresponde à zona IV (20 a 40): avaliação diagnóstica de dependência e tratamento especializado, mantendo a UBS no cuidado. Isso não é um rótulo: o rastreio estratifica risco, e a redução de danos não condiciona o cuidado à abstinência, mesmo com o paciente sem desejo de parar. A conduta da zona III (16 a 19) e da zona II (8 a 15) subestimaria o escore, e a zona I (0 a 7) é de baixo risco."
+  }
+ ]
+}

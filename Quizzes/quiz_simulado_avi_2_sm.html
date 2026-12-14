@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado AVI 2 · SM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#f5f3ef;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  button{font:inherit;color:inherit;font-family:'IBM Plex Sans',system-ui,sans-serif}
+  a{color:#2b57cc;text-decoration:none}
+  a:hover{color:#1e3f9c;text-decoration:underline}
+  @keyframes qFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes qDrawer{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  /* hovers — no canvas eram style-hover, aqui viram CSS de verdade */
+  .h-dark:hover{background:#2b57cc!important;transform:translateY(-1px)}
+  .h-darkflat:hover{background:#2b57cc!important}
+  .h-line:hover{border-color:#121a2b!important}
+  .h-ink:hover{color:#121a2b!important}
+  .h-opt:not(.locked):hover{border-color:var(--hbd)!important;transform:translateY(-1px)}
+  .h-card:hover{border-color:#121a2b!important;transform:translateY(-2px)}
+
+  /* tipografia do resumo */
+  .rsm{font-size:16.5px;line-height:1.72;color:#2a3141;max-width:64ch}
+  .rsm h2{font-family:'Newsreader',Georgia,serif;font-size:27px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:42px 0 14px;padding-top:20px;border-top:1px solid #e4e0d8;text-wrap:pretty}
+  .rsm h2:first-child{margin-top:0;padding-top:0;border-top:0}
+  .rsm h3{font-family:'Newsreader',Georgia,serif;font-size:20px;font-weight:600;letter-spacing:-.01em;margin:28px 0 10px;text-wrap:pretty}
+  .rsm h4{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2b57cc;margin:24px 0 8px}
+  .rsm p{margin:0 0 15px;text-wrap:pretty}
+  .rsm ul,.rsm ol{margin:0 0 15px;padding-left:22px}
+  .rsm li{margin-bottom:7px;text-wrap:pretty}
+  .rsm li>ul,.rsm li>ol{margin:7px 0 0}
+  .rsm strong{font-weight:600;color:#121a2b}
+  .rsm em{font-style:italic}
+  .rsm code{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:#efece5;border:1px solid #e4e0d8;border-radius:5px;padding:1px 5px}
+  .rsm hr{border:0;border-top:1px solid #e4e0d8;margin:32px 0}
+  .rsm blockquote{margin:0 0 18px;padding:15px 18px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 12px 12px 0;font-size:15px;line-height:1.65;color:#39404f}
+  .rsm blockquote p:last-child{margin-bottom:0}
+  .rsm .tbl{overflow-x:auto;margin:0 0 20px;border:1px solid #e4e0d8;border-radius:12px;background:#fff}
+  .rsm table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+  .rsm th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a8578;font-weight:600;padding:11px 14px;background:#faf9f6;border-bottom:1px solid #e4e0d8;white-space:nowrap}
+  .rsm td{padding:11px 14px;border-bottom:1px solid #efece5;vertical-align:top;text-wrap:pretty}
+  .rsm tr:last-child td{border-bottom:0}
+  .rsm .key{background:#f2f6fb;border:1px solid #d6e2f4;border-radius:12px;padding:16px 18px;margin:0 0 18px}
+  .rsm .key>*:last-child{margin-bottom:0}
+
+  /* figuras — no resumo e na questao */
+  .fig{margin:0 0 20px;background:#fff;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden}
+  .fig img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .fig figcaption{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#8a8578;padding:9px 13px;border-top:1px solid #efece5;background:#faf9f6;text-wrap:pretty}
+  .qfig{margin:0 0 20px}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;z-index:90;background:rgba(18,26,43,.86);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  #lb.on{display:flex;animation:qFade .16s ease}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+
+  @media(max-width:560px){
+    .rsm{font-size:16px}
+    .rsm h2{font-size:24px}
+    .home-grid{grid-template-columns:1fr!important}
+  }
+</style>
+</head>
+<body>
+
+<div style="min-height:100vh;background:#f5f3ef;color:#121a2b;font-family:'IBM Plex Sans',system-ui,sans-serif">
+  <header style="position:sticky;top:0;z-index:30;background:rgba(245,243,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e4e0d8">
+    <div style="max-width:720px;margin:0 auto;padding:12px 16px 10px" id="hdr"></div>
+  </header>
+  <main style="max-width:720px;margin:0 auto;padding:0 16px 80px" id="stage"></main>
+</div>
+<div id="lb"><img alt=""></div>
+
+<script type="text/html" id="resumoSrc"><h2>Sobre este bloco</h2>
+<p>Quinze casos clínicos inéditos e difíceis com a pergunta central em <strong>Saúde da Mulher III</strong> (ginecologia e obstetrícia). O enunciado não nomeia o diagnóstico, as quatro alternativas são condutas plausíveis e o que decide é um detalhe do caso, muitas vezes vindo de outro módulo do semestre.</p>
+<blockquote><p>Antes de responder, ache o detalhe que muda a conduta: idade, tempo de evolução, valor de exame, gestação, droga em uso.</p></blockquote>
+<h2>Como usar</h2>
+<p>O simulado completo junta os quatro blocos (SAI, SCA, SM, MC), 60 questões em 120 minutos. Errou? Leia a explicação inteira: ela diz qual detalhe elimina o distrator mais tentador.</p></script>
+<!-- Tutor local: define window.DEEPSEEK_KEY. O arquivo NAO vai para o repositorio,
+     entao online ele da 404 e o chat simplesmente nao aparece. -->
+<script src="../deepseek_key.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────────────────────
+   CONTRATO DE DADOS — para adaptar a outro tema, troque apenas QUIZ e o resumo.
+   Cada item: { question, options[2..6], correctIndex, explanation }
+   ──────────────────────────────────────────────────────────────────────────── */
+var TITLE      = "Simulado AVI 2 · SM";
+var EYEBROW    = "Avaliação Integrada · simulado 2 (difícil) · foco em SM";
+var DISCIPLINA = "Simulados";   // pasta de origem (PED, GO...) — usada pelo índice
+var SUBTITLE = "Quinze casos difíceis de SM que puxam outros módulos";
+var INTRO    = "Parte do simulado 2 da Avaliação Integrada, de nível difícil: 15 casos clínicos inéditos com a pergunta central em Saúde da Mulher III (ginecologia e obstetrícia). O diagnóstico não vem no enunciado e um dado de outro módulo muda a conduta.";
+
+var QUIZ = [
+  {
+    "question": "Gestante de 28 anos, G1P0, com 29 semanas, é atendida em uma unidade básica de saúde de zona rural, a 4 horas da maternidade de referência. Está assintomática. A PA é 146 x 94 mmHg, confirmada após 4 horas (nova medida 144 x 96 mmHg), a fita urinária não mostra proteinúria e o hemograma do pré-natal, colhido hoje, revela plaquetas de 92.000/mm³, com creatinina de 0,7 mg/dL e TGO de 31 U/L. Qual é a conduta mais adequada neste momento?",
+    "options": [
+      "Iniciar sulfato de magnésio e transferir de imediato à maternidade de referência",
+      "Prescrever metildopa e repetir PA e hemograma na unidade em 48 horas",
+      "Aguardar proteinúria de 24 horas para fechar o diagnóstico antes de transferir",
+      "Transferir apenas se a PA atingir 160 x 110 mmHg ou surgirem sintomas"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hipertensão após 20 semanas com plaquetas < 100.000/mm³ é pré-eclâmpsia com disfunção de órgão-alvo, mesmo sem proteinúria e sem sintomas. Qualquer pré-eclâmpsia com critério de gravidade recebe sulfato de magnésio independentemente da PA e da clínica de iminência de eclâmpsia, e a distância da maternidade obriga a iniciar o ataque antes de transferir. Reavaliar em 48 horas com metildopa seria a conduta de uma hipertensão gestacional sem gravidade, mas o valor de plaquetas já mudou a classificação. Esperar a proteinúria é erro porque ela deixou de ser obrigatória para o diagnóstico."
+  },
+  {
+    "question": "Puérpera de 30 anos, 12 horas após cesariana por pré-eclâmpsia com sinais de gravidade, recebe sulfato de magnésio em infusão contínua de 1 g/h após o ataque. A creatinina, que era 1,8 mg/dL, não foi reavaliada. Agora está sonolenta, com PA 150 x 100 mmHg, frequência respiratória de 11 ipm, diurese de 18 mL/h e reflexo patelar abolido bilateralmente. Qual é a conduta imediata?",
+    "options": [
+      "Suspender a infusão, aplicar gluconato de cálcio 10% EV lento e monitorar",
+      "Manter a infusão reduzida pela metade, pela creatinina, e reavaliar em 1 hora",
+      "Suspender a infusão e aguardar sem antídoto até a FR cair abaixo de 8 ipm",
+      "Manter a infusão e associar furosemida EV para recuperar a diurese"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reflexo patelar abolido e frequência respiratória < 16 ipm indicam intoxicação por magnésio (reflexos somem com magnesemia de 9,6 a 12 mg/dL e a depressão respiratória vem com ≥ 14,4 mg/dL). A conduta é parar a infusão e aplicar uma ampola de gluconato de cálcio a 10% EV lento, com suporte ventilatório se necessário. A redução pela metade com creatinina ≥ 1,2 mg/dL é medida preventiva para quem ainda não tem sinais de toxicidade, e aqui o quadro já está instalado. Aguardar queda espontânea ou forçar diurese com a droga em curso expõe à parada respiratória."
+  },
+  {
+    "question": "Mulher de 29 anos, em amamentação exclusiva do filho de 5 meses, procura o pronto atendimento com 7 semanas de atraso menstrual e dor pélvica à esquerda. Há 3 anos fez salpingectomia direita por gestação ectópica e deseja engravidar novamente. Está estável, com abdome sem peritonismo. β-hCG de 2.800 mUI/mL, ultrassonografia transvaginal com útero vazio, massa anexial esquerda de 2,6 cm sem batimentos cardíacos e sem líquido livre significativo. Qual é a conduta mais adequada?",
+    "options": [
+      "Salpingostomia por laparoscopia, com β-hCG semanal no pós-operatório",
+      "Metotrexato 50 mg/m² IM em dose única, com β-hCG nos dias 4 e 7",
+      "Salpingectomia esquerda por laparoscopia, com β-hCG de controle",
+      "Conduta expectante, repetindo o β-hCG em 48 horas, sem intervenção"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ectópica íntegra, massa < 3,5 cm, β-hCG < 5.000 e sem batimentos fariam dela candidata ao metotrexato, mas a amamentação é contraindicação ao fármaco. Como a paciente tem desejo reprodutivo e a tuba contralateral está ausente, a cirurgia deve ser conservadora: salpingostomia, que exige β-hCG semanal pelo risco de 5 a 10% de trofoblasto persistente. A salpingectomia deixaria a paciente sem nenhuma tuba, e a conduta expectante não se aplica com β-hCG de 2.800 e massa visível."
+  },
+  {
+    "question": "Mulher de 33 anos com epilepsia, em uso de ácido valproico, tem gestação planejada e desejada. Com 6 semanas de amenorreia, apresenta pequeno sangramento e está estável. O β-hCG é de 1.200 mUI/mL e, após 48 horas, de 1.800 mUI/mL. A ultrassonografia transvaginal mostra endométrio espessado, sem saco gestacional, sem massa anexial e sem líquido livre. Qual é a conduta mais adequada?",
+    "options": [
+      "Repetir β-hCG e ultrassonografia em 48 horas, sem esvaziar nem medicar",
+      "Administrar metotrexato, pois o β-hCG não duplicou em 48 horas",
+      "Aspiração manual intrauterina para diagnóstico de abortamento",
+      "Laparoscopia diagnóstica imediata para afastar gestação ectópica"
+    ],
+    "correctIndex": 0,
+    "explanation": "O aumento de 50% em 48 horas está dentro do mínimo esperado para gestação tópica evolutiva (cerca de 35 a 50%, conforme o valor inicial), e a regra de que o β-hCG deve duplicar superestima o incremento normal. Com valor abaixo da zona discriminatória, a ausência de saco gestacional é esperada, e útero vazio não equivale a ectópica. Metotrexato ou esvaziamento aplicados a uma gestação tópica desejada, nesse contexto de fármaco teratogênico já em uso, seriam iatrogenia grave. O correto é repetir a dosagem e a ultrassonografia em 48 horas."
+  },
+  {
+    "question": "Mulher de 22 anos, G1P0, sem uso regular de contracepção por esquecimento do anticoncepcional, foi submetida à aspiração a vácuo por mola hidatiforme completa. O β-hCG dosado nos dias 1, 7, 14 e 21 após o esvaziamento foi, respectivamente, 18.000, 17.200, 16.500 e 17.000 mUI/mL. A radiografia de tórax mostra um único nódulo pulmonar de 1,5 cm, e a ultrassonografia pélvica não mostra tumor uterino. Qual é a conduta mais adequada?",
+    "options": [
+      "Iniciar monoquimioterapia com metotrexato, por neoplasia de baixo risco",
+      "Manter o seguimento semanal por mais 3 semanas, aguardando regressão",
+      "Repetir a aspiração uterina, pois o platô indica restos molares",
+      "Indicar poliquimioterapia, pela presença de metástase pulmonar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Quatro valores de β-hCG com variação < 10% ao longo de mais de 3 semanas (dias 1, 7, 14 e 21) configuram platô, critério FIGO de neoplasia trofoblástica gestacional pós-molar, sem necessidade de histologia. O escore soma 3 pontos (hCG entre 10⁴ e 10⁵ = 2; 1 a 4 metástases = 1; pulmão = 0), portanto baixo risco, e estádio III com escore ≤ 6 recebe metotrexato em agente único. Poliquimioterapia é reservada ao alto risco (escore ≥ 7). A curetagem repetida não é indicada porque o platô tem causa neoplásica, e esperar mais apenas atrasa o tratamento."
+  },
+  {
+    "question": "Gestante de 34 anos, G4P3C3, com 33 semanas, assintomática, é acompanhada em município sem maternidade de alto risco. A ultrassonografia revela placenta prévia total de inserção anterior, com perda do espaço claro retroplacentário e lacunas vasculares ao Doppler. Qual é a conduta mais adequada?",
+    "options": [
+      "Encaminhar a centro de referência para cesárea eletiva e histerectomia planejada, com hemocomponentes",
+      "Manter o pré-natal local e indicar cesárea na maternidade do município ao primeiro episódio de sangramento",
+      "Aguardar o trabalho de parto espontâneo e tentar dequitação manual se houver retenção placentária",
+      "Programar parto vaginal com monitorização contínua, já que a gestante não apresenta sangramento"
+    ],
+    "correctIndex": 0,
+    "explanation": "Placenta prévia sobre cicatrizes de múltiplas cesáreas, com perda do espaço claro e lacunas ao Doppler, define acretismo placentário até prova em contrário. A gestação segue sem dor e com vitalidade preservada, e a hemorragia maciça só aparece na dequitação, por isso o pré-natal é a única janela de planejamento: cesárea eletiva em centro de referência, equipe multiprofissional, reserva de hemocomponentes e histerectomia programada. Esperar o primeiro sangramento ou tentar dequitação manual expõe a paciente a hemorragia grave sem estrutura, e a placenta prévia total contraindica parto vaginal."
+  },
+  {
+    "question": "Primigesta de 24 anos, com 36 semanas e PA de 138 x 88 mmHg, chega com 3 dias de náuseas, vômitos e mal-estar, seguidos de icterícia e dor em epigástrio. Exames: glicemia de 46 mg/dL, TGO 310 U/L, TGP 280 U/L, bilirrubina total de 6 mg/dL (predomínio direto), amônia elevada, TP alargado, plaquetas de 140.000/mm³, sem esquistócitos e com haptoglobina normal. Qual é o diagnóstico e a conduta obstétrica mais adequada?",
+    "options": [
+      "Esteatose aguda da gravidez; corrigir a glicemia e interromper a gestação",
+      "Síndrome HELLP; sulfato de magnésio, corticoide e parto após 48 horas",
+      "Pré-eclâmpsia grave; anti-hipertensivo e conduta expectante até 37 semanas",
+      "Hepatite viral aguda; suporte clínico e manutenção da gestação até o termo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hipoglicemia, amônia elevada, coagulopatia e icterícia com PA pouco alterada, sem hemólise (haptoglobina normal, sem esquistócitos) e com plaquetas preservadas, apontam para esteatose hepática aguda da gravidez, em que hipoglicemia e amônia são usuais e ausentes na HELLP. A conduta é estabilizar (glicose, hemoderivados) e interromper a gestação, pois a doença só regride com o parto. Na HELLP há hemólise e plaquetopenia, e a corticoterapia jamais justifica adiar o parto. Hepatite viral não explica a coagulopatia com hipoglicemia na gestação a termo e manter a gestação seria perigoso."
+  },
+  {
+    "question": "Gestante de 38 anos, hipertensa crônica, com 37 semanas, é encaminhada por dor abdominal súbita e intensa, com sangramento vaginal escuro. PA 170 x 110 mmHg, útero hipertônico e batimentos cardíacos fetais ausentes, confirmados à ultrassonografia. Está hemodinamicamente estável, com FC 96 bpm e diurese preservada, dilatação de 7 cm e fibrinogênio de 160 mg/dL. Qual é a conduta obstétrica mais adequada, além de sulfato de magnésio e controle da PA?",
+    "options": [
+      "Conduzir o parto vaginal com amniotomia e hemocomponentes conforme o coagulograma",
+      "Realizar cesariana imediata, pois o descolamento exige a via mais rápida possível",
+      "Prescrever tocolítico para frear o trabalho de parto e corrigir a coagulopatia",
+      "Aguardar a correção completa do fibrinogênio antes de intervir no parto"
+    ],
+    "correctIndex": 0,
+    "explanation": "O quadro é de descolamento prematuro de placenta (hipertonia, sangramento escuro, dor súbita, hipertensão) com óbito fetal. Com feto morto e mãe estável, a via vaginal é a preferida, com amniotomia, vigilância hemodinâmica e reposição de plasma, crioprecipitado e plaquetas conforme o coagulograma, em paciente já com dilatação avançada. A cesariana imediata seria a escolha com feto vivo, situação em que vale a via mais rápida. A tocólise é formalmente contraindicada e esperar a correção completa da coagulopatia, sem esvaziar o útero, mantém o estímulo à coagulação de consumo."
+  },
+  {
+    "question": "Gestante de 21 anos, com 7 semanas confirmadas por ultrassonografia (gestação tópica com batimentos cardíacos), tem 4 dias de dor hipogástrica, febre de 38,0 °C, corrimento purulento e dor à mobilização do colo. Não tem alergias, o teste rápido de HIV é negativo e não há peritonismo. Qual é o tratamento mais adequado?",
+    "options": [
+      "Internar e iniciar clindamicina 900 mg IV 8/8 h associada a gentamicina IV",
+      "Internar e iniciar ceftriaxona 1 g IV, doxiciclina VO e metronidazol IV",
+      "Ceftriaxona 500 mg IM, doxiciclina e metronidazol por 14 dias, em ambulatório",
+      "Internar e iniciar ampicilina/sulbactam 3 g IV 6/6 h com doxiciclina VO"
+    ],
+    "correctIndex": 0,
+    "explanation": "Doença inflamatória pélvica na gestação confirmada tem internação obrigatória, pelo risco de abortamento, corioamnionite e prematuridade, com antibiótico parenteral. Doxiciclina e quinolonas são contraindicadas na gestação, o que elimina os esquemas padrão e a alternativa B com doxiciclina; sobra o esquema clindamicina com gentamicina. A ceftriaxona com doxiciclina e metronidazol é o esquema hospitalar habitual e, por isso, o distrator mais tentador, mas contém o fármaco contraindicado. O tratamento ambulatorial não se aplica a gestantes."
+  },
+  {
+    "question": "Gestante de 25 anos, com 22 semanas, relata que há 3 semanas teve uma pequena ferida indolor na vulva que desapareceu sozinha. Agora tem linfonodos inguinais esquerdos dolorosos, aderidos à pele, com fistulização por vários orifícios e febre baixa. O VDRL e o teste rápido de HIV são não reagentes. Qual é o tratamento mais adequado?",
+    "options": [
+      "Azitromicina 1 g VO uma vez por semana, durante 3 semanas",
+      "Doxiciclina 100 mg VO de 12/12 h por 21 dias consecutivos",
+      "Penicilina G benzatina 2,4 milhões UI IM em dose única",
+      "Azitromicina 1 g VO em dose única, repetida em 7 dias"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lesão inicial indolor e fugaz seguida de bubão doloroso que fistuliza por múltiplos orifícios é o quadro do linfogranuloma venéreo (Chlamydia trachomatis L1 a L3); fistulização por um só orifício seria cancro mole. O tratamento padrão é doxiciclina por 21 dias, contraindicada na gestação, onde se usa azitromicina 1 g semanal por 3 semanas. Penicilina benzatina trata sífilis, que o VDRL não reagente torna improvável, e a azitromicina em dose única cobre cancro mole e clamídia não LGV, sem tempo suficiente para o LGV."
+  },
+  {
+    "question": "Gestante de 31 anos, G2P1, com 34 semanas e síndrome HELLP (plaquetas de 58.000/mm³, TGO 220 U/L, LDH 900 U/L, PA 160 x 108 mmHg), tem apresentação pélvica e indicação de cesariana. Está em uso de sulfato de magnésio e recebeu a primeira dose de corticoide antenatal há 6 horas. O anestesiologista sugere raquianestesia por ser a técnica habitual. Qual é a conduta mais adequada?",
+    "options": [
+      "Coagulograma, anestesia geral, plaquetas no ato, hemostasia cuidadosa e dreno sentinela",
+      "Raquianestesia, mantendo o sulfato de magnésio e repondo plaquetas só se houver sangramento",
+      "Adiar a cesariana por 48 horas para completar o corticoide e normalizar as plaquetas",
+      "Anestesia peridural com reposição de plaquetas apenas se o coagulograma estiver alterado"
+    ],
+    "correctIndex": 0,
+    "explanation": "Na HELLP, plaquetas < 70.000/mm³ com indicação de cesariana exigem coagulograma, anestesia geral (bloqueios neuroaxiais pelo risco de hematoma espinhal), reposição de plaquetas no ato, hemostasia cuidadosa e dreno sentinela; o alvo é manter plaquetas acima de 70.000 para cesárea. O sulfato de magnésio é mantido em toda HELLP, independentemente da clínica. A corticoterapia jamais é razão para aguardar o parto, e só em gestante estável entre 23 e 34 semanas admite-se retardar 48 horas, o que não cabe com PA de 160 x 108 e plaquetopenia grave. A raquianestesia é o distrator tentador por ser a técnica habitual, mas o valor de plaquetas a contraindica. Há diretrizes que só transfundem plaquetas abaixo de 50.000 na cesárea; o protocolo adotado aqui mantém acima de 70.000, e por isso repõe no ato com 58.000."
+  },
+  {
+    "question": "Mulher de 63 anos, 12 anos de pós-menopausa, assintomática, atendida na Estratégia Saúde da Família de um município sem serviço de oncologia ginecológica. A ultrassonografia transvaginal mostra lesão ovariana direita multilocular de 7 cm com componente sólido e fluxo moderado ao Doppler (color score 3), sem ascite. O CA-125 é de 112 U/mL. Qual é a classificação O-RADS e o encaminhamento mais adequado?",
+    "options": [
+      "O-RADS 5, com encaminhamento a centro de oncologia ginecológica",
+      "O-RADS 4, com encaminhamento a centro de oncologia ginecológica",
+      "O-RADS 3, com cirurgia em unidade de ginecologia geral",
+      "O-RADS 2, com seguimento ultrassonográfico em 3, 6 e 12 meses"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lesão multilocular com componente sólido e color score 3 ou 4 é O-RADS 5, com risco de malignidade ≥ 50%, e a conduta é cirurgia em centro de oncologia ginecológica. Com color score 1 ou 2 seria O-RADS 4 (risco de 10 a < 50%), cujo destino é o mesmo, e é o detalhe do Doppler que define a categoria. O-RADS 3 (1 a < 10%) vai para ginecologia geral e O-RADS 2 (< 1%) para seguimento. Na pós-menopausa o CA-125 elevado reforça a suspeita, com valor preditivo positivo de 98%, mas não é usado isoladamente."
+  },
+  {
+    "question": "Mulher de 26 anos, com 7 semanas de atraso menstrual, chega ao pronto-socorro com dor abdominal súbita e intensa, síncope, palidez e sudorese. PA 78 x 48 mmHg, FC 132 bpm, hemoglobina 7,8 g/dL, descompressão brusca dolorosa e abaulamento do fundo de saco posterior. O β-hCG é de 850 mUI/mL e a ultrassonografia mostra útero vazio com grande quantidade de líquido livre na pelve. A tipagem é O negativo, com pesquisa de anticorpos irregulares negativa. Qual é a conduta imediata?",
+    "options": [
+      "Reposição volêmica, reserva de hemocomponentes e cirurgia imediata",
+      "Repetir o β-hCG em 48 horas, pois está abaixo da zona discriminatória",
+      "Metotrexato 50 mg/m² IM, dado o β-hCG inferior a 5.000 mUI/mL",
+      "Tomografia de abdome e pelve com contraste antes de qualquer cirurgia"
+    ],
+    "correctIndex": 0,
+    "explanation": "Choque hemorrágico com hemoperitônio, em mulher com atraso menstrual e teste positivo, é gestação ectópica rota até prova em contrário, e a conduta é estabilização e cirurgia imediata. O β-hCG baixo não afasta rotura e não deve orientar a conduta em paciente instável. Metotrexato exige estabilidade hemodinâmica e ectópica íntegra, repetir a dosagem em 48 horas e pedir tomografia retardam a intervenção em hemorragia ativa. A imunoglobulina anti-D, indicada por ser Rh negativa não sensibilizada, entra após o controle do quadro."
+  },
+  {
+    "question": "Mulher de 61 anos, com diabetes mellitus tipo 2 há 22 anos, mal controlado e com neuropatia periférica, queixa-se de perda contínua de pequenas quantidades de urina, jato fraco, necessidade de esforço para urinar e sensação de esvaziamento incompleto. Não há urgência precedendo a perda nem perda ao tossir. Urina tipo I e urocultura normais. O resíduo pós-miccional medido por ultrassonografia é de 320 mL. Qual é a conduta mais adequada?",
+    "options": [
+      "Cateterismo vesical intermitente, sem antimuscarínico",
+      "Oxibutinina, com reavaliação clínica em 4 semanas",
+      "Sling de uretra média, por via transobturadora",
+      "Fisioterapia do assoalho pélvico com treinamento vesical"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gotejamento contínuo, jato hesitante e resíduo pós-miccional elevado em diabética com neuropatia definem incontinência por transbordamento, por hipoatividade do detrusor, e o tratamento é corrigir o esvaziamento incompleto, no caso com cateterismo intermitente e controle glicêmico. O antimuscarínico, tentador por haver perda urinária, reduz ainda mais a contratilidade e agrava a retenção. O sling trata incontinência de esforço, que a paciente não tem, e o treinamento vesical e a fisioterapia são primeira linha da incontinência de esforço e de urgência."
+  },
+  {
+    "question": "Gestante de 29 anos, G1P0, com 26 semanas, IMC de 31 kg/m², em uso de olanzapina para esquizofrenia estável, tem glicemia de jejum de 86 mg/dL na primeira consulta. O TOTG com 75 g mostra glicemia de jejum de 88 mg/dL, de 171 mg/dL na 1ª hora e de 158 mg/dL na 2ª hora. Qual é o diagnóstico e a conduta inicial mais adequada?",
+    "options": [
+      "DMG; dieta, exercício e automonitorização, com insulina se as metas falharem",
+      "DMG; insulina NPH 0,5 UI/kg/dia desde o diagnóstico, pelo risco do antipsicótico",
+      "Tolerância normal, pois só um valor está alterado; repetir o TOTG em 4 semanas",
+      "Diabetes diagnosticado na gestação; insulina e ecocardiografia fetal imediatas"
+    ],
+    "correctIndex": 0,
+    "explanation": "Com 75 g, um único valor alterado fecha o diagnóstico de diabetes gestacional (jejum 92 a 125, 1ª hora ≥ 180, 2ª hora 153 a 199 mg/dL), e aqui a 2ª hora é 158 mg/dL. A exigência de dois valores pertence aos critérios antigos de 100 g, e é o erro da alternativa de tolerância normal. O tratamento começa por dieta, exercício e automonitorização, e a insulina (0,5 UI/kg/dia) é reservada ao DMG que não atingiu as metas, nunca de rotina ao diagnóstico, mesmo com fator de risco como antipsicótico e obesidade. Diabetes diagnosticado na gestação exigiria jejum ≥ 126 ou 2ª hora ≥ 200 mg/dL."
+  }
+];
+
+var LETTERS = ['A','B','C','D','E','F'];
+var SHUFFLE = true, LOCK = true;
+
+var S = { view:'home', started:false, finished:false, i:0, order:[], answers:[], open:{}, filter:'all', warn:false, chat:{} };
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function build(){
+  var qs = QUIZ.map(function(q,id){ return { question:q.question, options:q.options.slice(), correctIndex:q.correctIndex, explanation:q.explanation, image:q.image, imageCaption:q.imageCaption, id:id }; });
+  if (!SHUFFLE) return qs;
+  for (var i=qs.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=qs[i]; qs[i]=qs[j]; qs[j]=t; }
+  return qs.map(function(q){
+    var correct = q.options[q.correctIndex], o = q.options.slice();
+    for (var i=o.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=o[i]; o[i]=o[j]; o[j]=t; }
+    q.options = o; q.correctIndex = o.indexOf(correct); return q;
+  });
+}
+
+/* ── ações ─────────────────────────────────────────────────────────────────── */
+var A = {
+  home:      function(){ S.view='home'; S.started=false; S.finished=false; up(0); },
+  resumo:    function(){ S.view='resumo'; up(0); },
+  start:     function(){ var o=build(); S.view='quiz'; S.started=true; S.finished=false; S.i=0; S.order=o;
+                         S.answers=new Array(o.length).fill(null); S.open={}; S.filter='all'; S.warn=false; up(0); },
+  restart:   function(){ A.start(); },
+  sair:      function(){ S.view='home'; S.started=false; up(0); },   // guarda as respostas
+  retomar:   function(){ S.view='quiz'; S.started=true; S.finished=false; S.warn=false; up(0); },
+  go:        function(n){ if(n<0||n>S.order.length-1) return; S.i=n; S.warn=false; render(); },
+  jump:      function(n){ if(S.finished){ S.finished=false; S.i=n; S.warn=false; } else { if(n<0||n>S.order.length-1) return; S.i=n; S.warn=false; } up(0,'smooth'); },
+  pick:      function(n){ if(LOCK && S.answers[S.i]!==null) return; S.answers[S.i]=n; render(); },
+  prev:      function(){ A.go(S.i-1); },
+  next:      function(){ if(S.i<S.order.length-1) A.go(S.i+1); else A.finish(); },
+  finish:    function(){ var b=S.answers.filter(function(a){return a===null}).length;
+                         if(b>0 && !S.warn){ S.warn=true; render(); return; } S.finished=true; S.warn=false; up(0); },
+  force:     function(){ S.finished=true; S.warn=false; up(0); },
+  gotoBlank: function(){ var n=S.answers.findIndex(function(a){return a===null}); if(n>=0) A.go(n); },
+  back:      function(){ S.finished=false; S.warn=false; up(0); },
+  filter:    function(k){ S.filter=k; render(); },
+  toggle:    function(n){ S.open[n]=!S.open[n]; render(); },
+  toggleAll: function(){ var r=reviewList(), all=r.length>0 && r.every(function(x){return S.open[x.idx]});
+                         S.open={}; if(!all) r.forEach(function(x){ S.open[x.idx]=true; }); render(); }
+};
+function up(top, beh){ render(); window.scrollTo({ top: top||0, behavior: beh||'auto' }); }
+
+/* Aberto por duplo clique (file://) volta para o indice local; servido pela web,
+   volta para o publicado. Os dois listam os mesmos materiais. */
+function idxHref(){
+  var local = (typeof location !== 'undefined' && location.protocol === 'file:');
+  return local ? '../index_local.html' : '../index.html';
+}
+function emAndamento(){
+  return S.order.length > 0 && !S.finished &&
+         S.answers.some(function(a){ return a !== null; });
+}
+
+/* ── header ────────────────────────────────────────────────────────────────── */
+function renderHeader(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var left =
+    '<div style="min-width:0">' +
+      '<div style="display:flex;align-items:center;gap:8px;'+mono+';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a8578">' +
+        '<a href="'+idxHref()+'" class="h-ink" style="color:#2b57cc;text-decoration:none;white-space:nowrap">\u2190 Materiais</a>' +
+        '<span style="color:#d3cec4">/</span>' +
+        '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(EYEBROW)+'</span>' +
+      '</div>' +
+      '<h1 style="margin:1px 0 0;font-family:\'Newsreader\',Georgia,serif;font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.15">'+esc(TITLE)+'</h1>' +
+    '</div>';
+
+  var right = '';
+  if (S.view === 'quiz' && S.started) {
+    var hit = counts().hit;
+    right = '<div style="display:flex;align-items:center;gap:10px;flex-shrink:0">' +
+              '<button type="button" data-act="sair" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:9px;padding:6px 11px;'+mono+';font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;transition:border-color .15s ease">Sair</button>' +
+              '<div style="display:flex;align-items:center;gap:6px">' +
+                '<span style="'+mono+';font-size:15px;font-weight:600;letter-spacing:-.02em">'+hit+'</span>' +
+                '<span style="'+mono+';font-size:11px;color:#8a8578">/ '+S.order.length+'</span>' +
+              '</div></div>';
+  } else if (S.view !== 'home') {
+    right = '<button type="button" data-act="home" class="h-line" style="flex-shrink:0;background:none;border:1px solid #ddd8ce;border-radius:9px;padding:7px 13px;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;transition:border-color .15s ease">← Início</button>';
+  }
+
+  var html = '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:'+(S.view==='quiz'&&S.started?'10px':'2px')+'">'+left+right+'</div>';
+
+  if (S.view === 'quiz' && S.started) {
+    var c = counts();
+    var rail = S.order.map(function(q,n){
+      var a = S.answers[n], cur = n===S.i && !S.finished, bg = '#d3cec4';
+      if (a!==null) bg = (a===q.correctIndex) ? '#2e7d55' : '#c04437';
+      if (cur && a===null) bg = '#121a2b';
+      var st = a===null ? 'em branco' : (a===q.correctIndex ? 'correta' : 'incorreta');
+      return '<button type="button" data-act="jump" data-n="'+n+'" title="Questão '+(n+1)+' — '+st+'" aria-label="Questão '+(n+1)+' — '+st+'" style="flex:1 1 0;min-width:0;background:none;border:0;padding:13px 0;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center">' +
+             '<span style="display:block;width:100%;border-radius:99px;transition:height .18s ease,background .18s ease,box-shadow .18s ease;height:'+(cur?'17px':'9px')+';background:'+bg+';box-shadow:'+(cur?'0 0 0 3px rgba(18,26,43,.13)':'none')+'"></span></button>';
+    }).join('');
+    html += '<div><div style="display:flex;align-items:center;gap:3px">'+rail+'</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-2px">' +
+              '<div style="'+mono+';font-size:11px;letter-spacing:.04em;color:#5b6478">Questão '+pad(S.i+1)+' / '+S.order.length+'</div>' +
+              '<div style="display:flex;align-items:center;gap:12px;'+mono+';font-size:10.5px;color:#8a8578">' +
+                dot('#2e7d55',c.hit)+dot('#c04437',c.miss)+dot('#d3cec4',c.blank) +
+              '</div></div></div>';
+  }
+  document.getElementById('hdr').innerHTML = html;
+}
+function dot(color,n){ return '<span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:99px;background:'+color+';display:block"></span>'+n+'</span>'; }
+
+function counts(){
+  var hit=0, miss=0, blank=0;
+  S.answers.forEach(function(a,n){
+    if (a===null) blank++;
+    else if (S.order[n] && a===S.order[n].correctIndex) hit++;
+    else miss++;
+  });
+  return { hit:hit, miss:miss, blank:blank, total:S.order.length };
+}
+
+/* ── tela inicial ──────────────────────────────────────────────────────────── */
+function renderHome(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var secoes = (document.getElementById('resumoSrc').textContent.match(/<h2/g)||[]).length;
+  var cell = function(v,l){
+    return '<div style="background:#faf9f6;padding:16px 14px">' +
+      '<div style="'+mono+';font-size:22px;font-weight:500;letter-spacing:-.03em">'+v+'</div>' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8a8578;margin-top:3px">'+l+'</div></div>';
+  };
+  var card = function(act,tag,titulo,desc,cta){
+    return '<button type="button" data-act="'+act+'" class="h-card" style="display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;background:#fff;border:1px solid #e4e0d8;border-radius:18px;padding:24px 22px;cursor:pointer;transition:border-color .16s ease,transform .14s ease;box-shadow:0 1px 2px rgba(18,26,43,.04),0 12px 28px -20px rgba(18,26,43,.18)">' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:12px">'+tag+'</div>' +
+      '<div style="font-family:\'Newsreader\',Georgia,serif;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px">'+titulo+'</div>' +
+      '<div style="font-size:14px;line-height:1.6;color:#5b6478;margin-bottom:18px;text-wrap:pretty">'+desc+'</div>' +
+      '<div style="'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#121a2b">'+cta+'</div></button>';
+  };
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:56px 0 0;animation:qFade .3s ease">' +
+      '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:16px">Material de revisão</div>' +
+      '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:40px;line-height:1.08;font-weight:400;letter-spacing:-.025em;margin:0 0 18px;text-wrap:pretty">'+esc(SUBTITLE)+'</h2>' +
+      '<p style="font-size:15.5px;line-height:1.65;color:#5b6478;margin:0 0 30px;max-width:52ch;text-wrap:pretty">'+esc(INTRO)+'</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:1px;background:#e4e0d8;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden;margin-bottom:32px">' +
+        cell(QUIZ.length,'Questões') + cell(secoes,'Seções') + cell('~'+Math.round(QUIZ.length*0.75),'Minutos') +
+      '</div>' +
+      '<div class="home-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+        (emAndamento()
+          ? card('retomar','Em andamento','Quiz',
+                 'Você parou na questão '+pad(S.i+1)+' de '+S.order.length+', com '+
+                 (S.order.length-counts().blank)+' respondida'+((S.order.length-counts().blank)===1?'':'s')+
+                 '. Suas respostas continuam guardadas.','Retomar →')
+          : card('start','Praticar','Quiz', QUIZ.length+' questões de múltipla escolha, com explicação assim que você responde e gabarito comentado no fim.','Começar →')) +
+        card('resumo','Estudar','Resumo','O conteúdo da aula em texto corrido, organizado em '+secoes+' seções para leitura antes da prova.','Ler →') +
+      '</div>' +
+      '<div style="margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;'+mono+';font-size:11px;color:#8a8578">' +
+        '<span>← →&nbsp; navegar</span><span>1–'+maxOpts()+'&nbsp; responder</span><span>Enter&nbsp; avançar</span>' +
+        (emAndamento() ? '<button type="button" data-act="start" class="h-ink" style="background:none;border:0;padding:0;'+mono+';font-size:11px;color:#8a8578;cursor:pointer;text-decoration:underline;text-underline-offset:3px">recomeçar do zero</button>' : '') +
+        '</div>' +
+    '</section>';
+}
+function maxOpts(){ return QUIZ.reduce(function(m,q){ return Math.max(m,q.options.length); },0); }
+
+/* ── resumo ────────────────────────────────────────────────────────────────── */
+function renderResumo(){
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:34px 0 0;animation:qFade .3s ease">' +
+      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:14px">Resumo</div>' +
+      '<div class="rsm">' + document.getElementById('resumoSrc').textContent + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:38px;padding-top:24px;border-top:1px solid #e4e0d8">' +
+        '<button type="button" data-act="start" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">Fazer o quiz →</button>' +
+        '<button type="button" data-act="home" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Voltar ao início</button>' +
+      '</div></section>';
+}
+
+/* imagem da questao — data URI ja resolvida pelo montar_quiz.py */
+function figura(q, cls){
+  if (!q.image) return '';
+  return '<figure class="fig'+(cls?' '+cls:'')+'"><img src="'+q.image+'" alt="'+esc(q.imageCaption||'Imagem da questão')+'">' +
+         (q.imageCaption ? '<figcaption>'+esc(q.imageCaption)+'</figcaption>' : '') + '</figure>';
+}
+
+/* ── questão ───────────────────────────────────────────────────────────────── */
+function renderQuestion(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var q = S.order[S.i], ans = S.answers[S.i], reveal = ans !== null;
+
+  var status = 'Não respondida', sColor = '#8a8578';
+  if (reveal) { var ok = ans===q.correctIndex; status = ok?'Você acertou':'Você errou'; sColor = ok?'#2e7d55':'#c04437'; }
+
+  var opts = q.options.map(function(text,n){
+    var isC = n===q.correctIndex, isMine = n===ans;
+    var bd='#e4e0d8', bg='#fff', fg='#121a2b', bBg='#f2efe9', bFg='#8a8578', mark='', mColor='', op='1', hbd='#2b57cc';
+    if (reveal) {
+      op = (isC||isMine) ? '1' : '.62';
+      if (isC)               { bd='#8fc7a7'; bg='#eef7f1'; fg='#1f5c3e'; bBg='#2e7d55'; bFg='#fff'; mark='✓'; mColor='#2e7d55'; }
+      if (isMine && !isC)    { bd='#e0a49a'; bg='#fdf0ee'; fg='#8f2f25'; bBg='#c04437'; bFg='#fff'; mark='✕'; mColor='#c04437'; }
+    } else if (isMine)       { bd='#121a2b'; bg='#f7f6f2'; bBg='#121a2b'; bFg='#f5f3ef'; }
+    var locked = reveal && LOCK;
+    return '<button type="button" data-act="pick" data-n="'+n+'" class="h-opt'+(locked?' locked':'')+'" style="--hbd:'+hbd+';display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;padding:14px 15px;border-radius:13px;font-size:15px;line-height:1.5;transition:border-color .15s ease,background .15s ease,transform .12s ease;border:1.5px solid '+bd+';background:'+bg+';color:'+fg+';cursor:'+(locked?'default':'pointer')+';opacity:'+op+'">' +
+      '<span style="flex-shrink:0;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:11.5px;font-weight:600;margin-top:1px;background:'+bBg+';color:'+bFg+'">'+LETTERS[n]+'</span>' +
+      '<span style="flex:1;min-width:0;text-wrap:pretty">'+esc(text)+'</span>' +
+      (mark ? '<span style="flex-shrink:0;'+mono+';font-size:14px;font-weight:600;margin-top:1px;color:'+mColor+'">'+mark+'</span>' : '') +
+      '</button>';
+  }).join('');
+
+  var expl = reveal ? '<div style="margin-top:20px;padding:16px 18px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 12px 12px 0;animation:qFade .26s ease">' +
+      '<div style="'+mono+';font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:8px">Por quê</div>' +
+      '<p style="margin:0;font-size:14.5px;line-height:1.68;color:#39404f;text-wrap:pretty">'+esc(q.explanation)+'</p></div>' : '';
+
+  var blank = counts().blank;
+  var warn = S.warn ? '<div style="margin-top:14px;padding:15px 17px;background:#fdf7e9;border:1px solid #e8d5a3;border-radius:14px;animation:qFade .22s ease">' +
+      '<p style="margin:0 0 12px;font-size:14px;line-height:1.55;color:#6b5620">'+blank+(blank===1?' questão ainda está em branco.':' questões ainda estão em branco.')+' Você pode voltar nelas ou finalizar assim mesmo.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+        '<button type="button" data-act="gotoBlank" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer">Ir para a 1ª em branco</button>' +
+        '<button type="button" data-act="force" style="background:none;color:#6b5620;border:1px solid #e8d5a3;border-radius:9px;padding:9px 16px;font-size:13px;cursor:pointer">Finalizar assim mesmo</button>' +
+      '</div></div>' : '';
+
+  var last = S.i === S.order.length-1;
+  var early = !last && (S.order.length - blank) > 0;
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:26px 0 0">' +
+      '<article style="background:#fff;border:1px solid #e4e0d8;border-radius:18px;padding:26px 22px 24px;box-shadow:0 1px 2px rgba(18,26,43,.04),0 12px 28px -18px rgba(18,26,43,.18)">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">' +
+          '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc">Questão '+pad(S.i+1)+'</div>' +
+          '<div style="'+mono+';font-size:10.5px;letter-spacing:.06em;color:'+sColor+'">'+status+'</div>' +
+        '</div>' +
+        '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:22px;line-height:1.42;font-weight:400;letter-spacing:-.012em;margin:0 0 22px;text-wrap:pretty">'+esc(q.question)+'</h2>' +
+        figura(q, 'qfig') +
+        '<div style="display:flex;flex-direction:column;gap:9px">'+opts+'</div>' + expl +
+        (reveal ? chatBox(q, ans===q.correctIndex) : '') +
+      '</article>' + warn +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px">' +
+        '<button type="button" data-act="prev" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:12px 18px;font-size:14px;cursor:pointer;transition:border-color .15s ease,color .15s ease;color:'+(S.i===0?'#c4bfb4':'#121a2b')+';pointer-events:'+(S.i===0?'none':'auto')+'">← Anterior</button>' +
+        '<div style="display:flex;align-items:center;gap:8px">' +
+          (early ? '<button type="button" data-act="finish" class="h-ink" style="background:none;border:0;padding:12px 6px;'+mono+';font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8578;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Finalizar</button>' : '') +
+          '<button type="button" data-act="next" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:12px 22px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">'+(last?'Finalizar':'Próxima →')+'</button>' +
+        '</div></div></section>';
+}
+
+/* ── resultado + gabarito comentado ────────────────────────────────────────── */
+function reviewList(){
+  return S.order.map(function(q,n){
+    var a = S.answers[n], ok = a!==null && a===q.correctIndex;
+    return { idx:n, ok:ok, blank:a===null, q:q, a:a };
+  }).filter(function(r){
+    return S.filter==='all' || (S.filter==='wrong'&&!r.ok&&!r.blank) || (S.filter==='right'&&r.ok) || (S.filter==='blank'&&r.blank);
+  });
+}
+
+function renderResult(){
+  var mono = "font-family:'IBM Plex Mono',monospace";
+  var c = counts(), pct = c.total ? Math.round(c.hit/c.total*100) : 0;
+
+  var title='Precisa revisar', msg='Releia o material com atenção e refaça o quiz — as explicações abaixo cobrem cada erro.';
+  if (pct>=90)      { title='Domínio sólido';   msg='Desempenho excelente. Confira as explicações das que escaparam e siga em frente.'; }
+  else if (pct>=70) { title='Bom desempenho';   msg='Base consistente. Revise os pontos errados abaixo para fechar as lacunas.'; }
+  else if (pct>=50) { title='Meio do caminho';  msg='Você acertou o essencial, mas há lacunas. Comece pelo filtro de erradas.'; }
+
+  var stat = function(v,l,color){
+    return '<div style="background:#faf9f6;padding:14px 10px">' +
+      '<div style="'+mono+';font-size:19px;font-weight:500;color:'+color+'">'+v+'</div>' +
+      '<div style="'+mono+';font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#8a8578;margin-top:2px">'+l+'</div></div>';
+  };
+
+  var fdefs = [['all','Todas',c.total],['wrong','Erradas',c.miss],['right','Certas',c.hit],['blank','Em branco',c.blank]];
+  var filters = fdefs.map(function(f){
+    var on = S.filter===f[0];
+    return '<button type="button" data-act="filter" data-k="'+f[0]+'" class="h-line" style="border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer;transition:all .15s ease;border:1px solid '+(on?'#121a2b':'#ddd8ce')+';background:'+(on?'#121a2b':'transparent')+';color:'+(on?'#f5f3ef':'#5b6478')+'">'+f[1]+' '+f[2]+'</button>';
+  }).join('');
+
+  var list = reviewList();
+  var allOpen = list.length>0 && list.every(function(r){ return S.open[r.idx]; });
+
+  var cards = list.map(function(r){
+    var numBg='#f0ede7', numFg='#8a8578';
+    if (!r.blank) { if (r.ok) { numBg='#e3f0e8'; numFg='#1f5c3e'; } else { numBg='#fbe6e2'; numFg='#8f2f25'; } }
+    var open = !!S.open[r.idx];
+    var body = '';
+    if (open) {
+      var opts = r.q.options.map(function(text,n){
+        var isC = n===r.q.correctIndex, isMine = n===r.a;
+        var bd='#eeebe4', bg='#fbfaf8', fg='#5b6478', bBg='#f0ede7', bFg='#8a8578', tag='', tBg='', tFg='';
+        if (isC)            { bd='#bcdcc9'; bg='#eef7f1'; fg='#1f5c3e'; bBg='#2e7d55'; bFg='#fff'; tag='Correta'; tBg='#d9ede1'; tFg='#1f5c3e'; }
+        if (isMine && !isC) { bd='#eec4bd'; bg='#fdf0ee'; fg='#8f2f25'; bBg='#c04437'; bFg='#fff'; tag='Sua resposta'; tBg='#f7ddd8'; tFg='#8f2f25'; }
+        if (isMine && isC)  { tag='Sua resposta ✓'; }
+        return '<div style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:11px;font-size:14px;line-height:1.5;border:1px solid '+bd+';background:'+bg+';color:'+fg+'">' +
+          '<span style="flex-shrink:0;width:21px;height:21px;border-radius:6px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:10.5px;font-weight:600;background:'+bBg+';color:'+bFg+'">'+LETTERS[n]+'</span>' +
+          '<span style="flex:1;min-width:0;text-wrap:pretty">'+esc(text)+'</span>' +
+          (tag ? '<span style="flex-shrink:0;'+mono+';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;margin-top:1px;background:'+tBg+';color:'+tFg+'">'+tag+'</span>' : '') +
+          '</div>';
+      }).join('');
+      body = '<div style="padding:2px 15px 18px;animation:qDrawer .2s ease">' +
+        '<div style="height:1px;background:#eeebe4;margin:0 0 16px"></div>' +
+        '<p style="font-family:\'Newsreader\',Georgia,serif;font-size:18px;line-height:1.5;margin:0 0 16px;text-wrap:pretty">'+esc(r.q.question)+'</p>' +
+        figura(r.q) +
+        '<div style="display:flex;flex-direction:column;gap:7px">'+opts+'</div>' +
+        '<div style="margin-top:16px;padding:14px 16px;background:#f7f6f2;border-left:2.5px solid #2b57cc;border-radius:0 11px 11px 0">' +
+          '<div style="'+mono+';font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:7px">Por quê</div>' +
+          '<p style="margin:0;font-size:14px;line-height:1.65;color:#39404f;text-wrap:pretty">'+esc(r.q.explanation)+'</p></div>' +
+        '<button type="button" data-act="jump" data-n="'+r.idx+'" style="margin-top:14px;background:none;border:0;padding:0;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#2b57cc;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Abrir no quiz →</button></div>';
+    }
+    return '<div style="background:#fff;border:1px solid '+(open?'#c9c3b6':'#e4e0d8')+';border-radius:14px;overflow:hidden;transition:border-color .15s ease">' +
+      '<button type="button" data-act="toggle" data-n="'+r.idx+'" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:14px 15px;cursor:pointer">' +
+        '<span style="flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;'+mono+';font-size:12px;font-weight:600;background:'+numBg+';color:'+numFg+'">'+pad(r.idx+1)+'</span>' +
+        '<span style="flex:1;min-width:0;font-size:14px;line-height:1.45;color:#39404f;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">'+esc(r.q.question)+'</span>' +
+        '<span style="flex-shrink:0;'+mono+';font-size:16px;color:#8a8578;width:16px;text-align:center">'+(open?'−':'+')+'</span>' +
+      '</button>' + body + '</div>';
+  }).join('');
+
+  document.getElementById('stage').innerHTML =
+    '<section style="padding:34px 0 0;animation:qFade .3s ease">' +
+      '<div style="'+mono+';font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#2b57cc;margin-bottom:14px">Resultado</div>' +
+      '<h2 style="font-family:\'Newsreader\',Georgia,serif;font-size:36px;line-height:1.12;font-weight:400;letter-spacing:-.025em;margin:0 0 8px">'+title+'</h2>' +
+      '<p style="font-size:15px;line-height:1.6;color:#5b6478;margin:0 0 24px;max-width:48ch;text-wrap:pretty">'+msg+'</p>' +
+      '<div style="height:8px;border-radius:99px;background:#e4e0d8;overflow:hidden;margin-bottom:10px">' +
+        '<div style="height:100%;border-radius:99px;background:#121a2b;transition:width .7s cubic-bezier(.22,1,.36,1);width:'+pct+'%"></div></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e4e0d8;border:1px solid #e4e0d8;border-radius:14px;overflow:hidden;margin-bottom:34px">' +
+        stat(c.hit,'Certas','#2e7d55')+stat(c.miss,'Erradas','#c04437')+stat(c.blank,'Branco','#8a8578')+stat(pct+'%','Aproveit.','#2b57cc') +
+      '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">' +
+        '<h3 style="font-family:\'Newsreader\',Georgia,serif;font-size:22px;font-weight:500;letter-spacing:-.015em;margin:0">Gabarito comentado</h3>' +
+        '<button type="button" data-act="toggleAll" class="h-ink" style="background:none;border:0;padding:6px 0;'+mono+';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6478;cursor:pointer;text-decoration:underline;text-underline-offset:3px">'+(allOpen?'Recolher tudo':'Expandir tudo')+'</button>' +
+      '</div>' +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px">'+filters+'</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">'+cards+'</div>' +
+      (list.length===0 ? '<div style="padding:38px 16px;text-align:center;color:#8a8578;font-size:14px;border:1px dashed #ddd8ce;border-radius:14px">Nenhuma questão neste filtro.</div>' : '') +
+      '<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:28px;padding-top:24px;border-top:1px solid #e4e0d8">' +
+        '<button type="button" data-act="restart" class="h-darkflat" style="background:#121a2b;color:#f5f3ef;border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s ease">Refazer o quiz</button>' +
+        '<button type="button" data-act="back" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Voltar às questões</button>' +
+        '<button type="button" data-act="resumo" class="h-line" style="background:none;border:1px solid #ddd8ce;border-radius:11px;padding:13px 22px;font-size:14px;cursor:pointer;transition:border-color .15s ease">Ler o resumo</button>' +
+      '</div></section>';
+}
+
+/* ── render + eventos ──────────────────────────────────────────────────────── */
+
+/* ─── Tutor DeepSeek — só local, só quando a questão foi errada ──────────────
+   A chave vem de ../deepseek_key.js, que não existe na versão publicada: online
+   o arquivo dá 404, dsOn() vira false e o chat simplesmente não é renderizado.
+   O histórico fica em S.chat[idDaQuestao] e sobrevive ao re-render do stage. */
+var DS_MODEL = 'deepseek-flash';
+var DS_URL   = 'https://api.deepseek.com/chat/completions';
+var NLJS     = String.fromCharCode(10);
+var DS_MONO  = "font-family:'IBM Plex Mono',monospace";
+var DS_SANS  = "font-family:'IBM Plex Sans',system-ui,sans-serif";
+
+function dsOn(){ return typeof window.DEEPSEEK_KEY === 'string' && window.DEEPSEEK_KEY.length > 10; }
+
+
+/* ─── markdown do chat ───────────────────────────────────────────────────────
+   O modelo responde em markdown (**negrito**, listas, `codigo`, tabelas). O texto
+   vem de fora, entao a ordem importa: ESCAPA TUDO primeiro com esc() e so depois
+   aplica formatacao — assim nenhuma tag vinda da resposta vira HTML de verdade.
+   Como esc() ja trocou > por &gt;, a citacao casa com &gt; e nao com >.
+   Trechos de codigo saem de cena por um marcador NUL, que nao pode existir
+   no texto escapado, e voltam no fim — assim ` ` protege o que esta dentro. */
+function mdIn(t){
+  var Z = String.fromCharCode(0), codes = [];
+  t = t.replace(/`([^`]+)`/g, function(_, c){
+    codes.push(c);
+    return Z + 'c' + (codes.length - 1) + Z;
+  });
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  t = t.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  t = t.replace(/(^|[\s(])_([^_\n]+)_/g, '$1<em>$2</em>');
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener" style="color:#2b57cc">$1</a>');
+  return t.replace(new RegExp(Z + 'c([0-9]+)' + Z, 'g'), function(_, i){
+    return '<code style="' + DS_MONO + ';font-size:12px;background:#f2efe9;' +
+           'border-radius:4px;padding:1px 5px">' + codes[i] + '</code>';
+  });
+}
+
+function mdChat(txt){
+  var Z = String.fromCharCode(0);
+  var t = esc(String(txt == null ? '' : txt));
+  var blocos = [];
+  t = t.replace(/```[a-zA-Z]*\n?([\s\S]*?)```/g, function(_, c){
+    blocos.push(c.replace(/\n+$/, ''));
+    return Z + 'b' + (blocos.length - 1) + Z;
+  });
+
+  var linhas = t.split('\n'), out = [], lista = null, par = [];
+  function fechaLista(){ if (lista) { out.push('</' + lista + '>'); lista = null; } }
+  function fechaPar(){
+    if (par.length) { out.push('<p style="margin:0 0 9px">' + mdIn(par.join(' ')) + '</p>'); par = []; }
+  }
+  function fecha(){ fechaPar(); fechaLista(); }
+
+  for (var i = 0; i < linhas.length; i++){
+    var l = linhas[i], t2 = l.trim();
+    if (!t2) { fecha(); continue; }
+
+    var bl = t2.match(new RegExp('^' + Z + 'b([0-9]+)' + Z + '$'));
+    if (bl) {
+      fecha();
+      out.push('<pre style="margin:0 0 9px;padding:9px 11px;background:#f7f6f2;border-radius:9px;' +
+               'overflow-x:auto;' + DS_MONO + ';font-size:12px;line-height:1.5">' + blocos[bl[1]] + '</pre>');
+      continue;
+    }
+
+    // tabela: linha com | ... | seguida da separadora | --- | --- |
+    if (t2.charAt(0) === '|' && i + 1 < linhas.length && /^\|[\s:|-]+\|$/.test(linhas[i+1].trim())) {
+      fecha();
+      var celulas = function(linha){
+        return linha.trim().replace(/^\||\|$/g, '').split('|').map(function(c){ return mdIn(c.trim()); });
+      };
+      var cab = celulas(t2), corpo = [];
+      i += 2;
+      while (i < linhas.length && linhas[i].trim().charAt(0) === '|') { corpo.push(celulas(linhas[i].trim())); i++; }
+      i--;
+      var cel = 'padding:5px 9px;border-bottom:1px solid #eae6de;text-align:left;vertical-align:top';
+      out.push('<div style="overflow-x:auto;margin:0 0 9px">' +
+        '<table style="border-collapse:collapse;font-size:12.5px;width:100%">' +
+        '<thead><tr>' + cab.map(function(c){ return '<th style="' + cel + ';font-weight:600">' + c + '</th>'; }).join('') + '</tr></thead>' +
+        '<tbody>' + corpo.map(function(r){
+          return '<tr>' + r.map(function(c){ return '<td style="' + cel + '">' + c + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>');
+      continue;
+    }
+
+    var h = t2.match(/^#{1,6}\s+(.*)$/);
+    if (h) {
+      fecha();
+      out.push('<div style="font-weight:600;color:#121a2b;margin:11px 0 5px">' + mdIn(h[1]) + '</div>');
+      continue;
+    }
+
+    if (/^(---+|\*\*\*+)$/.test(t2)) {
+      fecha();
+      out.push('<hr style="border:0;border-top:1px solid #eae6de;margin:11px 0">');
+      continue;
+    }
+
+    var cit = t2.match(/^&gt;\s?(.*)$/);
+    if (cit) {
+      fecha();
+      out.push('<div style="margin:0 0 9px;padding:7px 11px;border-left:2.5px solid #c9d6f7;' +
+               'background:#f7f9fe;border-radius:0 7px 7px 0">' + mdIn(cit[1]) + '</div>');
+      continue;
+    }
+
+    var mUl = t2.match(/^[-*•]\s+(.*)$/);
+    var mOl = t2.match(/^\d+[.)]\s+(.*)$/);
+    if (mUl || mOl) {
+      var tipo = mUl ? 'ul' : 'ol';
+      fechaPar();
+      if (lista !== tipo) {
+        fechaLista();
+        out.push('<' + tipo + ' style="margin:0 0 9px;padding-left:19px">');
+        lista = tipo;
+      }
+      out.push('<li style="margin:3px 0">' + mdIn((mUl || mOl)[1]) + '</li>');
+      continue;
+    }
+
+    fechaLista();
+    par.push(t2);
+  }
+  fecha();
+  return out.join('');
+}
+
+function msgHTML(m){
+  if (m.role === 'user')
+    return '<div style="margin:0 0 10px;text-align:right">' +
+      '<span style="display:inline-block;max-width:88%;text-align:left;background:#f2efe9;' +
+      'border-radius:12px 12px 3px 12px;padding:9px 12px;font-size:13.5px;line-height:1.6;' +
+      'color:#39404f;text-wrap:pretty">' + esc(m.content) + '</span></div>';
+  return '<div style="margin:0 0 12px">' +
+    '<div style="' + DS_MONO + ';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;' +
+    'color:#2b57cc;margin-bottom:4px">DeepSeek</div>' +
+    '<div style="font-size:13.5px;line-height:1.65;color:#39404f;text-wrap:pretty">' +
+    mdChat(m.content) + '</div></div>';
+}
+
+function chatBox(q, acertou){
+  if (!dsOn()) return '';
+  var chamada = acertou ? 'Quer ir mais fundo?' : 'Ainda com dúvida?';
+  var dica = acertou ? 'Por que as outras estão erradas?' : 'Por que a que eu marquei está errada?';
+  var hist = (S.chat[q.id] || []).map(msgHTML).join('');
+  return '<div id="ds" data-qid="' + q.id + '" style="margin-top:14px;border:1px solid #e4e0d8;' +
+      'border-radius:14px;background:#fff;overflow:hidden;animation:qFade .26s ease">' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:11px 15px;' +
+        'border-bottom:1px solid #f0ede6;background:#faf9f6">' +
+        '<span style="' + DS_MONO + ';font-size:10px;letter-spacing:.16em;text-transform:uppercase;' +
+        'color:#2b57cc">' + chamada + '</span>' +
+        '<span style="font-size:12px;color:#8a8578">pergunte ao DeepSeek</span></div>' +
+      '<div id="dsLog" style="max-height:280px;overflow-y:auto;padding:' + (hist ? '12px 15px' : '0') + '">' +
+        hist + '</div>' +
+      '<div style="display:flex;gap:8px;padding:11px 12px;border-top:1px solid #f0ede6">' +
+        '<input id="dsIn" type="text" autocomplete="off" ' +
+          'placeholder="' + dica + '" ' +
+          'style="flex:1;min-width:0;border:1px solid #e4e0d8;border-radius:10px;padding:10px 12px;' +
+          'font-size:13.5px;' + DS_SANS + ';color:#121a2b;background:#fff;outline:none">' +
+        '<button type="button" data-act="dsSend" class="h-darkflat" style="flex-shrink:0;' +
+          'background:#121a2b;color:#f5f3ef;border:0;border-radius:10px;padding:10px 16px;' +
+          'font-size:13px;font-weight:500;cursor:pointer;transition:background .16s ease">Enviar</button>' +
+      '</div></div>';
+}
+
+function dsContexto(q, ans){
+  var alts = q.options.map(function(o, n){ return LETTERS[n] + ') ' + o; }).join(NLJS);
+  return 'Questao: ' + q.question + NLJS + alts + NLJS +
+    'Resposta correta: ' + LETTERS[q.correctIndex] + ') ' + q.options[q.correctIndex] + NLJS +
+    'O estudante marcou: ' + (ans === null ? 'nada' : LETTERS[ans] + ') ' + q.options[ans]) + NLJS +
+    'Explicacao que ele ja tem: ' + q.explanation;
+}
+
+A.dsSend = function(){
+  var box = document.getElementById('ds');
+  if (!box || !dsOn() || box.getAttribute('data-busy')) return;
+  var input = document.getElementById('dsIn'), log = document.getElementById('dsLog');
+  var texto = (input.value || '').trim();
+  if (!texto) return;
+
+  var qid = parseInt(box.getAttribute('data-qid'), 10), q = null, ans = null;
+  for (var i = 0; i < S.order.length; i++)
+    if (S.order[i].id === qid) { q = S.order[i]; ans = S.answers[i]; }
+  if (!q) return;
+
+  S.chat[qid] = S.chat[qid] || [];
+  S.chat[qid].push({ role:'user', content:texto });
+  input.value = '';
+  log.style.padding = '12px 15px';
+  log.insertAdjacentHTML('beforeend', msgHTML({ role:'user', content:texto }));
+  log.insertAdjacentHTML('beforeend',
+    '<div><div style="' + DS_MONO + ';font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;' +
+    'color:#2b57cc;margin-bottom:4px">DeepSeek</div>' +
+    '<div id="dsTxt" style="font-size:13.5px;line-height:1.65;color:#8a8578;' +
+    'text-wrap:pretty">pensando…</div></div>');
+  log.scrollTop = log.scrollHeight;
+  box.setAttribute('data-busy', '1');
+
+  var acertou = (ans === q.correctIndex);
+  var situacao = acertou
+    ? 'Voce e um tutor de medicina. O estudante do 7o semestre ACERTOU esta questao, mas ficou com uma duvida. '
+    : 'Voce e um tutor de medicina. O estudante do 7o semestre ERROU esta questao. ';
+  var msgs = [
+    { role:'system', content: situacao +
+      'Responda em portugues do Brasil, direto ao ponto, no maximo 150 palavras. ' +
+      'Traga o dado concreto (valor, criterio, mecanismo) em vez de generalidade. ' +
+      'Nao repita a explicacao que ele ja tem; foque na duvida que ele trouxe.' },
+    { role:'user', content: dsContexto(q, ans) }
+  ];
+  var h = S.chat[qid];
+  for (var j = 0; j < h.length; j++) msgs.push({ role:h[j].role, content:h[j].content });
+
+  dsStream(msgs, function(txt, fim, erro){
+    var el = document.getElementById('dsTxt');
+    if (!el) { box.removeAttribute('data-busy'); return; }
+    if (erro) { el.style.color = '#c04437'; el.textContent = erro; box.removeAttribute('data-busy'); return; }
+    el.style.color = '#39404f';
+    el.innerHTML = mdChat(txt);
+    var lg = document.getElementById('dsLog'); if (lg) lg.scrollTop = lg.scrollHeight;
+    if (fim) { el.removeAttribute('id'); S.chat[qid].push({ role:'assistant', content:txt }); box.removeAttribute('data-busy'); }
+  });
+};
+
+function dsStream(messages, cb){
+  var acc = '';
+  fetch(DS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + window.DEEPSEEK_KEY },
+    body: JSON.stringify({ model:DS_MODEL, messages:messages, stream:true, max_tokens:1200, temperature:0.3 })
+  }).then(function(r){
+    if (!r.ok) return r.text().then(function(t){
+      throw new Error(
+        r.status === 401 ? 'Chave recusada (401). Confira o deepseek_key.js.' :
+        r.status === 402 ? 'Sem saldo na conta DeepSeek (402).' :
+        r.status === 429 ? 'Limite de uso atingido (429). Tente daqui a pouco.' :
+        'Erro ' + r.status + ': ' + String(t).slice(0, 120));
+    });
+    var reader = r.body.getReader(), dec = new TextDecoder(), buf = '';
+    (function pump(){
+      return reader.read().then(function(res){
+        if (res.done) { cb(acc || '(resposta vazia)', true); return; }
+        buf += dec.decode(res.value, { stream:true });
+        var linhas = buf.split(NLJS);
+        buf = linhas.pop();
+        for (var i = 0; i < linhas.length; i++){
+          var l = linhas[i].trim();
+          if (l.indexOf('data:') !== 0) continue;
+          var carga = l.slice(5).trim();
+          if (carga === '[DONE]') continue;
+          try {
+            var d = JSON.parse(carga).choices[0].delta;
+            if (d && d.content) { acc += d.content; cb(acc, false); }
+          } catch (_){}
+        }
+        return pump();
+      });
+    })();
+  }).catch(function(e){
+    cb('', true, 'Nao consegui falar com o DeepSeek: ' + (e && e.message ? e.message : e));
+  });
+}
+
+function render(){
+  renderHeader();
+  if (S.view === 'home')        renderHome();
+  else if (S.view === 'resumo') renderResumo();
+  else if (S.finished)          renderResult();
+  else                          renderQuestion();
+}
+
+/* lightbox: clique em qualquer figura amplia */
+document.addEventListener('click', function(e){
+  var lb = document.getElementById('lb');
+  if (e.target.closest('#lb')) { lb.className = ''; return; }
+  var img = e.target.closest('.fig img');
+  if (img) { lb.firstElementChild.src = img.src; lb.className = 'on'; }
+});
+window.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') document.getElementById('lb').className = '';
+});
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if (!b) return;
+  var act = b.getAttribute('data-act'), n = parseInt(b.getAttribute('data-n'),10), k = b.getAttribute('data-k');
+  if (act==='pick'||act==='jump'||act==='toggle') A[act](n);
+  else if (act==='filter') A.filter(k);
+  else if (A[act]) A[act]();
+});
+
+window.addEventListener('keydown', function(e){
+  if (S.view!=='quiz' || !S.started || S.finished) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag==='INPUT' || tag==='TEXTAREA' || (t && t.isContentEditable)) return;
+  if (e.metaKey||e.ctrlKey||e.altKey) return;
+  if (e.key==='ArrowRight')     { e.preventDefault(); A.go(S.i+1); }
+  else if (e.key==='ArrowLeft') { e.preventDefault(); A.go(S.i-1); }
+  else if (e.key==='Enter')     { e.preventDefault(); A.next(); }
+  else if (/^[1-6]$/.test(e.key)) {
+    var n = parseInt(e.key,10)-1;
+    if (n < S.order[S.i].options.length) A.pick(n);
+  }
+});
+
+/* "#quiz" no endereço abre direto nas questões, sem a tela Quiz/Resumo
+   (o plano usa isso no simulado AVI em formato de quiz) */
+if (typeof location !== 'undefined' && location.hash === '#quiz') A.start(); else render();
+</script>
+</body>
+</html>
